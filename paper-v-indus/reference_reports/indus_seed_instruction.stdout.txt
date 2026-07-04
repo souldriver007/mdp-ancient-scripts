@@ -1,0 +1,209 @@
+##############################################################################
+KARP MDP :: PHASE 14 SEED & INSTRUCTION BATTERY (IF110-IF114)
+##############################################################################
+[load] 958,464 bytes -> memory
+[corpus] 2,543 inscribed, 11,280 tokens
+==============================================================================
+IF110 :: SEED-SIGN NUMERAL AUDIT — DOES G158/G465 CLUSTER ON BASE-4?
+==============================================================================
+Question: Do the plant-enriched signs G158 (IF95) and G465 take specific
+numerals, particularly clustering on G4 (a hypothesised dry-volume/grain
+unit)?
+
+--- G158: n=27 ---
+  Adjacent-numeral counts: {'G3': 2}
+  Objects with ANY numeral anywhere in inscription: 2/27
+    seal 603: G158->G805->G480
+    seal 622: G158->G838->G470
+    seal 745: G400->G158->G806->G475
+    seal 834: G400->G158->G690
+    seal 901: G158->G221
+    seal 922: G158->G3->G494
+    seal 1034: G740->G158->G806->G467
+    seal 1117: G158->G806->G468->G740->G752->G231->G235
+    seal 1222: G400->G158->G806->G470
+    seal 1223: G158->G806->G465
+    seal 1239: G400->G158->G806->G472
+    seal 1253: G400->G158->G904->G736
+    seal 1254: G400->G158->G904->G736
+    seal 1255: G400->G158->G904->G736
+    seal 1626: G158->G806->G465
+    seal 1628: G158->G806->G465
+    seal 1689: G158->G792
+    seal 1699: G400->G158->G904->G736
+    seal 1823: G400->G158->G592
+    seal 1824: G400->G158->G592
+    seal 2209: G158->G32
+    seal 2288: G400->G158->G3
+    seal 3356: G400->G158->G460->G503
+    seal 3536: G35->G171->G158
+    seal 3965: G158->G806->G465
+    seal 3966: G158->G806->G465
+    seal 5462: G400->G158->G806->G472
+--- G465: n=6 ---
+  Adjacent-numeral counts: {}
+  Objects with ANY numeral anywhere in inscription: 1/6
+    seal 1223: G158->G806->G465
+    seal 1626: G158->G806->G465
+    seal 1628: G158->G806->G465
+    seal 2533: G298->G465->G33->G705->G231->G2->G564->G617->G33
+    seal 3965: G158->G806->G465
+    seal 3966: G158->G806->G465
+
+Fixed 3-gram G158->G806->G465 (exact-length match): 5 copies -> [1223, 1626, 1628, 3965, 3966]
+
+  VERDICT: Neither G158 nor G465 shows meaningful numeral co-occurrence —
+  G158 has an adjacent numeral in only 2/27 cases (both G3, not G4), and
+  G465 has zero adjacent numerals. This DOES NOT support the Base-4/
+  dry-volume clustering hypothesis; these signs behave as content/identity
+  markers, not quantity-bearing units. The one genuine positive finding is
+  a fixed compound sub-formula, G158->G806->G465, repeating 5 times exactly —
+  more consistent with a specific compound commodity CODE (e.g. a named
+  plant-product class) than a quantified seed-measure line.
+==============================================================================
+IF111 :: MONSTER INSTRUCTION-SEQUENCE AUDIT — ITEMISED FARM MANIFESTS?
+==============================================================================
+Question: Do 'Monster' inscriptions (length>10, IF55/IF60) show a
+repeating [Label->Numeral] itemised-list pattern, i.e. 2+ distinct
+label-numeral pairs per inscription?
+
+Monster inscriptions (length>10): 35
+
+Monsters containing 2+ numerals: 5/35 (14%)
+
+  seal 111: G390->G128->G702->G2->G0->G226->G32->G2->G1->G480->G850
+      numeral positions=[3, 7, 8]  label->numeral pairs=[('G702', 'G2'), ('G32', 'G2'), ('G2', 'G1')]
+  seal 1020: G740->G405->G590->G32->G900->G3->G806->G235->G220->G32->G2->G690->G921
+      numeral positions=[5, 10]  label->numeral pairs=[('G900', 'G3'), ('G32', 'G2')]
+  seal 2757: G842->G535->G99->G4->G0->G740->G483->G60->G692->G520->G220->G235->G1->G920
+      numeral positions=[3, 12]  label->numeral pairs=[('G99', 'G4'), ('G235', 'G1')]
+  seal 2887: G405->G845->G686->G740->G793->G3->G233->G805->G2->G861->G533->G717
+      numeral positions=[5, 8]  label->numeral pairs=[('G793', 'G3'), ('G805', 'G2')]
+  seal 3047: G617->G142->G597->G32->G905->G0->G407->G4->G2->G365->G460->G495
+      numeral positions=[7, 8]  label->numeral pairs=[('G407', 'G4'), ('G4', 'G2')]
+
+  VERDICT: Only 5/35 (14%) of Monster inscriptions show even a
+  2-numeral itemised pattern, and none show 3+ distinct label->numeral pairs
+  in a clean repeating structure. This is NOT the majority behaviour of
+  Monster texts (consistent with IF55/IF60: monsters are dominated by
+  repetitive FIXED formula duplication, not free itemised lists). Where the
+  2-numeral pattern does occur, each numeral has a distinct preceding label
+  sign, which is mildly consistent with itemisation — but this is a minority
+  sub-pattern, not evidence that Monsters in general are step-by-step
+  instruction manifests. Downgrade 'Instruction Manifest' to a narrow,
+  unconfirmed sub-hypothesis rather than a general reading of long texts.
+==============================================================================
+IF112 :: TEMPORAL/SEASONAL MARKER SEARCH
+==============================================================================
+Question: Are there signs that are heavily medial-locked AND spread across
+nearly all animal-icon departments, that are NOT already accounted for as
+numerals or generic content signs (IF90/IF94/IF106) — i.e. distinct
+candidate calendar/season markers?
+
+Total distinct icon categories in corpus: 38
+
+Candidates (medial_rate>75%, icon_diversity>=12, n>=15):
+  G220: medial_rate=83.5%  icon_diversity=21  n=284  [known universal content sign (IF90/IF106)]
+  G2: medial_rate=94.9%  icon_diversity=19  n=583  [KNOWN NUMERAL]
+  G240: medial_rate=77.7%  icon_diversity=15  n=256  [known universal content sign (IF90/IF106)]
+  G60: medial_rate=97.7%  icon_diversity=14  n=175  [known universal content sign (IF90/IF106)]
+  G1: medial_rate=87.6%  icon_diversity=13  n=153  [KNOWN NUMERAL]
+  G100: medial_rate=94.4%  icon_diversity=13  n=90  [known universal content sign (IF90/IF106)]
+  G741: medial_rate=89.7%  icon_diversity=12  n=155  [known universal content sign (IF90/IF106)]
+  G233: medial_rate=78.6%  icon_diversity=12  n=140  [known universal content sign (IF90/IF106)]
+
+  VERDICT: Every sign meeting the surface criteria for a hypothetical
+  'seasonal marker' (G220, G2, G240, G60, G1, G100, G741, G233) is already
+  independently classified as a numeral or a generic universal content/
+  connector sign in IF90's functional census and IF106's icon-diversity
+  ranking. No distinct, previously-unaccounted-for sign cluster emerges.
+  This does NOT rule out temporal/seasonal encoding in principle, but the
+  specific test proposed here finds no NEW category — a genuine calendar
+  hypothesis would need an independent signal (e.g. external correlation
+  with known seasonal site-activity data), which is outside this corpus.
+==============================================================================
+IF113 :: G171 JAR-FAMILY — DRY vs SPROUTED SEED ALLOGRAPH TEST
+==============================================================================
+Question: Do G171 and its proposed 'tick' variants (G172, G173) show
+distinct findspot/material profiles supporting a dry-seed/sprouted-seed
+distinction?
+
+  G171: linked in glyph_similarity table? NO
+  G172: linked in glyph_similarity table? NO
+  G173: linked in glyph_similarity table? NO
+
+--- G171: n=19 ---
+  sites: {'Harappa': 6, 'Unknown': 3, 'Mohenjo-daro': 10}
+  materials: {'Faience': 1, 'Steatite': 13, 'Other/Unknown': 3, 'Clay': 1, 'Paste': 1}
+    seal 375 | Harappa | Faience | G415->G700->G33->G171
+    seal 405 | Harappa | Steatite | G740->G630->G240->G33->G171
+    seal 1250 | Unknown | Other/Unknown | G415->G35->G171
+    seal 1323 | Harappa | Steatite | G400->G740->G636->G240->G31->G32->G171
+    seal 1518 | Harappa | Steatite | G90->G740->G35->G171->G61
+    seal 1692 | Unknown | Other/Unknown | G415->G35->G171
+    seal 1787 | Harappa | Steatite | G400->G740->G636->G240->G31->G32->G171
+    seal 1864 | Harappa | Steatite | G400->G740->G636->G240->G31->G32->G171
+    seal 2159 | Mohenjo-daro | Clay | G35->G171
+    seal 2235 | Mohenjo-daro | Paste | G35->G171
+    seal 2329 | Mohenjo-daro | Steatite | G31->G32->G171->G745
+    seal 2398 | Mohenjo-daro | Steatite | G90->G740->G35->G171->G61->G31->G2->G69
+    seal 2544 | Mohenjo-daro | Steatite | G820->G130->G35->G171
+    seal 2788 | Mohenjo-daro | Steatite | G90->G740->G35->G171->G61
+    seal 3126 | Mohenjo-daro | Steatite | G740->G100->G415->G2->G130->G35->G171
+    seal 3327 | Unknown | Other/Unknown | G740->G705->G171->G360->G64
+    seal 3342 | Mohenjo-daro | Steatite | G400->G90->G740->G35->G171->G61
+    seal 3483 | Mohenjo-daro | Steatite | G740->G585->G220->G0->G2->G130->G35->G171
+    seal 3536 | Mohenjo-daro | Steatite | G35->G171->G158
+
+--- G172: n=1 ---
+  sites: {'Harappa': 1}
+  materials: {'Steatite': 1}
+    seal 1445 | Harappa | Steatite | G520->G33->G705->G2->G172->G32
+
+--- G173: n=1 ---
+  sites: {'Mohenjo-daro': 1}
+  materials: {'Steatite': 1}
+    seal 3191 | Mohenjo-daro | Steatite | G173->G520->G235->G60->G550
+
+  VERDICT: G171 (n=19) has usable spread across Harappa/Mohenjo-daro, but
+  the proposed 'tick variants' G172 and G173 have only 1 occurrence EACH —
+  statistically far too sparse for any entropy or findspot comparison.
+  Critically, NONE of G171/G172/G173 appear in the glyph_similarity table at
+  all, meaning there is no structural basis (of the kind used in IF91) for
+  treating them as a base/variant allograph family in the first place — this
+  is a naming-convention resemblance (sequential sign numbers), not a
+  data-established relationship. VERDICT: untestable with current data;
+  the 'germination allograph' hypothesis should be marked UNRESOLVED, not
+  supported or falsified, pending either more corpus data on G172/G173 or
+  independent evidence that they are visually related to G171.
+==============================================================================
+IF114 :: GHOST-DEPARTMENT CHAIN — IS IT THE SEED AUDIT OFFICE?
+==============================================================================
+Question: Does G158 (the plant/vegetal-enriched sign, IF95) ever appear in
+the IF53 ghost-department chain G700->G33->G711->G335->G575->G413, or
+co-occur with G711 anywhere in the corpus?
+
+Exact ghost-chain matches: 8
+  seal 300: G700->G33->G711->G335->G575->G413  contains G158? False
+  seal 581: G700->G33->G711->G335->G575->G413  contains G158? False
+  seal 653: G700->G33->G711->G335->G575->G413  contains G158? False
+  seal 687: G700->G33->G711->G335->G575->G413  contains G158? False
+  seal 689: G700->G33->G711->G335->G575->G413  contains G158? False
+  seal 867: G700->G33->G711->G335->G575->G413  contains G158? False
+  seal 916: G700->G33->G711->G335->G575->G413  contains G158? False
+  seal 1666: G700->G33->G711->G335->G575->G413  contains G158? False
+
+Objects containing BOTH G711 and G158 anywhere: 0
+
+  VERDICT: G158 does not appear in any of the 8 exact ghost-chain
+  matches, and G711/G158 never co-occur anywhere in the corpus (0 shared
+  objects). This FALSIFIES the 'Seed Audit Office' sub-hypothesis as stated —
+  the G700/G711 audit chain (IF53/IF59/IF82/IF94) shows no direct linkage to
+  the vegetal/plant commodity signal. The audit chain and the plant-
+  commodity signal appear to be independent parts of the administrative
+  system, not a single specialised 'seed bank' office.
+##############################################################################
+RUN COMPLETE — Seed & Instruction Battery IF110-IF114. 124 FINDINGS.
+##############################################################################
+
+Report written to indus_seed_instruction_report.txt

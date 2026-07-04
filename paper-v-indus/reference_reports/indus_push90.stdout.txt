@@ -1,0 +1,237 @@
+##############################################################################
+KARP MDP :: PUSH TO 90 :: Glass Box (IF75-IF80)
+##############################################################################
+[load] 958,464 bytes -> memory
+[corpus] 2,543 inscribed, 11,280 tokens
+==============================================================================
+IF75 :: THREE CLOSERS — G817 vs G820 vs G861 DOMAIN COMPARISON
+==============================================================================
+Question: Do the three terminal stamps serve different departments,
+materials, or document types?
+
+
+--- G817 ---
+  Objects: 145
+  Animals: {'Unicorn': 75, 'NO_ICON': 35, 'Elephant': 12, 'Rhinoceros': 4, 'Zebu': 4, 'Gaur': 4, 'Bull': 2, 'Two-horned bull': 2}
+  Materials: {'Steatite': 104, 'Other/Unknown': 18, 'Clay': 15, 'Faience': 7, 'Terracotta': 1}
+  Sites: {'Mohenjo-daro': 69, 'Harappa': 33, 'Unknown': 18, 'Lothal': 12, 'Chanhujo-daro': 7}
+  Top predecessors: [('G2', 118), ('G740', 8), ('G368', 7), ('G32', 1), ('G711', 1)]
+  Mean relative position: 0.93
+  In last position (>=0.9): 87.6%
+
+--- G820 ---
+  Objects: 152
+  Animals: {'Unicorn': 89, 'NO_ICON': 39, 'Rhinoceros': 8, 'Zebu': 6, 'Gaur': 3, 'Mult': 2, 'Tiger': 2, 'Composite bull': 2}
+  Materials: {'Steatite': 105, 'Other/Unknown': 28, 'Faience': 9, 'Clay': 6, 'Agate': 2, 'Terracotta': 1}
+  Sites: {'Mohenjo-daro': 89, 'Unknown': 28, 'Harappa': 24, 'Lothal': 5, 'Kalibangan': 3}
+  Top predecessors: [('G2', 77), ('G60', 22), ('G1', 15), ('G32', 5), ('G595', 3)]
+  Mean relative position: 0.85
+  In last position (>=0.9): 77.1%
+
+--- G861 ---
+  Objects: 169
+  Animals: {'Unicorn': 93, 'NO_ICON': 45, 'Gaur': 7, 'Elephant': 6, 'Phyt': 3, 'Zebu': 3, 'Rhinoceros': 2, 'Water buffalo': 2}
+  Materials: {'Steatite': 112, 'Other/Unknown': 35, 'Faience': 12, 'Clay': 8, 'Ivory': 1, 'Copper': 1}
+  Sites: {'Mohenjo-daro': 82, 'Unknown': 35, 'Harappa': 34, 'Lothal': 8, 'Chanhujo-daro': 4}
+  Top predecessors: [('G2', 131), ('G368', 10), ('G740', 8), ('G741', 2), ('G893', 1)]
+  Mean relative position: 0.85
+  In last position (>=0.9): 71.0%
+
+[DIFFERENTIAL] Animal enrichment per closer:
+
+            Animal    G817    G820    G861  Dominant
+           Unicorn      75      89      93  G861 (36%)
+           NO_ICON      35      39      45  G861 (38%)
+          Elephant      12       0       6  G817 (67%) <<<
+        Rhinoceros       4       8       2  G820 (57%)
+              Gaur       4       3       7  G861 (50%)
+              Zebu       4       6       3  G820 (46%)
+             Tiger       2       2       1  G817 (40%)
+==============================================================================
+IF76 :: RHINOCEROS 11-GRAM — THE LONGEST DUPLICATE FORMULA
+==============================================================================
+Formula: G740->G407->G590->G690->G436->G255->G920->G318->G220->G415->G803
+Length: 11 signs
+
+Exact matches: 11
+
+[DETAILS] All copies:
+  seal   291 |        Unknown | Other/Unknown |     Rhinoceros
+  seal  1300 |        Harappa |     Steatite |     Rhinoceros
+  seal  1301 |        Harappa |         Clay |     Rhinoceros
+  seal  1302 |        Harappa |         Clay |     Rhinoceros
+  seal  1303 |        Harappa |         Clay |     Rhinoceros
+  seal  1304 |        Unknown | Other/Unknown |     Rhinoceros
+  seal  1305 |        Unknown | Other/Unknown |     Rhinoceros
+  seal  1306 |        Harappa |         Clay |     Rhinoceros
+  seal  1754 |        Harappa |         Clay |     Rhinoceros
+  seal  1755 |        Harappa |         Clay |     Rhinoceros
+  seal  1756 |        Harappa |         Clay |     Rhinoceros
+
+  Sites: {'Harappa': 8, 'Unknown': 3}
+  Materials: {'Clay': 7, 'Other/Unknown': 3, 'Steatite': 1}
+  Animals: {'Rhinoceros': 11}
+
+[SIGN-BY-SIGN ANALYSIS]
+  pos 0: G740 
+  pos 1: G407 
+  pos 2: G590 
+  pos 3: G690 
+  pos 4: G436 
+  pos 5: G255 
+  pos 6: G920 
+  pos 7: G318 
+  pos 8: G220 
+  pos 9: G415 
+  pos 10: G803 
+
+[NEAR MATCHES] Inscriptions differing by 1 sign from the 11-gram:
+==============================================================================
+IF77 :: G700 VS G740 HEADER COMPETITION
+==============================================================================
+Question: Do the audit header (G700) and commerce header (G740)
+ever co-occur? Which domains does each dominate?
+
+G700 only: 68
+G740 only: 1244
+BOTH: 6
+Neither: 1225
+
+[CO-OCCURRENCE] Inscriptions with BOTH G700 and G740:
+  seal 370 |        Harappa |         Clay |        NO_ICON | G700->G32->G740->G335->G575->G413
+  seal 499 |        Unknown | Other/Unknown |        NO_ICON | G700->G33->G400->G740->G388
+  seal 894 |        Harappa |     Steatite |        NO_ICON | G740->G920->G318->G700->G692
+  seal 1444 |        Harappa |     Steatite |        Unicorn | G740->G390->G590->G742->G700
+  seal 1496 |        Harappa |     Steatite |        Unicorn | G740->G904->G33->G741->G700
+  seal 1678 |        Unknown | Other/Unknown |        NO_ICON | G400->G740->G176->G700->G33
+
+--- G700-only (68 objects) ---
+  Has icon: 22/68 (32.4%)
+  Animals: {'NO_ICON': 46, 'Unicorn': 7, 'Humped bull': 5, 'Mult': 4, 'Scene': 2}
+  Materials: {'Steatite': 20, 'Faience': 18, 'Other/Unknown': 17, 'Clay': 11, 'Bone': 1}
+  Sites: {'Harappa': 39, 'Unknown': 17, 'Mohenjo-daro': 9, 'Lothal': 1, 'Kalibangan': 1}
+
+--- G740-only (1244 objects) ---
+  Has icon: 834/1244 (67.0%)
+  Animals: {'Unicorn': 492, 'NO_ICON': 410, 'Rhinoceros': 44, 'Othr': 42, 'Gaur': 39}
+  Materials: {'Steatite': 698, 'Other/Unknown': 231, 'Faience': 120, 'Clay': 94, 'Copper': 78}
+  Sites: {'Mohenjo-daro': 557, 'Harappa': 364, 'Unknown': 231, 'Lothal': 35, 'Chanhujo-daro': 24}
+
+--- BOTH (6 objects) ---
+  Has icon: 2/6 (33.3%)
+  Animals: {'NO_ICON': 4, 'Unicorn': 2}
+  Materials: {'Steatite': 3, 'Other/Unknown': 2, 'Clay': 1}
+  Sites: {'Harappa': 4, 'Unknown': 2}
+
+[POSITIONAL TEST]
+  G700 at position 0: 53/74 (71.6%)
+  G740 at position 0: 865/1250 (69.2%)
+==============================================================================
+IF78 :: 29-COPY UNICORN DEFAULT — THE INDUS STANDARD UNIT
+==============================================================================
+Formula: G520->G240->G2->G405->G501
+
+Exact matches: 29
+  Sites: {'Unknown': 28, 'Harappa': 1}
+  Materials: {'Other/Unknown': 28, 'Clay': 1}
+  Animals: {'Unicorn': 29}
+
+[SIGN ANALYSIS]
+  G520: header/opener
+  G240: content field
+  G2: numeral (stroke) — the settlement unit (IF74)
+  G405: content field
+  G501: terminal/closer?
+
+  G501 corpus occurrences: 31
+  G501 in last position (>=0.9): 93.5%
+  G520 at position 0: 198/232 (85.3%)
+
+[VARIANTS] Formulas differing by 1 sign:
+==============================================================================
+IF79 :: COMPLETENESS FILTER — DO FRAGMENTS DISTORT ENTROPY?
+==============================================================================
+Question: Does filtering out fragmentary inscriptions change
+the entropy profile?
+
+Completeness distribution: {'Y': 2543}
+
+      Status       N        H2    Tokens   Vocab
+           Y    2543     3.743     11280     592
+
+  No 'Incomplete' marked inscriptions found.
+  Checking for other completeness markers...
+    'Y': 2543 inscriptions
+==============================================================================
+IF80 :: POSITIONAL GRAMMAR — FIRST/LAST/MEDIAL-ONLY SIGNS
+==============================================================================
+Question: Which signs are structurally locked to specific positions?
+
+[FIRST-DOMINANT] Signs appearing >70% at position 0:
+    G526: 100.0% first (12/12)
+    G161: 100.0% first (10/10)
+    G400: 89.3% first (293/328)
+    G151: 88.1% first (59/67)
+    G527: 87.2% first (41/47)
+    G156: 85.0% first (68/80)
+    G520: 85.0% first (198/233)
+    G423: 83.3% first (5/6)
+    G426: 80.0% first (4/5)
+    G869: 80.0% first (4/5)
+    G241: 80.0% first (8/10)
+    G401: 80.0% first (4/5)
+    G136: 80.0% first (4/5)
+    G621: 78.9% first (15/19)
+    G154: 78.4% first (29/37)
+
+[LAST-DOMINANT] Signs appearing >70% at final position:
+     G27: 100.0% last (5/5)
+    G201: 100.0% last (5/5)
+    G370: 100.0% last (6/6)
+    G545: 100.0% last (8/8)
+     G91: 94.1% last (16/17)
+    G501: 93.5% last (29/31)
+    G905: 90.9% last (10/11)
+    G853: 90.0% last (9/10)
+    G347: 88.9% last (8/9)
+    G817: 87.6% last (127/145)
+    G491: 85.7% last (12/14)
+    G556: 85.7% last (6/7)
+    G824: 83.3% last (5/6)
+    G465: 83.3% last (5/6)
+    G692: 82.7% last (43/52)
+
+[MEDIAL-DOMINANT] Signs appearing >70% in middle positions:
+    G636: 100.0% medial (19/19)
+    G711: 100.0% medial (12/12)
+    G318: 100.0% medial (12/12)
+    G890: 100.0% medial (11/11)
+    G845: 100.0% medial (40/40)
+     G48: 100.0% medial (14/14)
+    G752: 97.7% medial (43/44)
+     G60: 97.7% medial (171/175)
+    G585: 97.0% medial (32/33)
+    G760: 96.6% medial (84/87)
+      G2: 94.9% medial (553/583)
+    G100: 94.4% medial (85/90)
+    G500: 93.8% medial (15/16)
+    G436: 92.9% medial (13/14)
+    G460: 92.5% medial (37/40)
+
+[POSITIONALLY EXCLUSIVE] Signs at 100% one position (n>=5):
+    G526: 100% FIRST (n=12)
+    G161: 100% FIRST (n=10)
+     G27: 100% LAST (n=5)
+    G201: 100% LAST (n=5)
+    G370: 100% LAST (n=6)
+    G545: 100% LAST (n=8)
+
+[SUMMARY]
+  First-dominant (>70%) signs: 20
+  Last-dominant (>70%) signs: 23
+  Medial-dominant (>70%) signs: 53
+##############################################################################
+RUN COMPLETE — Push to 90: IF75-IF80.
+##############################################################################
+
+Report written to indus_push90_report.txt

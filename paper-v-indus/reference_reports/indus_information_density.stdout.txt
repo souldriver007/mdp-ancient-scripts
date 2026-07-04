@@ -1,0 +1,96 @@
+##############################################################################
+KARP MDP :: PHASE 20 INFORMATION DENSITY BATTERY (IF148-IF150, 150th FINDING)
+##############################################################################
+[load] 958,464 bytes -> memory
+[corpus] 2,543 inscribed, 11,280 tokens
+==============================================================================
+IF148 :: REGISTRY PRECISION -- TICK/ALLOGRAPH RATE, FIXED vs MOBILE
+==============================================================================
+Question: Do Fixed (Registry) departments use allograph/tick variant signs
+at a higher rate than Mobile (Production) departments?
+
+FIXED (Unicorn+Zebu+Gaur): n_objs=1151 tokens=5652 variant=333 rate=5.892%
+MOBILE (Hare+Othr): n_objs=68 tokens=330 variant=14 rate=4.242%
+
+Per-department breakdown:
+  Unicorn: n_objs=1019 tokens=4994 variant=299 rate=5.987%
+  Zebu: n_objs=44 tokens=203 variant=13 rate=6.404%
+  Gaur: n_objs=88 tokens=455 variant=21 rate=4.615%
+  Hare: n_objs=12 tokens=84 variant=0 rate=0.000%
+  Othr: n_objs=56 tokens=246 variant=14 rate=5.691%
+
+  VERDICT: check whether ALL mobile departments individually show a lower
+  rate than ALL fixed departments. If one mobile department (e.g. the Mint)
+  matches the fixed rate while another (e.g. Hare) shows near-zero, the
+  Mobile-vs-Fixed framing is not clean -- the effect may be specific to one
+  production line rather than a general category difference.
+==============================================================================
+IF149 :: THE NORTHERN ARTERY -- HARAPPA(STEATITE) -> MOHENJO-DARO(CLAY)
+==============================================================================
+Question: Is there a rare, specific commodity marker (analogous to G48's
+Mohenjo-daro->Lothal signature) showing Harappa as originator (Steatite)
+and Mohenjo-daro as recipient (Clay)?
+
+Formula-level candidates (len>=2, Harappa-Steatite AND Mohenjo-daro-Clay present): 2
+  G156->G3 | HarappaSteatite=21 MohenjoDaroClay=2 | {'Harappa': Counter({'Steatite': 21}), 'Unknown': Counter({'Other': 4}), 'Mohenjo-daro': Counter({'Steatite': 4, 'Clay': 2})}
+  G390->G3 | HarappaSteatite=1 MohenjoDaroClay=1 | {'Unknown': Counter({'Other': 1}), 'Harappa': Counter({'Steatite': 1, 'Other': 1}), 'Mohenjo-daro': Counter({'Steatite': 2, 'Clay': 1})}
+
+  VERDICT: if candidates are absent, or only match already-known generic
+  reused formulas (not single batches) or ubiquitous Universal-tier signs,
+  this is a NULL RESULT -- no analog to G48 exists for a reverse Harappa-to-
+  Mohenjo-daro trade direction. The G48/Lothal pattern (IF146) may be a
+  genuine one-off tied to Lothal's specific port role.
+==============================================================================
+IF150 :: THE UNIVERSAL ZERO SIGN -- LOWEST-ENTROPY MEDIAL SIGN
+==============================================================================
+Question: Is there a medial (non-header, non-closer) sign so predictable
+in what follows it that it functions as a fixed structural marker rather
+than a free content word?
+
+  Sign  H(next|sign)  n_transitions  total_freq  top_successor
+  G636        -0.000             19          19  ('G240', 19)
+   G35         0.391             13          15  ('G171', 12)
+  G435         0.717             45          46  ('G255', 40)
+  G615         1.954             50          55  ('G503', 34)
+  G752         2.010             43          44  ('G615', 29)
+  G226         2.091             22          26  ('G32', 13)
+  G585         2.160             33          33  ('G17', 20)
+   G97         2.161             10          16  ('G700', 5)
+  G500         2.174             15          16  ('G705', 8)
+  G165         2.261             14          19  ('G900', 7)
+
+[DEEP-DIVE ON WINNER: G636]
+  total occurrences: 19
+  icon distribution: {'NO_ICON': 14, 'Humped bull': 2, 'Gaur': 1, 'Unicorn': 2}
+  site distribution: {'Chanhujo-daro': 1, 'Harappa': 7, 'Unknown': 8, 'Mohenjo-daro': 3}
+  positional role: {'medial': 19}
+    seal 81 | Chanhujo-daro | NO_ICON | pos=1/5 | G740->G636->G240->G0->G2->G817
+    seal 424 | Harappa | NO_ICON | pos=1/4 | G740->G636->G240->G60->G692
+    seal 1058 | Harappa | NO_ICON | pos=2/3 | G740->G690->G636->G240
+    seal 1237 | Unknown | NO_ICON | pos=1/5 | G740->G636->G240->G204->G705->G621
+    seal 1263 | Unknown | NO_ICON | pos=1/4 | G740->G636->G240->G60->G692
+    seal 1320 | Unknown | NO_ICON | pos=2/3 | G400->G740->G636->G240
+    seal 1323 | Harappa | NO_ICON | pos=2/6 | G400->G740->G636->G240->G31->G32->G171
+    seal 1379 | Harappa | Humped bull | pos=1/4 | G740->G636->G240->G60->G692
+    seal 1710 | Unknown | NO_ICON | pos=1/4 | G740->G636->G240->G1->G692
+    seal 1711 | Unknown | NO_ICON | pos=1/4 | G740->G636->G240->G1->G692
+    seal 1712 | Unknown | NO_ICON | pos=1/4 | G740->G636->G240->G60->G692
+    seal 1787 | Harappa | NO_ICON | pos=2/6 | G400->G740->G636->G240->G31->G32->G171
+    seal 1799 | Unknown | NO_ICON | pos=1/2 | G740->G636->G240
+    seal 1842 | Harappa | NO_ICON | pos=2/3 | G740->G690->G636->G240
+    seal 1843 | Unknown | NO_ICON | pos=2/3 | G740->G690->G636->G240
+    seal 1864 | Harappa | Humped bull | pos=2/6 | G400->G740->G636->G240->G31->G32->G171
+    seal 2282 | Mohenjo-daro | Gaur | pos=1/4 | G740->G636->G240->G66->G556
+    seal 2569 | Mohenjo-daro | Unicorn | pos=1/8 | G740->G636->G240->G233->G235->G2->G405->G125->G820
+    seal 2752 | Mohenjo-daro | Unicorn | pos=1/2 | G740->G636->G240
+
+  VERDICT: a sign with H(next|sign)=0 (or near-zero) that is also 100% medial,
+  spans multiple sites, and spans multiple icon departments is best read as a
+  FIXED STRUCTURAL COMPOUND bound to its successor (and often to the header
+  slot), not a free-standing content word -- the clearest sub-header/content
+  structural element found beyond IF90's template itself.
+##############################################################################
+RUN COMPLETE — Information Density Battery (IF148, IF149, IF150). 150 FINDINGS.
+##############################################################################
+
+Report written to indus_information_density_report.txt

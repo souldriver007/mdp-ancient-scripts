@@ -1,0 +1,202 @@
+##############################################################################
+KARP MDP :: PHASE 16 CHRONOMETRIC & SEASONAL BATTERY (IF120-IF124)
+##############################################################################
+[load] 958,464 bytes -> memory
+[corpus] 2,543 inscribed, 11,280 tokens
+==============================================================================
+IF120 :: SYNTACTIC-SLOT SET DIVERSITY — IS THERE A CLOSED 'CALENDAR' SET?
+==============================================================================
+Question: Does a small (3-12 sign) icon-agnostic set occupy the slot
+immediately following header G740, distinct from the long tail of
+ordinary commodity content signs?
+
+Total distinct signs occupying the G740-immediate-successor slot: 142
+
+[SIGNS IN SLOT, n>=10, ranked by icon diversity]
+    G760  icon_diversity=  9  n=65
+    G176  icon_diversity=  7  n=42
+    G100  icon_diversity=  7  n=54
+     G32  icon_diversity=  7  n=32
+    G690  icon_diversity=  6  n=32
+    G390  icon_diversity=  5  n=36
+    G630  icon_diversity=  5  n=14
+    G384  icon_diversity=  5  n=11
+    G904  icon_diversity=  4  n=15
+     G61  icon_diversity=  4  n=13
+    G803  icon_diversity=  4  n=13
+    G482  icon_diversity=  4  n=15
+    G900  icon_diversity=  4  n=30
+    G752  icon_diversity=  4  n=41
+    G388  icon_diversity=  4  n=13
+    G636  icon_diversity=  3  n=12
+    G923  icon_diversity=  3  n=27
+    G798  icon_diversity=  3  n=26
+    G585  icon_diversity=  3  n=17
+    G222  icon_diversity=  3  n=10
+    G840  icon_diversity=  2  n=12
+     G48  icon_diversity=  2  n=14
+    G255  icon_diversity=  2  n=11
+    G460  icon_diversity=  2  n=10
+    G405  icon_diversity=  1  n=11
+    G407  icon_diversity=  1  n=14
+
+Distribution of icon-diversity values across qualifying signs: [9, 7, 7, 7, 6, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1]
+
+  VERDICT: 142 distinct signs occupy this slot with a smooth,
+  continuously-declining icon-diversity distribution ([9, 7, 6, 5, 4, 3]...)
+  — there is NO natural gap or break separating a small closed set from the
+  rest. This does not support a distinct 'calendar sign' sub-class; the
+  slot is occupied by ordinary commodity/content vocabulary of varying
+  generality, consistent with prior findings (IF94/IF106) rather than a
+  new closed temporal category.
+==============================================================================
+IF121 :: TEMPORAL-BASE SEARCH — SIGN CONSISTENTLY PAIRED WITH A NUMERAL
+==============================================================================
+Question: Is there a sign (excluding known commodities G48, G176) that is
+always medial and reliably co-occurs with a numeral, where the numeral
+VARIES across instances (as a 'Year N' marker would)?
+
+Candidates (medial_rate>=95%, numeral-adjacency>=50%, n>=8, excluding G48/G176):
+  G417: medial_rate=100.0%  numeral_adjacency=100.0%  n=8
+
+[DETAIL — G417]
+  Adjacent numeral values across all occurrences: {'G2': 8}
+    seal 1927 | Kalibangan | Unicorn | G892->G890->G417->G2->G56->G91 | adjacent numerals=['G2']
+    seal 1928 | Kalibangan | Unicorn | G892->G890->G417->G2->G56->G91 | adjacent numerals=['G2']
+    seal 1929 | Kalibangan | NO_ICON | G892->G890->G417->G2->G56->G91 | adjacent numerals=['G2']
+    seal 1930 | Kalibangan | Unicorn | G892->G890->G417->G2->G56->G91 | adjacent numerals=['G2']
+    seal 1931 | Kalibangan | Unicorn | G892->G890->G417->G2->G56->G91 | adjacent numerals=['G2']
+    seal 1932 | Kalibangan | Unicorn | G892->G890->G417->G2->G56->G91 | adjacent numerals=['G2']
+    seal 1933 | Kalibangan | Unicorn | G892->G890->G417->G2->G56->G91 | adjacent numerals=['G2']
+    seal 5281 | Kalibangan | Unicorn | G892->G890->G417->G2->G56->G91 | adjacent numerals=['G2']
+
+  VERDICT: G417 passes the surface filter but its adjacent numeral is
+  FIXED to a single value across all 8 occurrences (no variation) —
+  this fails the essential 'Year N' test, which requires the numeral to
+  vary across instances. All 8 occurrences are also part of one
+  fully identical batch formula at a single site. This is a fixed compound
+  sign-pair (already the kind of duplicate-batch pattern seen elsewhere,
+  e.g. IF89), not a temporal/dating marker. No 'Regnal Year' or 'Dated
+  Batch' marker found.
+==============================================================================
+IF122 :: HARVEST-CYCLE METROLOGY — FIXED CYCLES OF 6/12 IN AG RECORDS?
+==============================================================================
+Question: Do Agricultural (G400-headed or Phyt-icon) records show fixed
+numerical cycles (e.g. consistently 6 or 12) versus Mint/Copper
+(Othr/Hare-icon) records, suggesting a seasonal harvest/tax cycle?
+
+--- Agricultural (G400-headed or Phyt icon): n_strokes=20 ---
+  distribution: {1: 5, 2: 4, 3: 4, 4: 7}
+  modal: [(4, 7), (1, 5), (3, 4)]
+  contains a value of 6 or 12: False
+
+--- Mint/Copper (Othr/Hare icon): n_strokes=4 ---
+  distribution: {1: 1, 2: 1, 3: 1, 4: 1}
+  modal: [(1, 1), (4, 1), (2, 1)]
+  contains a value of 6 or 12: False
+
+  VERDICT: Both groups have very small sample sizes (agricultural n=20,
+  mint/copper n=4 strokes) — far too sparse to establish or rule out a
+  seasonal cycle claim with confidence. Neither group shows any stroke
+  value of 6 or 12 (observed corpus numeral range is dominated by 1-5, per
+  IF52/IF64's documented 5-numeral register G1-G5). No evidence for a
+  6/12-based harvest cycle; this should be marked DATA-INSUFFICIENT rather
+  than falsified or confirmed.
+==============================================================================
+IF123 :: BATCH SERIAL-NUMBER TEST — DOES A SIGN DIFFER BETWEEN CISI CLUSTERS?
+==============================================================================
+Question: Within the IF109 mint-batch duplicate group (formula+icon
+identical by construction), do the two CISI sub-clusters (M-551-565 vs
+M-1503-1513) differ by even one sign, i.e. could a 'batch ID' sign have
+been overlooked?
+
+Copies of G740->G752->G615->G503: 29
+
+  seal 2275 | cisi=None | icon=Othr | G740->G752->G615->G503
+  seal 2308 | cisi=None | icon=Othr | G740->G752->G615->G503
+  seal 2458 | cisi=None | icon=Othr | G740->G752->G615->G503
+  seal 2520 | cisi=None | icon=Othr | G740->G752->G615->G503
+  seal 3760 | cisi=M-1503 | icon=Othr | G740->G752->G615->G503
+  seal 3761 | cisi=M-1504 | icon=Othr | G740->G752->G615->G503
+  seal 3762 | cisi=M-1505 | icon=Othr | G740->G752->G615->G503
+  seal 3763 | cisi=M-1506 | icon=Othr | G740->G752->G615->G503
+  seal 3764 | cisi=M-1507 | icon=Othr | G740->G752->G615->G503
+  seal 3765 | cisi=M-1508 | icon=Othr | G740->G752->G615->G503
+  seal 3766 | cisi=M-1509 | icon=Othr | G740->G752->G615->G503
+  seal 3767 | cisi=M-1512 | icon=Othr | G740->G752->G615->G503
+  seal 3768 | cisi=M-1513 | icon=Othr | G740->G752->G615->G503
+  seal 4025 | cisi=M-2046 | icon=Gaur | G740->G752->G615->G503
+  seal 3023 | cisi=M-551 | icon=Othr | G740->G752->G615->G503
+  seal 3024 | cisi=M-552 | icon=Othr | G740->G752->G615->G503
+  seal 3025 | cisi=M-553 | icon=Othr | G740->G752->G615->G503
+  seal 3026 | cisi=M-554 | icon=Othr | G740->G752->G615->G503
+  seal 3027 | cisi=M-555 | icon=Othr | G740->G752->G615->G503
+  seal 3028 | cisi=M-556 | icon=Othr | G740->G752->G615->G503
+  seal 3029 | cisi=M-557 | icon=Othr | G740->G752->G615->G503
+  seal 3030 | cisi=M-558 | icon=Othr | G740->G752->G615->G503
+  seal 3031 | cisi=M-559 | icon=Othr | G740->G752->G615->G503
+  seal 3032 | cisi=M-560 | icon=Othr | G740->G752->G615->G503
+  seal 3033 | cisi=M-561 | icon=Othr | G740->G752->G615->G503
+  seal 3034 | cisi=M-562 | icon=Othr | G740->G752->G615->G503
+  seal 3035 | cisi=M-563 | icon=Othr | G740->G752->G615->G503
+  seal 3036 | cisi=M-564 | icon=Othr | G740->G752->G615->G503
+  seal 3037 | cisi=M-565 | icon=Othr | G740->G752->G615->G503
+
+Distinct sign sequences across all 29 copies: 1
+
+  VERDICT: All 29 copies, across both the M-551-565 and M-1503-1513
+  CISI clusters, share EXACTLY the same 4-sign sequence — 1 distinct
+  variant(s) total. FALSIFIES the 'single differing sign = batch/date ID'
+  hypothesis for this formula: because this duplicate group was defined by
+  exact formula+icon match (IF47/IF109's methodology), it cannot by
+  construction contain internal sign variation. If a batch/date marker
+  exists, it must live OUTSIDE the sign sequence itself (e.g. in physical
+  features not captured by glyph_sequence, such as incised marks noted
+  only in the 'feature' quality field, or is simply not present in this
+  script system at all).
+==============================================================================
+IF124 :: TICK-AS-TIME — DOES MODIFIER STATUS CORRELATE WITH MATERIAL?
+==============================================================================
+Question: For IF91's base->modifier ('tick') pairs, does the modified sign
+consistently skew toward one material (e.g. Steatite) while the base skews
+toward another (e.g. Faience), which would support a 'tick = end-of-cycle
+status' reading?
+
+Attested base->modifier pairs with n>=3 both sides: 20
+
+  G465(Steatite=50%,n=6) -> G467(Steatite=57%,n=7)
+  G465(Steatite=50%,n=6) -> G468(Steatite=62%,n=8)
+  G465(Steatite=50%,n=6) -> G470(Steatite=33%,n=3)
+  G465(Steatite=50%,n=6) -> G472(Steatite=40%,n=5)
+  G263(Steatite=40%,n=5) -> G267(Steatite=75%,n=4)
+  G263(Steatite=40%,n=5) -> G268(Steatite=33%,n=3)
+  G263(Steatite=40%,n=5) -> G269(Steatite=88%,n=8)
+  G263(Steatite=40%,n=5) -> G272(Steatite=50%,n=4)
+  G250(Steatite=88%,n=8) -> G252(Steatite=67%,n=6)
+  G920(Steatite=71%,n=112) -> G921(Steatite=83%,n=12)
+  G920(Steatite=71%,n=112) -> G923(Steatite=51%,n=37)
+  G920(Steatite=71%,n=112) -> G924(Steatite=67%,n=6)
+  G803(Steatite=59%,n=103) -> G804(Steatite=62%,n=8)
+  G803(Steatite=59%,n=103) -> G805(Steatite=33%,n=3)
+  G803(Steatite=59%,n=103) -> G806(Steatite=50%,n=100)
+  G353(Steatite=75%,n=4) -> G354(Steatite=67%,n=6)
+  G420(Steatite=67%,n=3) -> G421(Steatite=0%,n=4)
+  G420(Steatite=67%,n=3) -> G422(Steatite=14%,n=7)
+  G420(Steatite=67%,n=3) -> G423(Steatite=20%,n=5)
+  G420(Steatite=67%,n=3) -> G426(Steatite=80%,n=5)
+
+Pairs where BASE has higher Steatite-rate: 12
+Pairs where MODIFIER has higher Steatite-rate: 8
+Pairs tied: 0
+
+  VERDICT: No consistent direction — base-higher and modifier-higher cases
+  are roughly balanced (12 vs 8 of 20), with no dominant
+  pattern either way. This does NOT support the 'tick = material-linked
+  status marker' hypothesis; material choice appears independent of
+  base/modifier status in the glyph_similarity pairs. The 'Equinox
+  Allograph' / end-of-cycle reading of ticks is not supported by this test.
+##############################################################################
+RUN COMPLETE — Chronometric & Seasonal Battery IF120-IF124. 134 FINDINGS.
+##############################################################################
+
+Report written to indus_chronometric_report.txt

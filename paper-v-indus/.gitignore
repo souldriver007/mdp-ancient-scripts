@@ -1,0 +1,12 @@
+# MDP Paper V release — generated artefacts stay out of git
+
+# Fetched at run time (licence pending; hash-verified by data/fetch_lipi_corpus.py)
+lipi_inscriptions.csv
+lipi_xlits.csv
+
+# Fresh script outputs (the committed truth lives in reference_reports/)
+*_report.txt
+
+# Python
+__pycache__/
+*.pyc

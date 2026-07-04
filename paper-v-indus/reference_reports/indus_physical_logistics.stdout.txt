@@ -1,0 +1,153 @@
+##############################################################################
+KARP MDP :: PHASE 19 PHYSICAL LOGISTICS & TRADE BALANCE BATTERY
+##############################################################################
+[load] 958,464 bytes -> memory
+[corpus] 2,543 inscribed, 11,280 tokens
+==============================================================================
+IF133 :: OBJECT-TYPE vs CLOSER CORRELATION
+==============================================================================
+Question: Do the three closers (G817/G820/G861, IF75) correlate with
+different physical object-type feature tags (TAG vs TAB vs SEAL)?
+
+--- G817 (last position, n=127, n_with_feature_tag=127) ---
+    SEAL:S: 87 (68.5%)
+    SEAL:R: 14 (11.0%)
+    TAG:B: 10 (7.9%)
+    TAB:B: 9 (7.1%)
+    TAB:I: 3 (2.4%)
+    SEAL: 2 (1.6%)
+    POT:T:s: 1 (0.8%)
+    POT:T:g: 1 (0.8%)
+--- G820 (last position, n=121, n_with_feature_tag=121) ---
+    SEAL:S: 83 (68.6%)
+    SEAL:R: 19 (15.7%)
+    TAB:B: 10 (8.3%)
+    TAB:I: 2 (1.7%)
+    MISC: 1 (0.8%)
+    POT:T:g: 1 (0.8%)
+    SEAL: 1 (0.8%)
+    SEAL:L: 1 (0.8%)
+--- G861 (last position, n=118, n_with_feature_tag=118) ---
+    SEAL:S: 84 (71.2%)
+    TAB:B: 13 (11.0%)
+    SEAL:R: 9 (7.6%)
+    POT:T:g: 2 (1.7%)
+    MISC: 2 (1.7%)
+    TAG:L: 2 (1.7%)
+    TAG: 2 (1.7%)
+    SEAL: 2 (1.7%)
+
+  VERDICT: if all three closers show near-identical object-type distributions
+  (dominated by the same tag, e.g. SEAL:S), this FALSIFIES a differentiated
+  physical-action-per-closer hypothesis -- the closers differentiate document
+  class by content/department (IF75), not by physical medium or shipping status.
+==============================================================================
+IF134 :: OBJECT-TYPE vs DEPARTMENT -- MOBILE vs FIXED MEDIA
+==============================================================================
+Question: Which animal departments operate primarily on mobile media
+(clay tags / copper tokens) vs fixed media (steatite seals)?
+
+        Department     n   Mobile%   Fixed%  breakdown
+              Hare    12    100.0%     0.0%  {'Mobile': 12}
+              Othr    56     87.5%     8.9%  {'Fixed': 5, 'Other': 2, 'Mobile': 49}
+   Anthropomorphic    14     71.4%     7.1%  {'Other': 3, 'Mobile': 10, 'Fixed': 1}
+  Composite animal    11     63.6%    36.4%  {'Fixed': 4, 'Mobile': 7}
+          Elephant    51     43.1%    54.9%  {'Fixed': 28, 'Other': 1, 'Mobile': 22}
+              Goat    19     21.1%    47.4%  {'Fixed': 9, 'Other': 6, 'Mobile': 4}
+              Bull     7     14.3%    28.6%  {'Mobile': 1, 'Other': 4, 'Fixed': 2}
+    Composite bull     7     14.3%    85.7%  {'Fixed': 6, 'Mobile': 1}
+     Water buffalo    15     13.3%    86.7%  {'Fixed': 13, 'Mobile': 2}
+             Tiger    20     10.0%    85.0%  {'Fixed': 17, 'Other': 1, 'Mobile': 2}
+              Gaur    88      6.8%    86.4%  {'Fixed': 76, 'Other': 6, 'Mobile': 6}
+        Rhinoceros    63      4.8%    34.9%  {'Fixed': 22, 'Other': 38, 'Mobile': 3}
+           Unicorn  1019      3.5%    92.1%  {'Fixed': 939, 'Mobile': 36, 'Other': 44}
+              Mult    39      2.6%     5.1%  {'Other': 36, 'Mobile': 1, 'Fixed': 2}
+              Zebu    44      2.3%    88.6%  {'Fixed': 39, 'Other': 4, 'Mobile': 1}
+              Fish    21      0.0%     0.0%  {'Other': 21}
+       Humped bull    44      0.0%    11.4%  {'Other': 39, 'Fixed': 5}
+              Phyt    27      0.0%     0.0%  {'Other': 27}
+             Scene    16      0.0%    12.5%  {'Other': 14, 'Fixed': 2}
+   Two-horned bull     5      0.0%    40.0%  {'Other': 3, 'Fixed': 2}
+               Crs     5      0.0%     0.0%  {'Other': 5}
+              Cros     8      0.0%     0.0%  {'Other': 8}
+
+  VERDICT: departments with high Mobile% (Hare, Othr, Anthropomorphic) are
+  Production/Transit departments running on token/tag media; departments with
+  high Fixed% (Unicorn, Zebu, Gaur, Tiger) are Storage/Registry departments
+  running on seal media. Distinguishes physical-taxonomy tiers beyond icon/script
+  decoupling (IF100).
+==============================================================================
+IF146 :: THE IMPERIAL TRADE BALANCE -- G48 AND THE UNIVERSAL CONSTANT
+==============================================================================
+Question: For G48 and the Universal Constant (G741->G60->G920), which site
+holds the Steatite originals (Originator) vs the Clay impressions (Recipient)?
+
+--- G48 (any inscription containing G48) ---
+  Harappa | Faience: 1
+  Lothal | Clay: 9
+  Mohenjo-daro | Silver: 1
+  Mohenjo-daro | Steatite: 2
+  Unknown | Other/Unknown: 1
+
+--- Universal Constant G741->G60->G920 (anywhere in sequence) ---
+  Chanhujo-daro | Steatite: 1
+  Harappa | Clay: 1
+  Harappa | Steatite: 3
+  Kalibangan | Steatite: 1
+  Lothal | Steatite: 1
+  Mohenjo-daro | Clay: 2
+  Mohenjo-daro | Steatite: 17
+  Unknown | Other/Unknown: 4
+
+  VERDICT: a site holding predominantly Steatite copies of a formula is the
+  likely ORIGINATOR (authorizing seal); a site holding predominantly Clay
+  copies is the likely RECIPIENT (receiving impression). Check whether G48's
+  distribution shows Mohenjo-daro=Steatite / Lothal=Clay -- if so, this maps a
+  concrete authorize-and-receive trade direction for the ivory-export candidate.
+==============================================================================
+IF147 :: SCRIBE-HAND CV AUDIT -- TOP 5 DUPLICATE BATCHES
+==============================================================================
+Question: Do the top 5 duplicate formula+icon batches (IF109) show tight
+dimensional CV (single scribe/workshop) or loose CV (guild/decentralised)?
+IMPORTANT: verify site/material homogeneity before interpreting CV --
+a 'duplicate formula' spanning multiple sites is NOT a single batch.
+
+--- G520->G240->G2->G405->G501 | icon=Unicorn | n_copies=29 ---
+  sites: {'Unknown': 28, 'Harappa': 1}
+  materials: {'Other/Unknown': 28, 'Clay': 1}
+  Width: only 1 usable measurements -- insufficient
+  Height: only 0 usable measurements -- insufficient
+
+--- G740->G752->G615->G503 | icon=Othr | n_copies=28 ---
+  sites: {'Unknown': 4, 'Mohenjo-daro': 24}
+  materials: {'Other/Unknown': 4, 'Copper': 24}
+  Width:  n=24 mean=33.49 CV=5.46%
+  Height: n=24 mean=24.58 CV=6.59%
+
+--- G156->G3 | icon=NO_ICON | n_copies=22 ---
+  sites: {'Harappa': 21, 'Mohenjo-daro': 1}
+  materials: {'Steatite': 22}
+  Width:  n=22 mean=11.67 CV=29.79%
+  Height: n=22 mean=7.62 CV=44.55%
+
+--- G400->G740->G176 | icon=NO_ICON | n_copies=21 ---
+  sites: {'Unknown': 3, 'Harappa': 17, 'Mohenjo-daro': 1}
+  materials: {'Other/Unknown': 3, 'Steatite': 15, 'Faience': 2, 'Ivory': 1}
+  Width:  n=17 mean=12.79 CV=36.98%
+  Height: n=16 mean=7.85 CV=24.20%
+
+--- G700->G33 | icon=NO_ICON | n_copies=12 ---
+  sites: {'Harappa': 9, 'Unknown': 3}
+  materials: {'Faience': 2, 'Clay': 2, 'Steatite': 5, 'Other/Unknown': 3}
+  Width:  n=5 mean=14.18 CV=4.64%
+  Height: n=5 mean=7.70 CV=12.02%
+
+  VERDICT: only groups concentrated at a SINGLE site/material give a valid
+  scribal-hand CV reading. Groups spanning multiple sites are reused generic
+  formulas, not single production runs -- their high CV reflects heterogeneous
+  contexts, not workshop indiscipline. 'Duplicate formula' != 'single batch'.
+##############################################################################
+RUN COMPLETE — Physical Logistics Battery (IF133, IF134, IF146, IF147).
+##############################################################################
+
+Report written to indus_physical_logistics_report.txt

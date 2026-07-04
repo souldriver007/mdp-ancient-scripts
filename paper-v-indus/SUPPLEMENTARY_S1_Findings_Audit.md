@@ -3,6 +3,8 @@
 ### 161 Findings (WF1–WF10 + IF1–IF161, plus b-series validations) | 4 July 2026 rev. 2 — Cross-checked against KARP Indus Graph
 ### STATUS: adversarially audited (8/10), kill-tested, out-of-corpus validated — FROZEN FOR PAPER V ASSEMBLY (one open item: IF155b)
 
+> **Document structure note (rev. 2).** This ledger is layered by design. Sections 1–8 are the original audit, compiled at the 150-finding mark and preserved verbatim per the Glass Box commitment — including figures that were subsequently corrected. Sections 9–15 record everything after: the adversarial audit and its corrections (§9.1 **supersedes** any conflicting figure in §§1–8), the kill-test and integrity batteries (IF151–IF160), and the expansion-corpus validation series (IF161 + b-series). When in doubt, later sections override earlier ones, and §15's assembly rules are binding for Paper V.
+
 ---
 
 ## 1. CORPUS PROFILE
@@ -531,7 +533,7 @@ All scripts: stdlib only, read-only on indus.db, run with `python scriptname.py`
 
 ## 7. AUDIT METHODOLOGY NOTE
 
-This document was cross-checked against the live KARP Indus Graph. As of this revision, the graph holds 150 `paper-v`-tagged findings from WF1–WF10 and IF46–IF150 (IF1–IF45 predate the tagging convention and are retained from the original audit). Every finding ID from IF125 through IF150 in this revision was pulled directly from graph node summaries and details via `list(tags=["paper-v"], type="finding")`, not re-derived from memory. See `MDP_Paper_V_Findings_Master_Node_List.md` (or §8 below) for the complete node-ID cross-reference. Two full falsification branches (§2.O, §2.Q) plus a growing list of individually falsified sub-hypotheses (§3, now 31 entries) are retained in full rather than trimmed, per the project's Glass Box commitment.
+This document was cross-checked against the live KARP Indus Graph. Sections 1–8 were compiled when the graph held 150 `paper-v`-tagged findings from WF1–WF10 and IF46–IF150 (IF1–IF45 predate the tagging convention and are retained from the original audit); the graph now holds 161 findings plus the b-series validations, cross-referenced in §14. Every finding ID from IF125 through IF161 in this revision was pulled directly from graph node summaries and details, not re-derived from memory. See `MDP_Paper_V_Findings_Master_Node_List.md` (or §8 below) for the complete node-ID cross-reference. Two full falsification branches (§2.O, §2.Q) plus a growing list of individually falsified sub-hypotheses (§3, now 31 entries) are retained in full rather than trimmed, per the project's Glass Box commitment.
 
 ---
 

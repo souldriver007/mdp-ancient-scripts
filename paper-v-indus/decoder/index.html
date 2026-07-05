@@ -290,10 +290,17 @@ $("tabRead").onclick=()=>{ $("tabRead").classList.add("on"); $("tabWrite").class
 $("tabWrite").onclick=()=>{ $("tabWrite").classList.add("on"); $("tabRead").classList.remove("on"); $("readPane").style.display="none"; $("writePane").style.display=""; renderCompose(); };
 
 renderGrid();
-// deep link (#CISI or #idNNN) → else open on the Lothal ivory docket
-const hash = decodeURIComponent(location.hash.slice(1));
-let starter = hash ? SEALS.find(s=>s.c===hash || ("id"+s.i)===hash) : null;
-starter = starter || SEALS.find(s=>s.c==="L-161") || SEALS.find(s=>viol(s.q).length===0 && s.q.length===4);
+// deep link (#CISI like L-161, case-insensitive; or #idNNN; or bare seal id number)
+function findByHash(){
+  const h = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
+  if (!h) return null;
+  return SEALS.find(s => s.c.toLowerCase()===h)
+      || SEALS.find(s => ("id"+s.i)===h || String(s.i)===h)
+      || SEALS.find(s => s.c.toLowerCase().endsWith("-"+h));
+}
+function openSeal(s){ if(!s) return; current=s; $("tabRead").click(); renderGrid(); printReceipt(s.q, s); }
+window.addEventListener("hashchange", ()=> openSeal(findByHash()));
+let starter = findByHash() || SEALS.find(s=>s.c==="L-161") || SEALS.find(s=>viol(s.q).length===0 && s.q.length===4);
 if (starter){ current=starter; renderGrid(); printReceipt(starter.q, starter); }
 </script>
 </body>

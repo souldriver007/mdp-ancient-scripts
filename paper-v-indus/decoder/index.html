@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Indus Decoder — read 4,500-year-old documents in your browser</title>
+<meta name="description" content="Click any of 2,543 real Indus Valley documents and watch the MDP Paper V grammar print its functional reading — or write your own and see if the Bronze Age clerk accepts it.">
+<meta property="og:title" content="The Indus Decoder">
+<meta property="og:description" content="2,543 real Indus Valley documents, decoded live by the grammar that parses 80% of unseen inscriptions. Write your own — the clerk will judge it.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Indus Decoder">
+<meta name="twitter:description" content="Read 4,500-year-old paperwork in your browser — MDP Paper V, DOI 10.17613/3ez9b-r6a76.">
+<script src="decoder_data.js"></script>
+<style>
+:root { --ink:#2b2119; --paper:#efe6d3; --clay:#8a4a2b; --claydeep:#5f2f1a; --steat:#c9c2b2; --pass:#2f5d3a; --fail:#8c2f22; --bg:#1a1613; --panel:#241e18; --line:#3a3028; --dim:#7a6f5d; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--steat); font-family:Georgia,'Times New Roman',serif; }
+.wrap { max-width:1180px; margin:0 auto; padding:26px 18px 70px; }
+header { border-bottom:1px solid var(--claydeep); padding-bottom:16px; margin-bottom:18px; }
+.eyebrow { font:10px/1 monospace; letter-spacing:.28em; color:var(--clay); }
+h1 { font-size:clamp(26px,4.5vw,42px); margin:6px 0 4px; color:var(--paper); letter-spacing:-.01em; }
+.sub { font-size:15px; max-width:660px; margin:0; }
+.tabs { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+.tab { font:11px/1 monospace; letter-spacing:.12em; padding:8px 16px; background:transparent; color:var(--steat); border:1px solid var(--claydeep); cursor:pointer; }
+.tab.on { background:var(--clay); color:var(--paper); border-color:var(--clay); }
+.cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,420px); gap:22px; align-items:start; }
+@media (max-width:820px){ .cols{ grid-template-columns:1fr; } .receiptwrap{ position:static !important; } }
+.filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.filters input,.filters select { font:12px monospace; background:#171310; color:var(--paper); border:1px solid var(--line); padding:7px 9px; }
+.stats { font:11px monospace; color:var(--dim); margin-bottom:12px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(212px,1fr)); gap:11px; }
+.card { background:var(--panel); border:1px solid var(--line); padding:13px; border-radius:3px; cursor:pointer; transition:all .15s; }
+.card:hover { border-color:var(--clay); transform:translateY(-2px); }
+.card.sel { border-color:var(--clay); }
+.card .top { font:9.5px monospace; color:var(--clay); letter-spacing:.14em; }
+.chips { display:flex; flex-wrap:wrap; gap:4px; margin:9px 0; }
+.chip { font:10.5px monospace; padding:3px 5px; background:#171310; border:1px solid var(--line); color:var(--paper); }
+.chip.d { color:#6a5f52; }
+.card .meta { font:9.5px monospace; color:var(--dim); margin-top:6px; }
+.card .verd { font:9px monospace; letter-spacing:.15em; margin-top:6px; }
+.more { margin:16px auto 0; display:block; font:11px monospace; letter-spacing:.12em; padding:9px 22px; background:transparent; color:var(--steat); border:1px solid var(--line); cursor:pointer; }
+.more:hover { border-color:var(--clay); }
+.receiptwrap { position:sticky; top:14px; }
+.printerhead { background:#0f0c0a; padding:9px 14px 4px; border:1px solid var(--line); border-bottom:none; border-radius:6px 6px 0 0; font:9.5px monospace; letter-spacing:.25em; color:var(--dim); text-align:center; }
+.receipt { background:var(--paper); color:var(--ink); padding:20px 22px 26px; font:12.5px/1.6 'Courier New',monospace; min-height:280px; border-left:1px solid var(--line); border-right:1px solid var(--line);
+  background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(90,60,30,.05) 27px 28px); }
+.perf { height:16px; background:radial-gradient(circle at 8px -6px,transparent 7px,var(--paper) 8px); background-size:16px 16px; background-repeat:repeat-x; border-left:1px solid var(--line); border-right:1px solid var(--line); }
+.footer { font:10px/1.6 monospace; color:#6a5f52; margin-top:12px; }
+.rl { animation:feed .28s ease-out both; }
+@keyframes feed { from{ transform:translateY(-12px); opacity:0; } to{ transform:none; opacity:1; } }
+.stamp { animation:stampin .45s ease-out both; margin:16px auto 0; width:fit-content; padding:6px 18px; border:3px double var(--pass); color:var(--pass); font-weight:bold; letter-spacing:.2em; font-size:15px; transform:rotate(-8deg); }
+.stamp.bad { border-color:var(--fail); color:var(--fail); }
+@keyframes stampin { 0%{ transform:rotate(-8deg) scale(2.2); opacity:0; } 60%{ transform:rotate(-8deg) scale(.95); opacity:1; } 100%{ transform:rotate(-8deg) scale(1); opacity:1; } }
+@media (prefers-reduced-motion:reduce){ .rl,.stamp{ animation:none; } }
+.palgrp { margin-bottom:10px; }
+.palgrp .t { font:9.5px monospace; color:var(--dim); margin-bottom:5px; }
+.palbtn { font:10.5px monospace; padding:6px 9px; background:#171310; color:var(--paper); border:1px solid var(--line); cursor:pointer; margin:0 5px 5px 0; }
+.palbtn:hover { background:var(--clay); }
+.palbtn small { color:var(--dim); }
+.composeline { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
+.cchip { font:11.5px monospace; padding:4px 7px; background:var(--claydeep); color:var(--paper); cursor:pointer; }
+.clear { font:9.5px monospace; padding:4px 8px; background:transparent; color:var(--dim); border:1px solid var(--line); cursor:pointer; margin-left:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SOULDRIVER RESEARCH · MDP PAPER V · DOI 10.17613/3EZ9B-R6A76</div>
+    <h1>The Indus Decoder</h1>
+    <p class="sub">Every inscribed object in the corpus — 2,543 documents. Click one and the grammar that parses 80% of unseen inscriptions prints its functional reading: <em>roles, not words.</em></p>
+    <details style="margin-top:10px;font-size:13px;max-width:660px">
+      <summary style="cursor:pointer;color:#a08a5a;font:11px monospace;letter-spacing:.12em">WHAT AM I LOOKING AT?</summary>
+      <div style="padding:10px 0 2px;line-height:1.6;color:#b3a98f">
+        These are real archaeological objects — seals and tags from Mohenjo-daro, Harappa, Lothal and beyond, c. 2600–1900 BC. Nobody can pronounce their signs. But research published in 2026 (MDP Paper V) showed the inscriptions obey a four-rule <em>document grammar</em>: header → content → quantity → closer, like a receipt. The decoder runs those exact rules live. <b>ACCEPTED</b> means the document fits the grammar; <b>FLAGGED</b> means the simple four-rule version can't parse it — mostly long compound documents, the paper's documented ~21% residue. The labels describe each sign's <em>role</em> in the system, not its translation — no one knows what the words sounded like, and this page doesn't pretend to.
+      </div>
+    </details>
+    <div class="tabs">
+      <button class="tab on" id="tabRead">READ THE ARCHIVE</button>
+      <button class="tab" id="tabWrite">WRITE YOUR OWN</button>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <div id="readPane">
+        <div class="filters">
+          <input id="fQ" placeholder="search CISI or G-sign…" size="18">
+          <select id="fSite"><option value="">all sites</option></select>
+          <select id="fIcon"><option value="">all offices</option></select>
+          <select id="fVerd"><option value="">accepted + flagged</option><option value="ok">accepted only</option><option value="bad">flagged only</option></select>
+          <select id="fLen"><option value="3">length ≥ 3</option><option value="1">all lengths</option><option value="7">length ≥ 7</option><option value="11">monsters (≥ 11)</option></select>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="grid" id="grid"></div>
+        <button class="more" id="more">SHOW MORE</button>
+      </div>
+      <div id="writePane" style="display:none">
+        <div style="background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:3px">
+          <div style="font:10px monospace;letter-spacing:.2em;color:var(--clay);margin-bottom:12px">SIGN PALETTE — BUILD A DOCUMENT, THE CLERK WILL JUDGE IT</div>
+          <div id="palette"></div>
+          <div class="composeline">
+            <span style="font:10px monospace;color:var(--dim)">YOUR SEAL:</span>
+            <span id="composed"></span>
+            <button class="clear" id="clearBtn">CLEAR</button>
+          </div>
+          <div style="font:10px/1.6 monospace;color:var(--dim);margin-top:10px">tip: click a placed sign to remove it · try opening with a numeral and meet rule R4</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="receiptwrap">
+      <div class="printerhead">◈ BUREAU PRINTER · SEAL READER MK-V ◈</div>
+      <div class="receipt" id="receipt"><div style="color:#8a7c62;text-align:center;padding-top:90px">— select a tablet from the archive —</div></div>
+      <div class="perf"></div>
+      <div class="footer">Functional decode per Sharman (2026), MDP Paper V — DOI 10.17613/3ez9b-r6a76. Grammar and data regenerate from the open database: run <b>build_decoder_data.py</b>. Full paper &amp; scripts: github.com/souldriver007/mdp-ancient-scripts</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CL = {}, DET = {};
+for (const [k,v] of Object.entries(INDUS_DATA.CL)) CL[+k] = v;
+for (const [k,v] of Object.entries(INDUS_DATA.DET)) DET[+k] = v;
+const SEALS = INDUS_DATA.SEALS;
+const STROKES = new Set([1,2,3,4,5,6,7,8,9,10]);
+const cls = g => CL[g] || "M";
+
+// EXACT port of the v3 checker (indus_holdout_parse / if161_leakage_check)
+// Parity-verified against the Python implementation: identical verdicts,
+// identical 74.2% corpus pass rate.
+function viol(s){
+  const L=s.length, cs=s.map(cls), v=[];
+  for (let i=0;i<L-1;i++){
+    if (cs[i]==="M" && cs[i+1]==="H") v.push(["R1",i]);
+    if (cs[i]==="T" && cs[i+1]==="M") v.push(["R2",i]);
+  }
+  for (let i=0;i<L;i++){
+    const need = DET[s[i]];
+    if (need !== undefined && ((i<L-1 && s[i+1]!==need) || i===L-1)) v.push(["R3",i]);
+  }
+  if (L && STROKES.has(s[0])) v.push(["R4",0]);
+  return v;
+}
+const RULETXT = { R1:"header after content within a record", R2:"content resumes after a closer", R3:"bound compound broken", R4:"document opens with a numeral" };
+
+const DEPT = { Unicorn:"OFFICE OF THE UNICORN — general commerce", Elephant:"OFFICE OF THE ELEPHANT — ivory & export",
+  Tiger:"OFFICE OF THE TIGER", Zebu:"OFFICE OF THE ZEBU", Gaur:"OFFICE OF THE GAUR", Othr:"THE MINT — abstract-emblem office",
+  Rhinoceros:"OFFICE OF THE RHINOCEROS", Hare:"OFFICE OF THE HARE", Buffalo:"OFFICE OF THE BUFFALO", Goat:"OFFICE OF THE GOAT" };
+
+function gloss(g,i,seq){
+  if (g===0) return {t:"…damaged sign…", c:"#9a8c72"};
+  if (g===2) return {t:"2 × — STANDARD LOT", c:"#2f5d3a"};
+  if (STROKES.has(g)) return {t:`${g} × — quantity (${g} strokes)`, c:"#2f5d3a"};
+  if (g===740) return {t:"COMMERCE HEADER — opens a trade record", c:"#5f2f1a"};
+  if (g===700) return {t:"AUDIT HEADER — the inspection register", c:"#5f2f1a"};
+  if (g===400) return {t:"LIVESTOCK HEADER", c:"#5f2f1a"};
+  if (g===920 && i===seq.length-1) return {t:"IMPERIAL FULL STOP — grand terminal", c:"#4a3a6b"};
+  if (g===817) return {t:"CLOSER — document class A", c:"#4a3a6b"};
+  if (g===820) return {t:"CLOSER — document class B", c:"#4a3a6b"};
+  if (g===861) return {t:"CLOSER — document class C", c:"#4a3a6b"};
+  if (g===636) return {t:"bound modifier (fused to G240)", c:"#2b2119"};
+  if (g===48) return {t:"commodity — the ivory-route item", c:"#2b2119"};
+  const c = cls(g);
+  if (c==="H") return {t:"header-class sign (record opener)", c:"#5f2f1a"};
+  if (c==="T") return {t:"terminal-class sign (record closer)", c:"#4a3a6b"};
+  return {t:"content — commodity / identifier", c:"#2b2119"};
+}
+
+// ---------- gallery ----------
+let shown = 48, current = null, compose = [];
+const $ = id => document.getElementById(id);
+
+const sites = [...new Set(SEALS.map(s=>s.s))].sort();
+const icons = [...new Set(SEALS.map(s=>s.a).filter(Boolean))].sort();
+sites.forEach(s=>{ const o=document.createElement("option"); o.value=o.textContent=s; $("fSite").append(o); });
+icons.forEach(s=>{ const o=document.createElement("option"); o.value=o.textContent=s; $("fIcon").append(o); });
+
+function filtered(){
+  const q = $("fQ").value.trim().toLowerCase(), site=$("fSite").value, ic=$("fIcon").value,
+        vd=$("fVerd").value, ml=+$("fLen").value;
+  return SEALS.filter(s=>{
+    if (s.q.length < ml) return false;
+    if (site && s.s!==site) return false;
+    if (ic && s.a!==ic) return false;
+    if (q){
+      const hit = s.c.toLowerCase().includes(q) || s.q.some(g=>("g"+g)===q || (""+g)===q) || String(s.i)===q;
+      if (!hit) return false;
+    }
+    if (vd){ const bad = viol(s.q).length>0; if (vd==="ok" && bad) return false; if (vd==="bad" && !bad) return false; }
+    return true;
+  });
+}
+
+function renderGrid(){
+  const list = filtered();
+  const pass = list.filter(s=>viol(s.q).length===0).length;
+  $("stats").textContent = `${list.length.toLocaleString()} documents · ${list.length?Math.round(pass/list.length*100):0}% pass the four rules (corpus figure: 74% in-sample, 80% out-of-corpus)`;
+  const g = $("grid"); g.innerHTML = "";
+  list.slice(0, shown).forEach(s=>{
+    const bad = viol(s.q).length>0;
+    const d = document.createElement("div");
+    d.className = "card" + (current && current.i===s.i ? " sel" : "");
+    d.innerHTML = `<div class="top">${s.c || "no-CISI"} · ${s.s.toUpperCase()}</div>
+      <div class="chips">${s.q.map(x=>`<span class="chip${x===0?" d":""}">${x===0?"▨":"G"+x}</span>`).join("")}</div>
+      <div class="meta">${s.a?s.a.toUpperCase():"NO ICON"} · ${s.m.toUpperCase()}${s.d>1?` · ${s.d} COPIES`:""}</div>
+      <div class="verd" style="color:${bad?"#8c5a4a":"#5a7a5a"}">${bad?"◈ FLAGGED — residue class":"◈ PARSES CLEAN"}</div>`;
+    d.onclick = ()=>{ current=s; history.replaceState(null,"","#"+encodeURIComponent(s.c||("id"+s.i))); renderGrid(); printReceipt(s.q, s); };
+    g.append(d);
+  });
+  $("more").style.display = list.length > shown ? "block" : "none";
+}
+["fQ","fSite","fIcon","fVerd","fLen"].forEach(id=>$(id).addEventListener("input",()=>{ shown=48; renderGrid(); }));
+$("more").onclick = ()=>{ shown+=48; renderGrid(); };
+
+// ---------- receipt ----------
+function printReceipt(seq, sel){
+  const v = viol(seq), ok = v.length===0;
+  const r = $("receipt"); r.innerHTML = "";
+  let n = 0;
+  const line = (html, style="") => { const d=document.createElement("div"); d.className="rl"; d.style.cssText=`animation-delay:${n++*50}ms;${style}`; d.innerHTML=html; r.append(d); };
+  line("═══ INDUS VALLEY NETWORK ═══","text-align:center;font-weight:bold;letter-spacing:.15em");
+  line(sel ? `${sel.s.toUpperCase()} STATION · ${sel.m.toUpperCase()}` : "COMPOSITION DESK — YOUR DRAFT","text-align:center;font-size:11px");
+  if (sel && sel.c) line(`CAT. ${sel.c} · c. 2200 BC`,"text-align:center;font-size:11px");
+  line("─".repeat(34));
+  line(sel ? (sel.a ? (DEPT[sel.a]||`OFFICE OF THE ${sel.a.toUpperCase()}`) : "NO OFFICE BADGE — bulk paperwork") : "UNREGISTERED ISSUER (you)","font-weight:bold");
+  line("─".repeat(34));
+  // record segmentation for display: new record at H following T
+  const cs = seq.map(cls); const recs=[]; let cur=[];
+  seq.forEach((g,i)=>{ if (i>0 && cs[i]==="H" && cs[i-1]==="T"){ recs.push(cur); cur=[]; } cur.push(i); });
+  if (cur.length) recs.push(cur);
+  recs.forEach((rec,ri)=>{
+    if (recs.length>1) line(`RECORD ${ri+1} OF ${recs.length}`,"font-size:11px;color:#8a5a2b;font-weight:bold");
+    rec.forEach(i=>{
+      const gl = gloss(seq[i], i, seq);
+      line(`<span style="display:inline-block;width:52px;font-weight:bold">${seq[i]===0?"▨▨▨":"G"+seq[i]}</span>${gl.t}`,`color:${gl.c}`);
+    });
+  });
+  line("─".repeat(34));
+  if (sel && sel.d>1) line(`DUPLICATES: ${sel.d} identical documents${sel.x && sel.x.length>1 ? " across "+sel.x.join(" + ") : " (batch-produced)"}`,"font-size:11px");
+  line("GRAMMAR CHECK: R1 R2 R3 R4 applied","font-size:11px");
+  v.forEach(([rule,pos])=> line(`✗ ${rule} at position ${pos+1} — ${RULETXT[rule]}`,"font-size:11px;color:#8c2f22"));
+  const st = document.createElement("div");
+  st.className = "stamp" + (ok?"":" bad");
+  st.style.animationDelay = `${n*50+180}ms`;
+  st.textContent = ok ? "ACCEPTED" : "FLAGGED";
+  r.append(st);
+  const foot = document.createElement("div");
+  foot.className="rl";
+  foot.style.cssText=`animation-delay:${n*50+330}ms;text-align:center;font-size:10.5px;margin-top:10px;color:#6a5f52`;
+  foot.textContent = ok ? "this document would have passed the clerk"
+    : (seq.length>=11 ? "a long compound document — the paper's documented 21% residue lives here"
+                      : "one of the residue documents the simple four-rule grammar cannot segment");
+  r.append(foot);
+}
+
+// ---------- compose ----------
+const PALETTE = [
+  {g:740,t:"H",l:"commerce header"},{g:700,t:"H",l:"audit header"},{g:400,t:"H",l:"livestock header"},{g:520,t:"H",l:"header"},
+  {g:48,t:"M",l:"ivory commodity"},{g:235,t:"M",l:"content"},{g:32,t:"M",l:"content"},{g:590,t:"M",l:"content"},{g:636,t:"M",l:"bound modifier"},{g:240,t:"M",l:"free sign"},
+  {g:1,t:"N",l:"qty 1"},{g:2,t:"N",l:"STANDARD LOT"},{g:3,t:"N",l:"qty 3"},{g:5,t:"N",l:"qty 5"},
+  {g:817,t:"T",l:"closer A"},{g:820,t:"T",l:"closer B"},{g:861,t:"T",l:"closer C"},{g:920,t:"T",l:"imperial stop"},
+];
+const GRPS = {H:"HEADERS (open a record)",M:"CONTENT (commodities & identifiers)",N:"QUANTITIES",T:"CLOSERS (end a record)"};
+for (const t of ["H","M","N","T"]){
+  const wrap = document.createElement("div"); wrap.className="palgrp";
+  wrap.innerHTML = `<div class="t">${GRPS[t]}</div>`;
+  PALETTE.filter(p=>p.t===t).forEach(p=>{
+    const b=document.createElement("button"); b.className="palbtn";
+    b.innerHTML=`G${p.g} <small>${p.l}</small>`;
+    b.onclick=()=>{ compose.push(p.g); renderCompose(); };
+    wrap.append(b);
+  });
+  $("palette").append(wrap);
+}
+function renderCompose(){
+  const c=$("composed"); c.innerHTML="";
+  compose.forEach((g,i)=>{
+    const s=document.createElement("span"); s.className="cchip"; s.textContent="G"+g; s.title="remove";
+    s.onclick=()=>{ compose.splice(i,1); renderCompose(); };
+    c.append(s);
+  });
+  if (compose.length) printReceipt(compose, null);
+  else $("receipt").innerHTML = '<div style="color:#8a7c62;text-align:center;padding-top:90px">— place signs on your seal —</div>';
+}
+$("clearBtn").onclick=()=>{ compose=[]; renderCompose(); };
+
+// ---------- tabs ----------
+$("tabRead").onclick=()=>{ $("tabRead").classList.add("on"); $("tabWrite").classList.remove("on"); $("readPane").style.display=""; $("writePane").style.display="none"; if(current) printReceipt(current.q,current); };
+$("tabWrite").onclick=()=>{ $("tabWrite").classList.add("on"); $("tabRead").classList.remove("on"); $("readPane").style.display="none"; $("writePane").style.display=""; renderCompose(); };
+
+renderGrid();
+// deep link (#CISI or #idNNN) → else open on the Lothal ivory docket
+const hash = decodeURIComponent(location.hash.slice(1));
+let starter = hash ? SEALS.find(s=>s.c===hash || ("id"+s.i)===hash) : null;
+starter = starter || SEALS.find(s=>s.c==="L-161") || SEALS.find(s=>viol(s.q).length===0 && s.q.length===4);
+if (starter){ current=starter; renderGrid(); printReceipt(starter.q, starter); }
+</script>
+</body>
+</html>

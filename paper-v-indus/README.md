@@ -28,6 +28,7 @@ The out-of-corpus validation scripts fetch the *lipi* expansion corpus on first 
 | `PAPER_V_Sharman_2026.md` | The paper (v1.0; PDF: `MDP_Paper_V_Sharman_2026.pdf`) |
 | `SUPPLEMENTARY_S1_Findings_Audit.md` | **The findings ledger**: all 161 findings, the corrections table, the falsification registry, graph node cross-references |
 | `run_all.py` | One-command reproduction + verification |
+| `decoder/` | **The Indus Decoder** — interactive web app: all 2,543 documents decoded live by the paper's grammar, plus a "write your own" mode. Live at https://souldriver007.github.io/mdp-ancient-scripts/paper-v-indus/decoder/ |
 | `data/indus.db` | 2,543 inscribed objects, 11,280 sign tokens (ICIT lineage) |
 | `data/fetch_lipi_corpus.py` | Hash-verified downloader for the expansion corpus (not committed; see provenance) |
 | `scripts/` | All analysis scripts, stdlib-only, seeded |

@@ -47,7 +47,9 @@ Paper I (proto-cuneiform, Proto-Elamite, Indus first pass): DOI 10.17613/mmjdt-b
 
 ## Citation
 
-Sharman, A. (2026). *The Indus Operating System: A Functional Decipherment of the Indus Valley Administrative Protocol.* MDP Paper V. SoulDriver Research. Preprint DOI to be assigned on deposit.
+Sharman, A. (2026). *The Indus Operating System: A Functional Decipherment of the Indus Valley Administrative Protocol.* MDP Paper V. SoulDriver Research. DOI: [10.17613/3ez9b-r6a76](https://doi.org/10.17613/3ez9b-r6a76).
+
+Plain-language companion: DOI [10.17613/72c1s-qjs80](https://doi.org/10.17613/72c1s-qjs80).
 
 ## Licence
 

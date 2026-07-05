@@ -4,7 +4,7 @@
 **Adrian Sharman**
 SoulDriver Research, Adelaide, Australia — souldriver.com.au
 *MDP Paper V — Metrological Domain Profiling series*
-*Version 1.0 — 4 July 2026*
+*Version 1.0 — 4 July 2026 — DOI: 10.17613/3ez9b-r6a76*
 
 ---
 

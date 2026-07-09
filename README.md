@@ -5,6 +5,8 @@
 
 **Paper V:** *The Indus Operating System: A Functional Decipherment of the Indus Valley Administrative Protocol* (Sharman, July 2026) — DOI: [10.17613/3ez9b-r6a76](https://doi.org/10.17613/3ez9b-r6a76) — complete self-verifying Glass Box release in [`paper-v-indus/`](paper-v-indus/)
 
+**Interactive apps:** [The Indus Decoder](https://souldriver007.github.io/mdp-ancient-scripts/paper-v-indus/decoder/) — all 2,543 Indus documents decoded live in the browser · [The Khipu Loom](https://souldriver007.github.io/mdp-ancient-scripts/khipu-loom/) — hold real khipu in 3D, weave your own valid Inca document, then tie it with real cord ([`khipu-loom/`](khipu-loom/))
+
 **Paper IV:** *Metrological Domain Profiling IV: Dual Systems, Redundant Channels, and the Imperial Data Network of the Inca Khipu* (Sharman, July 2026) — DOI: [10.17613/2d7r8-26m93](https://doi.org/10.17613/2d7r8-26m93)
 
 **Paper III:** *Metrological Domain Profiling III: Reconstructing the 3D Tactile Grammar of the Inca Khipu* (Sharman, June 2026) — DOI: [10.17613/c97d4-pgs78](https://doi.org/10.17613/c97d4-pgs78)

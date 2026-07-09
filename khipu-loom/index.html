@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Khipu Loom — hold, weave, and tie Inca knotted-string records</title>
+<meta name="description" content="Explore 20 real khipu from the Inca administrative network. Click any cord to decode its knots, compose a full document, and get a tying pattern.">
+<meta property="og:title" content="The Khipu Loom">
+<meta property="og:description" content="Hold real Inca khipu, decode their decimal knots live, compose full documents — MDP Papers III &amp; IV.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Khipu Loom">
+<meta name="twitter:description" content="Inca knotted-string records decoded live in your browser — SoulDriver Research.">
+<script src="loom_data.js"></script>
+<script src="lib/three.min.js"></script>
+<style>
+:root{
+  --ink:#2b2119;--paper:#efe6d3;--coch:#a3323b;--cochdeep:#7a2028;
+  --alpaca:#c4a87a;--steat:#c9c2b2;--pass:#2f5d3a;--fail:#8c2f22;
+  --bg:#1a1613;--panel:#241e18;--line:#3a3028;--dim:#7a6f5d;
+  --sysa:#5a8a6a;--sysb:#8a5a7a;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--steat);font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:1260px;margin:0 auto;padding:26px 18px 70px}
+a{color:var(--alpaca)}
+header{border-bottom:1px solid var(--cochdeep);padding-bottom:16px;margin-bottom:18px}
+.eyebrow{font:10px/1 monospace;letter-spacing:.28em;color:var(--coch)}
+h1{font-size:clamp(26px,4.5vw,42px);margin:6px 0 4px;color:var(--paper);letter-spacing:-.01em}
+.sub{font-size:15px;max-width:700px}
+.tabs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.tab{font:11px/1 monospace;letter-spacing:.12em;padding:8px 16px;background:transparent;color:var(--steat);border:1px solid var(--cochdeep);cursor:pointer}
+.tab.on{background:var(--coch);color:var(--paper);border-color:var(--coch)}
+.tour-btn{font:13px/1 monospace;width:28px;height:28px;border-radius:50%;background:transparent;color:var(--alpaca);border:1px solid var(--alpaca);cursor:pointer;margin-left:auto}
+.tour-btn:hover{background:var(--alpaca);color:var(--bg)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:22px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.receiptwrap{position:static!important}}
+
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px}
+.card{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:3px;cursor:pointer;transition:all .15s}
+.card:hover{border-color:var(--coch);transform:translateY(-2px)}
+.card.sel{border-color:var(--coch);background:#2a2118}
+.card .top{font:9.5px monospace;color:var(--coch);letter-spacing:.14em}
+.card .mid{font:11px/1.5 monospace;color:var(--steat);margin:6px 0}
+.card .story{font:10px/1.4 Georgia,serif;color:#9a8d7a;margin:4px 0 6px;font-style:italic}
+.badge{display:inline-block;font:9px/1 monospace;letter-spacing:.1em;padding:3px 6px;border-radius:2px;margin-right:4px;cursor:help}
+.badge.a{background:#1a2a1a;color:var(--sysa);border:1px solid var(--sysa)}
+.badge.b{background:#2a1a2a;color:var(--sysb);border:1px solid var(--sysb)}
+.badge.m{background:#1a1a1a;color:var(--dim);border:1px solid var(--line)}
+.badge.v{background:#1a2a1a;color:var(--pass);border:1px solid var(--pass)}
+.stats{font:11px monospace;color:var(--dim);margin-bottom:12px}
+
+/* 3D */
+#viewer{width:100%;aspect-ratio:16/9;background:#0f0c0a;border:1px solid var(--line);border-radius:3px;cursor:grab;position:relative;min-height:260px}
+#viewer:active{cursor:grabbing}
+#viewer canvas{display:block;width:100%!important;height:100%!important}
+.cord-label{position:absolute;font:10px monospace;color:var(--paper);background:rgba(26,22,19,.85);padding:3px 7px;border:1px solid var(--coch);pointer-events:none;white-space:nowrap;display:none;border-radius:2px;z-index:10}
+.viewer-tools{display:flex;gap:6px;margin:8px 0}
+.viewer-tools button{font:10px monospace;letter-spacing:.1em;padding:5px 10px;background:var(--panel);color:var(--steat);border:1px solid var(--line);cursor:pointer;border-radius:2px}
+.viewer-tools button:hover,.viewer-tools button.on{border-color:var(--coch);color:var(--paper)}
+
+/* receipt */
+.receiptwrap{position:sticky;top:14px}
+.printerhead{background:#0f0c0a;padding:9px 14px 4px;border:1px solid var(--line);border-bottom:none;border-radius:6px 6px 0 0;font:9.5px monospace;letter-spacing:.25em;color:var(--dim);text-align:center}
+.receipt{background:var(--paper);color:var(--ink);padding:20px 22px 26px;font:12px/1.6 'Courier New',monospace;min-height:280px;border-left:1px solid var(--line);border-right:1px solid var(--line);background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(90,60,30,.05) 27px 28px);overflow-y:auto;max-height:80vh}
+.perf{height:16px;background:radial-gradient(circle at 8px -6px,transparent 7px,var(--paper) 8px);background-size:16px 16px;background-repeat:repeat-x;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.rl{animation:feed .28s ease-out both}
+@keyframes feed{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+.stamp{animation:stampin .45s ease-out both;margin:16px auto 0;width:fit-content;padding:6px 18px;border:3px double var(--pass);color:var(--pass);font-weight:bold;letter-spacing:.2em;font-size:15px;transform:rotate(-8deg)}
+.stamp.bad{border-color:var(--fail);color:var(--fail)}
+@keyframes stampin{0%{transform:rotate(-8deg) scale(2.2);opacity:0}60%{transform:rotate(-8deg) scale(.95);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.rl,.stamp{animation:none}}
+.footer{font:10px/1.6 monospace;color:#6a5f52;margin-top:12px}
+
+/* compose */
+.compose-panel{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:3px}
+.compose-panel label,.cp-label{display:block;font:10px monospace;letter-spacing:.15em;color:var(--coch);margin:12px 0 4px}
+.compose-panel select,.compose-panel input[type=text],.compose-panel input[type=number]{font:12px monospace;background:#171310;color:var(--paper);border:1px solid var(--line);padding:7px 9px}
+.compose-panel select{width:100%;max-width:340px}
+.compose-panel input[type=number]{width:80px}
+.compose-panel input[type=text]{width:100%;max-width:200px}
+.fiber-note{font:10px monospace;color:var(--alpaca);margin-top:4px;padding:6px 8px;background:#1a1a10;border-left:2px solid var(--alpaca)}
+.media-switch{display:inline-flex;align-items:center;gap:8px;margin:8px 0;padding:6px 10px;background:#171310;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.media-switch:hover{border-color:var(--coch)}
+.media-switch .dot{width:10px;height:10px;border-radius:50%;background:var(--coch);transition:transform .3s}
+.section-block{border:1px solid var(--line);border-radius:3px;padding:10px;margin:8px 0;background:#1a1814}
+.section-block .sh{font:10px monospace;color:var(--coch);letter-spacing:.15em;display:flex;align-items:center;gap:8px}
+.section-block .sh input{flex:1}
+.cord-row{display:flex;align-items:center;gap:6px;margin:4px 0;flex-wrap:wrap}
+.cord-row span{font:9px monospace;color:var(--dim);min-width:50px}
+.colour-label{font:10px monospace;color:var(--alpaca);max-width:120px}
+.btn{font:11px/1 monospace;letter-spacing:.12em;padding:7px 14px;background:var(--coch);color:var(--paper);border:1px solid var(--cochdeep);cursor:pointer;margin-top:8px}
+.btn:hover{background:var(--cochdeep)}
+.btn-sm{font:9px monospace;padding:4px 8px;background:transparent;color:var(--steat);border:1px solid var(--line);cursor:pointer}
+.btn-sm:hover{border-color:var(--coch)}
+.toggle-row{display:flex;align-items:center;gap:8px;margin:6px 0;font:10px monospace;color:var(--steat)}
+.toggle-row input[type=checkbox]{accent-color:var(--coch)}
+.explainer{font:11px/1.5 Georgia,serif;color:#9a8d7a;font-style:italic;margin:4px 0 8px;padding:6px 10px;border-left:2px solid var(--cochdeep);background:#1a1610}
+
+/* how-to-read panel */
+.htr-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px;margin:10px 0}
+.htr-panel.open{display:block}
+.htr-panel h3{font:11px monospace;letter-spacing:.2em;color:var(--coch);margin-bottom:10px}
+.htr-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.htr-row svg{flex-shrink:0}
+.htr-row p{font:11px/1.5 monospace;color:var(--steat)}
+
+/* tour */
+.tour-overlay{position:fixed;inset:0;background:rgba(10,8,6,.7);z-index:1000;display:none}
+.tour-overlay.open{display:flex;align-items:center;justify-content:center}
+.tour-box{background:var(--panel);border:2px solid var(--coch);border-radius:6px;padding:20px 24px;max-width:420px;width:90%;color:var(--paper);font:13px/1.6 Georgia,serif}
+.tour-box .step-label{font:9px monospace;letter-spacing:.3em;color:var(--coch);margin-bottom:6px}
+.tour-box p{margin:8px 0}
+.tour-nav{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
+.tour-nav button{font:10px monospace;letter-spacing:.1em;padding:6px 14px;cursor:pointer;border-radius:2px}
+.tour-skip{background:transparent;color:var(--dim);border:1px solid var(--line)}
+.tour-next{background:var(--coch);color:var(--paper);border:1px solid var(--cochdeep)}
+
+/* tooltip */
+.tip-bubble{position:absolute;z-index:100;font:10px/1.4 monospace;color:var(--paper);background:var(--panel);border:1px solid var(--coch);padding:6px 10px;border-radius:3px;max-width:260px;pointer-events:none;white-space:normal}
+
+/* drill */
+.drill-panel{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px;margin:10px 0;display:none}
+.drill-panel.open{display:block}
+.drill-panel input[type=number]{font:14px monospace;background:#171310;color:var(--paper);border:1px solid var(--line);padding:8px;width:100px}
+
+/* print */
+.print-btn{font:11px/1 monospace;letter-spacing:.12em;padding:8px 16px;background:transparent;color:var(--steat);border:1px solid var(--line);cursor:pointer;margin-top:12px}
+.print-btn:hover{border-color:var(--coch)}
+@media print{
+  body{background:#fff;color:#000}
+  header,.tabs,.grid,.stats,#viewer,.printerhead,.perf,.footer,.compose-panel,.print-btn,.card,.viewer-tools,.htr-panel,.drill-panel,.tour-overlay,.tour-btn,.tip-bubble{display:none!important}
+  .receiptwrap{position:static!important}
+  .receipt{border:none;background:#fff;color:#000;max-height:none;font-size:11px;padding:10px}
+  .stamp{color:#000;border-color:#000}
+}
+
+details{margin-top:10px;font-size:13px;max-width:700px}
+details summary{cursor:pointer;color:var(--alpaca);font:11px monospace;letter-spacing:.12em}
+details>div{padding:10px 0 2px;line-height:1.6;color:#b3a98f}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SOULDRIVER RESEARCH · MDP PAPERS III &amp; IV · DOI 10.17613/C97D4-PGS78 · 10.17613/2D7R8-26M93</div>
+    <h1>The Khipu Loom</h1>
+    <p class="sub">You can't write a love letter on a khipu. You can write an annual report a Cusco warehouse would have accepted.</p>
+    <details id="detailsBlock">
+      <summary>WHAT AM I LOOKING AT?</summary>
+      <div id="detailsContent"></div>
+    </details>
+    <div class="tabs">
+      <button class="tab on" data-tab="hold">HOLD A REAL ONE</button>
+      <button class="tab" data-tab="weave">WEAVE YOUR OWN</button>
+      <button class="tour-btn" id="tourReplay" title="Replay guided tour">?</button>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <!-- ACT 1 -->
+      <div id="holdPane">
+        <div class="stats" id="stats"></div>
+        <div id="viewer"><div class="cord-label" id="cordLabel"></div></div>
+        <div class="viewer-tools">
+          <button id="btnHowToRead">HOW TO READ</button>
+          <button id="btnDrill">TEST ME</button>
+        </div>
+        <div class="htr-panel" id="htrPanel">
+          <h3>HOW TO READ A KHIPU</h3>
+          <div class="htr-row">
+            <svg width="50" height="40" viewBox="0 0 50 40"><line x1="25" y1="0" x2="25" y2="40" stroke="#c9c2b2" stroke-width="1.5"/><circle cx="25" cy="10" r="3.5" fill="none" stroke="#c9c2b2" stroke-width="1.5"/><circle cx="25" cy="18" r="3.5" fill="none" stroke="#c9c2b2" stroke-width="1.5"/><circle cx="25" cy="26" r="3.5" fill="none" stroke="#c9c2b2" stroke-width="1.5"/></svg>
+            <p>SINGLE overhand knots in upper bands = tens / hundreds / thousands. Count them: 3 knots in the hundreds band = 300.</p>
+          </div>
+          <div class="htr-row">
+            <svg width="50" height="40" viewBox="0 0 50 40"><line x1="25" y1="0" x2="25" y2="40" stroke="#c9c2b2" stroke-width="1.5"/><ellipse cx="25" cy="30" rx="5" ry="8" fill="none" stroke="#c9c2b2" stroke-width="1.5"/><line x1="20" y1="26" x2="30" y2="34" stroke="#c9c2b2" stroke-width="1"/><line x1="20" y1="30" x2="30" y2="30" stroke="#c9c2b2" stroke-width="0.5" stroke-dasharray="1,2"/></svg>
+            <p>LONG knot at the bottom = units digit 2–9. Count the TURNS (wraps through the loop).</p>
+          </div>
+          <div class="htr-row">
+            <svg width="50" height="40" viewBox="0 0 50 40"><line x1="25" y1="0" x2="25" y2="40" stroke="#c9c2b2" stroke-width="1.5"/><path d="M20,30 C20,25 30,25 30,30 C30,35 20,35 20,30" fill="none" stroke="#c9c2b2" stroke-width="1.5"/></svg>
+            <p>FIGURE-EIGHT knot = exactly 1 in the units band.</p>
+          </div>
+          <p style="font:10px/1.5 monospace;color:var(--dim);margin-top:10px">Read top→bottom on each cord, then cords left→right. Gaps and colour blocks are paragraph breaks. A sum cord audits its cluster.</p>
+        </div>
+        <div class="drill-panel" id="drillPanel">
+          <h3 style="font:11px monospace;letter-spacing:.2em;color:var(--coch);margin-bottom:10px">READING DRILL — DECODE THE KNOTS</h3>
+          <div id="drillContent"></div>
+        </div>
+        <div class="grid" id="grid" style="margin-top:14px"></div>
+      </div>
+
+      <!-- ACT 2 -->
+      <div id="weavePane" style="display:none">
+        <div class="compose-panel">
+          <div style="font:10px monospace;letter-spacing:.2em;color:var(--coch);margin-bottom:8px">COMPOSE A DOCUMENT — THE LOOM WILL TIE IT</div>
+          <!-- Category + fibre -->
+          <label>CATEGORY</label>
+          <select id="catSelect">
+            <option value="stores">Stores / Inventory</option>
+            <option value="harvest">Harvest / Agricultural</option>
+            <option value="census">Census / Population</option>
+            <option value="herd">Herd Count / Livestock</option>
+            <option value="tribute">Tribute / Tax</option>
+            <option value="custom">Custom</option>
+          </select>
+          <div class="fiber-note" id="fiberNote"></div>
+
+          <!-- Media switch (A1) -->
+          <!-- kg_mr2r2qad_2912bb59: Redundant Channel Principle -->
+          <label>MEDIUM</label>
+          <div class="media-switch" id="mediaSwitch" title="Click to switch medium — watch the punctuation migrate channels">
+            <span id="mediaLabel">POLYCHROME COTTON</span>
+            <div class="dot" id="mediaDot"></div>
+          </div>
+          <div class="explainer" id="mediaExplainer" style="display:none"></div>
+
+          <!-- Sections (A1) -->
+          <label>SECTIONS</label>
+          <div id="sectionsContainer"></div>
+          <button class="btn-sm" id="addSection" style="margin:6px 0">+ ADD SECTION</button>
+
+          <!-- Toggles (A2, A3, A4) -->
+          <div class="toggle-row"><input type="checkbox" id="chkSubtotals"><label for="chkSubtotals">Add subtotal cord per section</label></div>
+          <div class="toggle-row" id="sumConventionRow" style="display:none">
+            <span>Convention:</span>
+            <select id="sumConvention" style="font:10px monospace;background:#171310;color:var(--paper);border:1px solid var(--line);padding:3px 6px"><option value="last">LAST cord = sum (default)</option><option value="first">FIRST cord = sum</option></select>
+          </div>
+          <div class="toggle-row"><input type="checkbox" id="chkGrandTotal"><label for="chkGrandTotal">Grand total cord</label></div>
+          <div class="toggle-row" id="headerRow"><input type="checkbox" id="chkHeader"><label for="chkHeader">Header cord (summary — System A only)</label></div>
+          <!-- kg_mr2r3bzh_42df8702: first-cord header taxonomy -->
+          <div class="explainer" id="headerExplainer" style="display:none"></div>
+          <div class="toggle-row"><input type="checkbox" id="chkCanuto"><label for="chkCanuto">Canuto seal (authentication)</label></div>
+          <!-- kg_mr36u2nw_2cfe1941: Santa/canuto audit -->
+
+          <!-- Colour key (A5) -->
+          <label>YOUR COLOUR KEY</label>
+          <div id="colourKeyContainer" style="margin:4px 0"></div>
+          <div class="explainer">Colour meanings were each keeper's own convention — never standardised, never written down. You've just done what every khipukamayuq did. When you put this down, your key goes with you — which is exactly why, five hundred years later, nobody can read theirs.</div>
+
+          <button class="btn" id="weaveBtn" style="margin-top:14px">WEAVE DOCUMENT</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="receiptwrap">
+      <div class="printerhead">◈ INCA ACCOUNTING BUREAU · CORD READER ◈</div>
+      <div class="receipt" id="receipt">
+        <div style="color:#8a7c62;text-align:center;padding-top:90px">— select a khipu from the gallery —</div>
+      </div>
+      <div class="perf"></div>
+      <button class="print-btn" id="printBtn" style="display:none" onclick="window.print()">PRINT PATTERN SHEET</button>
+      <div class="footer">
+        Cord data: Open Khipu Repository / Harvard Khipu Field Guide lineage.<br>
+        Analysis: SoulDriver Research · MDP Papers III &amp; IV (Sharman 2026).<br>
+        The Loom decodes <b>structure and numbers, not words</b> — colour meanings were each keeper's own convention and died with them; nothing here pretends otherwise.<br>
+        <span id="metaLine"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tour overlay (B1) -->
+<div class="tour-overlay" id="tourOverlay">
+  <div class="tour-box">
+    <div class="step-label" id="tourStep"></div>
+    <p id="tourText"></p>
+    <div class="tour-nav">
+      <button class="tour-skip" id="tourSkip">SKIP TOUR</button>
+      <button class="tour-next" id="tourNext">NEXT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// KNOT ENGINE (parity-locked)
+// ═══════════════════════════════════════════════════
+function decodeCord(knots){
+  if(!knots||!knots.length)return 0;
+  let v=0;
+  for(const k of knots){
+    if(k.type==="S")v+=Math.pow(10,k.band);
+    else if(k.type==="L")v+=k.turns;
+    else if(k.type==="E")v+=1;
+  }return v;
+}
+function encodeValue(n){
+  if(n<=0)return[];n=Math.min(Math.floor(n),9999);const k=[];
+  const th=Math.floor(n/1000),hu=Math.floor((n%1000)/100),te=Math.floor((n%100)/10),un=n%10;
+  for(let i=0;i<th;i++)k.push({type:"S",turns:1,band:3});
+  for(let i=0;i<hu;i++)k.push({type:"S",turns:1,band:2});
+  for(let i=0;i<te;i++)k.push({type:"S",turns:1,band:1});
+  if(un===1)k.push({type:"E",turns:1,band:0});
+  else if(un>=2)k.push({type:"L",turns:un,band:0});
+  return k;
+}
+function fibreFor(cat){
+  const B=new Set(["census","herd","tribute"]);
+  if(B.has(cat))return{fiber:"CL",system:"B",reason:cat+" records use camelid fibre — System B demographic/governor class"};
+  return{fiber:"CN",system:"A",reason:(cat==="custom"?"Custom defaults to":cat+" records use")+" cotton fibre — System A logistical/warehouse class"};
+}
+
+// ═══════════════════════════════════════════════════
+// GLOBALS
+// ═══════════════════════════════════════════════════
+const D=LOOM_DATA,KHIPU=D.KHIPU,COLOURS=D.COLOURS,META=D.META;
+const $=id=>document.getElementById(id);
+let current=null,scene,camera,renderer,cordMeshes=[],raycaster,mouse,animId;
+let activeTab="hold";
+let docSections=[{name:"Section 1",cords:[{value:0,colourLabel:""}]}];
+let isCamelid=false; // media switch state
+let colourKeys={}; // user colour labels
+
+// ═══════════════════════════════════════════════════
+// TOOLTIPS (B3)
+// ═══════════════════════════════════════════════════
+function tip(el,text){
+  el.title=text;
+  el.style.cursor="help";
+  let bubble=null;
+  const show=()=>{
+    if(bubble)return;
+    bubble=document.createElement("div");
+    bubble.className="tip-bubble";
+    bubble.textContent=text;
+    document.body.appendChild(bubble);
+    const r=el.getBoundingClientRect();
+    bubble.style.left=(r.left+r.width/2-130)+"px";
+    bubble.style.top=(r.bottom+6+window.scrollY)+"px";
+  };
+  const hide=()=>{if(bubble){bubble.remove();bubble=null}};
+  el.addEventListener("mouseenter",show);
+  el.addEventListener("mouseleave",hide);
+  el.addEventListener("click",()=>{if(bubble)hide();else show()});
+}
+
+// ═══════════════════════════════════════════════════
+// CONTEXTUAL DETAILS (B7)
+// ═══════════════════════════════════════════════════
+const DETAILS_TEXT={
+  hold:`These are real archaeological objects from the Open Khipu Repository (DOI: 10.5281/zenodo.18025748), recorded at sites across Peru and dated to the Inca period (c. 1400–1532 CE). Khipu are knotted-string devices that encoded numerical data using a decimal positional system: long knots for units, figure-eights for one, and clusters of single knots for tens, hundreds, and thousands. Click any cord to decode it. <b>The labels describe structure and arithmetic, not meaning</b> — colour codes denote physical thread colour, not semantic categories.`,
+  weave:`You're composing a document the way an Inca administrator would: choose a category (which locks the fibre via the Dual-System rule), organise values into sections (the app inserts real punctuation), and optionally add subtotals, a header, and a canuto seal. Switch the medium to watch formatting migrate between colour and twist channels — the Redundant Channel Principle in action. Your colour labels are YOUR key alone.`,
+};
+
+function updateDetails(){
+  $("detailsContent").innerHTML=DETAILS_TEXT[activeTab]||DETAILS_TEXT.hold;
+}
+
+// ═══════════════════════════════════════════════════
+// GALLERY (with B4 story cards)
+// ═══════════════════════════════════════════════════
+function colHex(code){const c=COLOURS[code];return c?c.hex:"#888888"}
+function renderGallery(){
+  const g=$("grid");g.innerHTML="";
+  $("stats").textContent=`${KHIPU.length} khipu · ${META.corpus_khipu} in full corpus · ${META.corpus_cords.toLocaleString()} cords recorded`;
+  KHIPU.forEach(k=>{
+    const d=document.createElement("div");
+    d.className="card"+(current&&current.id===k.id?" sel":"");
+    d.setAttribute("data-tour","gallery-card");
+    const sysCls=k.system==="A"?"a":k.system==="B"?"b":"m";
+    const sysLbl=k.system==="A"?"SYS A":k.system==="B"?"SYS B":"MIXED";
+    d.innerHTML=`<div class="top">${k.museum_id}</div>
+      <div class="mid">${k.provenance}<br>${k.cords.length} cords · ${k.fiber||"unknown fibre"}</div>
+      ${k.story?`<div class="story">${k.story}</div>`:""}
+      <span class="badge ${sysCls}" data-tip="${k.system==="A"?"System A: cotton fibre, hierarchical topology, logistical records":k.system==="B"?"System B: camelid fibre, flat topology, demographic records":"Mixed or unclassified — may be transitional or damaged"}">${sysLbl}</span>${k.verified?'<span class="badge v" data-tip="Internal sums check out — the arithmetic embedded in this khipu is verifiable">✓ VERIFIED</span>':""}`;
+    d.onclick=()=>{current=k;history.replaceState(null,"","#"+encodeURIComponent(k.museum_id));renderGallery();buildKhipu3D(k);printReceipt(k,null)};
+    g.append(d);
+    // Apply tooltips to badges
+    d.querySelectorAll("[data-tip]").forEach(b=>tip(b,b.dataset.tip));
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// THREE.JS 3D VIEWER
+// ═══════════════════════════════════════════════════
+function initScene(){
+  const el=$("viewer");
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x0f0c0a);
+  const w=el.clientWidth,h=el.clientHeight;
+  camera=new THREE.PerspectiveCamera(50,w/h,0.1,500);
+  camera.position.set(0,5,18);camera.lookAt(0,0,0);
+  renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setSize(w,h);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  el.appendChild(renderer.domElement);
+  scene.add(new THREE.AmbientLight(0xc9c2b2,0.6));
+  const dir=new THREE.DirectionalLight(0xfff0e0,0.8);dir.position.set(5,10,7);scene.add(dir);
+  raycaster=new THREE.Raycaster();mouse=new THREE.Vector2();
+
+  let drag=false,prev={x:0,y:0},theta=0,phi=0.3,dist=18,camY=-1;
+  const cv=renderer.domElement;
+  function updateCam(){
+    camera.position.x=dist*Math.sin(theta)*Math.cos(phi);
+    camera.position.y=camY+dist*Math.sin(phi);
+    camera.position.z=dist*Math.cos(theta)*Math.cos(phi);
+    camera.lookAt(0,camY,0);
+  }
+  window.fitCamera=(d,cy)=>{dist=Math.max(6,Math.min(70,d));camY=(cy!==undefined?cy:-1);theta=0;phi=0.25;updateCam()};
+  // S04: VALUES toggle (persistent per-cord value labels)
+  const vtb=document.createElement("button");vtb.id="valToggle";vtb.textContent="VALUES";
+  vtb.style.cssText="position:absolute;top:8px;right:8px;z-index:11;font:10px monospace;letter-spacing:.12em;padding:5px 10px;background:rgba(26,22,19,.85);color:#efe6d3;border:1px solid #a3323b;cursor:pointer";
+  vtb.title="Show or hide the decoded value tag on every cord";
+  vtb.onclick=()=>setValueSprites(!showValues);
+  el.appendChild(vtb);
+  cv.addEventListener("pointerdown",e=>{drag=true;prev={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener("pointermove",e=>{
+    if(drag){theta-=(e.clientX-prev.x)*.008;phi=Math.max(-1.2,Math.min(1.2,phi+(e.clientY-prev.y)*.008));prev={x:e.clientX,y:e.clientY};updateCam()}
+    const rect=cv.getBoundingClientRect();
+    mouse.x=((e.clientX-rect.left)/rect.width)*2-1;
+    mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
+  });
+  cv.addEventListener("pointerup",()=>{drag=false});
+  cv.addEventListener("wheel",e=>{dist=Math.max(5,Math.min(70,dist+e.deltaY*.03));updateCam();e.preventDefault()},{passive:false});
+  cv.addEventListener("click",()=>{
+    raycaster.setFromCamera(mouse,camera);
+    const hits=raycaster.intersectObjects(cordMeshes);
+    if(hits.length>0){const cd=hits[0].object.userData;if(cd&&current)printReceipt(current,cd.pos)}
+  });
+  window.addEventListener("resize",()=>{const w2=el.clientWidth,h2=el.clientHeight;camera.aspect=w2/h2;camera.updateProjectionMatrix();renderer.setSize(w2,h2)});
+  updateCam();
+
+  function tick(){
+    animId=requestAnimationFrame(tick);
+    raycaster.setFromCamera(mouse,camera);
+    const hits=raycaster.intersectObjects(cordMeshes);
+    const label=$("cordLabel");
+    cordMeshes.forEach(m=>{if(m.material.emissive)m.material.emissive.setHex(0x000000)});
+    if(hits.length>0&&hits[0].object.userData&&hits[0].object.userData.pos!==undefined){
+      const cd=hits[0].object.userData;
+      hits[0].object.material.emissive.setHex(0x553322);
+      label.style.display="block";
+      label.textContent=`#${cd.pos} ${cd.colour||"?"} = ${cd.value}`;
+      const v=hits[0].point.clone().project(camera);
+      const rect=el.getBoundingClientRect();
+      label.style.left=((v.x+1)/2*rect.width)+"px";
+      label.style.top=((-v.y+1)/2*rect.height-30)+"px";
+    }else{label.style.display="none"}
+    renderer.render(scene,camera);
+  }
+  tick();
+}
+
+function clearScene(){
+  cordMeshes.forEach(m=>{scene.remove(m);if(m.geometry)m.geometry.dispose();if(m.material)m.material.dispose()});
+  cordMeshes=[];
+  valueSprites=[];
+  scene.children.filter(c=>c.userData&&c.userData._loom).forEach(c=>{scene.remove(c);if(c.geometry)c.geometry.dispose();if(c.material)c.material.dispose()});
+}
+
+// ── S04 readability layer ──
+let valueSprites=[],showValues=true;
+function makeValueSprite(text){
+  const cnv=document.createElement("canvas");cnv.width=256;cnv.height=96;
+  const g=cnv.getContext("2d");
+  g.fillStyle="rgba(15,12,10,0.78)";
+  if(g.roundRect){g.beginPath();g.roundRect(4,4,248,88,14);g.fill();g.strokeStyle="#a3323b";g.lineWidth=3;g.stroke();}
+  else{g.fillRect(4,4,248,88);}
+  g.fillStyle="#efe6d3";g.font="bold 52px 'Courier New',monospace";
+  g.textAlign="center";g.textBaseline="middle";
+  g.fillText(text,128,50);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cnv),depthTest:false,transparent:true}));
+  sp.scale.set(1.5,0.56,1);
+  return sp;
+}
+function setValueSprites(on){
+  showValues=on;
+  valueSprites.forEach(s=>s.visible=on);
+  const b=document.getElementById("valToggle");
+  if(b)b.style.opacity=on?"1":"0.45";
+}
+function flashCord(pos){
+  const m=cordMeshes.find(x=>x.userData&&x.userData.pos===pos);
+  if(!m)return;
+  m.material.emissive.setHex(0x664422);
+  setTimeout(()=>{if(m.material&&m.material.emissive)m.material.emissive.setHex(0x000000)},1200);
+}
+
+function buildKhipu3D(k){
+  clearScene();
+  const cords=k.cords,n=cords.length,spread=Math.min(Math.max(6,n*.32),30);
+  let maxLen=0;
+  const pcPts=[];for(let i=0;i<=20;i++)pcPts.push(new THREE.Vector3(-spread/2+spread*(i/20),0,0));
+  const pcCurve=new THREE.CatmullRomCurve3(pcPts);
+  const pcMesh=new THREE.Mesh(new THREE.TubeGeometry(pcCurve,40,.16,8,false),new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:.8}));
+  pcMesh.userData={_loom:true};scene.add(pcMesh);
+
+  // S04: canuto authentication seal — wrapped contrasting thread near primary start (kg_mr36u2nw_2cfe1941)
+  if(k.canuto){
+    for(let w=0;w<6;w++){
+      const tor=new THREE.Mesh(new THREE.TorusGeometry(.22,.045,8,14),new THREE.MeshStandardMaterial({color:w%2?0xa3323b:0x7a2530,roughness:.5}));
+      tor.position.set(-spread/2+.55+w*.1,0,0);
+      tor.rotation.y=Math.PI/2;
+      tor.userData={_loom:true};scene.add(tor);
+    }
+  }
+
+  cords.forEach((c,i)=>{
+    const x=-spread/2+spread*(i/(n-1||1));
+    const isDiv=c.role==="divider";
+    const len=isDiv?1.6:Math.max(2.2,Math.min(9,(c.length||35)/5.5));
+    if(len>maxLen)maxLen=len;
+    const sag=.3+Math.random()*.3;const hex=colHex(c.colour);
+    const pts=[];for(let t=0;t<=20;t++){const f=t/20;pts.push(new THREE.Vector3(x+Math.sin(f*Math.PI)*sag*.3,-f*len,Math.sin(f*Math.PI)*sag*.2))}
+    const curve=new THREE.CatmullRomCurve3(pts);
+    const mat=new THREE.MeshStandardMaterial({color:new THREE.Color(hex),roughness:isDiv?.9:.7,transparent:isDiv,opacity:isDiv?.75:1,emissive:new THREE.Color(0)});
+    const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,16,isDiv?.07:.09,8,false),mat);
+    mesh.userData={pos:c.pos,colour:c.colour,value:c.value,knots:c.knots,fiber:c.fiber,idx:i,curve:curve,role:c.role};
+    scene.add(mesh);cordMeshes.push(mesh);
+
+    const bands={0:[],1:[],2:[],3:[]};
+    (c.knots||[]).forEach(kn=>{if(bands[kn.band])bands[kn.band].push(kn)});
+    const bandFrac={0:.85,1:.55,2:.35,3:.18};
+    const kCol=new THREE.Color(hex).multiplyScalar(.5);
+    for(const[band,knots] of Object.entries(bands)){
+      if(!knots.length)continue;
+      const frac=bandFrac[band]||.5;const kp=curve.getPoint(frac);
+      knots.forEach((kn,ki)=>{
+        let kGeo;
+        if(kn.type==="L"){kGeo=new THREE.SphereGeometry(.115,8,6);kGeo.scale(1,Math.max(1.2,kn.turns*.5),1)}
+        else if(kn.type==="E"){kGeo=new THREE.TorusGeometry(.115,.05,8,10)}
+        else{kGeo=new THREE.SphereGeometry(.105,8,8)}
+        const km=new THREE.Mesh(kGeo,new THREE.MeshStandardMaterial({color:kCol,roughness:.45,metalness:.1}));
+        km.position.set(kp.x+ki*.012,kp.y-ki*.17,kp.z);km.userData={_loom:true};scene.add(km);
+      });
+    }
+
+    // persistent value tag at cord tip (¶ for dividers, Σ prefix for sum cords)
+    if(c.value!=null||isDiv){
+      const endPt=curve.getPoint(1);
+      const txt=isDiv?"¶":(c.role==="subtotal"||c.role==="grand"?"Σ"+c.value:(c.role==="header"?"▣"+c.value:String(c.value)));
+      const sp=makeValueSprite(txt);
+      sp.position.set(endPt.x,endPt.y-.55,endPt.z);
+      sp.userData={_loom:true};
+      scene.add(sp);valueSprites.push(sp);
+    }
+  });
+
+  const d=Math.max(spread*.9+maxLen*.9,maxLen*2.1,11);
+  if(window.fitCamera)window.fitCamera(d,-(maxLen*.42));
+  setValueSprites(n<=40);
+}
+
+// ═══════════════════════════════════════════════════
+// RECEIPT PRINTER
+// ═══════════════════════════════════════════════════
+function printReceipt(k,highlightPos){
+  const r=$("receipt");r.innerHTML="";let n=0;
+  const line=(html,style="")=>{const d=document.createElement("div");d.className="rl";d.style.cssText=`animation-delay:${n++*40}ms;${style}`;d.innerHTML=html;r.append(d)};
+
+  line("═══ INCA ADMINISTRATIVE NETWORK ═══","text-align:center;font-weight:bold;letter-spacing:.15em");
+  if(k.story)line(k.story,"font-style:italic;font-size:11px;color:#6a5a42");
+  line(`${k.provenance.toUpperCase()} STATION · ${k.fiber||"FIBRE UNRECORDED"}`,"text-align:center;font-size:11px");
+  line(`${k.museum_id} · ${k.cords.length} pendant cords`,"text-align:center;font-size:11px");
+  const sysLabel=k.system==="A"?"SYSTEM A — LOGISTICAL/WAREHOUSE":k.system==="B"?"SYSTEM B — DEMOGRAPHIC/GOVERNOR":"MIXED / UNCLASSIFIED";
+  line(sysLabel,"font-weight:bold;color:#5a4a3a");
+  line("─".repeat(38));
+
+  let total=0;
+  k.cords.forEach(c=>{
+    const bands={3:0,2:0,1:0};let unitDesc="empty";
+    (c.knots||[]).forEach(kn=>{if(kn.type==="S")bands[kn.band]=(bands[kn.band]||0)+1;else if(kn.type==="L")unitDesc=kn.turns+"T long";else if(kn.type==="E")unitDesc="fig-8"});
+    const parts=[];if(bands[3])parts.push(bands[3]+"×1k");if(bands[2])parts.push(bands[2]+"×100");if(bands[1])parts.push(bands[1]+"×10");parts.push(unitDesc);
+    const hl=highlightPos===c.pos;
+    const col=c.colour||"?";const decoded=decodeCord(c.knots);const check=(c.value!=null&&decoded!==c.value)?"  ⚠":"";
+    const rowEl=document.createElement("div");
+    rowEl.className="rl";
+    rowEl.style.cssText=`animation-delay:${n++*40}ms;cursor:pointer;${hl?"font-weight:bold;color:#5f2f1a":""}`;
+    rowEl.innerHTML=`<span style="display:inline-block;width:36px;font-weight:bold">#${String(c.pos).padStart(3,"0")}</span><span style="display:inline-block;width:36px;color:${colHex(col)};text-shadow:0 0 3px rgba(0,0,0,.5)">■</span>${col.padEnd(4," ")} = ${String(c.value==null?"—":c.value).padStart(5," ")}  [${parts.join("+")}]${check}`;
+    rowEl.title="click to flash this cord in the 3D view";
+    rowEl.onclick=()=>flashCord(c.pos);
+    r.append(rowEl);
+    if(hl)setTimeout(()=>rowEl.scrollIntoView({block:"center",behavior:"smooth"}),80);
+    total+=(c.value||0);
+  });
+
+  line("─".repeat(38));line(`TOTAL: ${total.toLocaleString()}`,"font-weight:bold");
+
+  if(k.summation){
+    line("─".repeat(38));line("SUMMATION AUDIT","font-weight:bold;font-size:11px");
+    k.summation.groups.forEach((g,gi)=>{
+      const vals=g.values;
+      if(g.last_ok){const rest=vals.slice(0,-1);line(`  cluster ${gi+1}: ${rest.join(" + ")} = ${rest.reduce((a,b)=>a+b,0)} ≈ ${vals[vals.length-1]} ✓`,"font-size:11px;color:#2f5d3a")}
+      else if(g.first_ok){const rest=vals.slice(1);line(`  cluster ${gi+1}: ${vals[0]} ≈ ${rest.join(" + ")} = ${rest.reduce((a,b)=>a+b,0)} ✓`,"font-size:11px;color:#2f5d3a")}
+    });
+  }
+
+  const st=document.createElement("div");st.className="stamp"+(k.verified?"":" bad");
+  st.style.animationDelay=`${n*40+180}ms`;st.textContent=k.verified?"SUMS VERIFIED":"UNVERIFIED";r.append(st);
+  $("printBtn").style.display="block";
+}
+
+// ═══════════════════════════════════════════════════
+// ACT 2: DOCUMENT COMPOSER (A1–A5)
+// ═══════════════════════════════════════════════════
+function updateFiberNote(){
+  const cat=$("catSelect").value;const f=fibreFor(cat);
+  $("fiberNote").textContent="→ "+f.reason;
+  // System A shows header option; System B hides it
+  if(f.system==="A"){$("headerRow").style.display="";$("headerExplainer").style.display="none"}
+  else{$("headerRow").style.display="none";$("chkHeader").checked=false;
+    $("headerExplainer").style.display="block";
+    $("headerExplainer").textContent="No header needed — on camelid fibre, the material itself is the institutional signature. The medium authenticates; the first cord records."}
+}
+
+function renderSections(){
+  const c=$("sectionsContainer");c.innerHTML="";
+  docSections.forEach((sec,si)=>{
+    const sb=document.createElement("div");sb.className="section-block";
+    let h=`<div class="sh"><span style="font:10px monospace;color:var(--coch)">§${si+1}</span><input type="text" value="${sec.name}" placeholder="Section name" style="font:11px monospace;background:#171310;color:var(--paper);border:1px solid var(--line);padding:4px 6px">`;
+    if(docSections.length>1)h+=`<button class="btn-sm" data-rm="${si}">×</button>`;
+    h+=`</div>`;
+    sec.cords.forEach((cd,ci)=>{
+      h+=`<div class="cord-row"><span>Cord ${ci+1}</span><input type="number" min="0" max="9999" value="${cd.value}" data-s="${si}" data-c="${ci}"><input type="text" class="colour-label" placeholder="colour label (your key)" value="${cd.colourLabel||""}" data-sl="${si}" data-cl="${ci}"></div>`;
+    });
+    h+=`<button class="btn-sm" data-add="${si}" style="margin-top:4px">+ cord</button>`;
+    sb.innerHTML=h;
+    c.append(sb);
+
+    // Events
+    sb.querySelector("input[type=text]").addEventListener("input",e=>{docSections[si].name=e.target.value});
+    sb.querySelectorAll("input[type=number]").forEach(inp=>{
+      inp.addEventListener("input",e=>{const s=+e.target.dataset.s,ci=+e.target.dataset.c;docSections[s].cords[ci].value=parseInt(e.target.value)||0})
+    });
+    sb.querySelectorAll(".colour-label").forEach(inp=>{
+      inp.addEventListener("input",e=>{const s=+e.target.dataset.sl,ci=+e.target.dataset.cl;docSections[s].cords[ci].colourLabel=e.target.value})
+    });
+    const rmBtn=sb.querySelector("[data-rm]");
+    if(rmBtn)rmBtn.onclick=()=>{docSections.splice(si,1);renderSections()};
+    sb.querySelector("[data-add]").onclick=()=>{docSections[si].cords.push({value:0,colourLabel:""});renderSections()};
+  });
+}
+
+function weaveDocument(){
+  const cat=$("catSelect").value;const f=fibreFor(cat);
+  const useCamelid=isCamelid;
+  const addSubtotals=$("chkSubtotals").checked;
+  const sumConv=$("sumConvention").value;
+  const addGrandTotal=$("chkGrandTotal").checked;
+  const addHeader=$("chkHeader").checked&&f.system==="A";
+  const addCanuto=$("chkCanuto").checked;
+
+  // ── S04: weave the document on the loom (the composed document renders as a real khipu) ──
+  const docCords=[];let wpos=1;
+  const wPalette=["MB","AB","GG","KB","RL"];
+  const addC=(value,colour,role)=>{docCords.push({pos:wpos++,colour,value,knots:value>0?encodeValue(value):[],length:35,role})};
+  {
+    let gtAll=0;docSections.forEach(s=>s.cords.forEach(c=>gtAll+=c.value));
+    if(addHeader)addC(gtAll,"SR","header");
+    docSections.forEach((sec,si)=>{
+      const secCol=useCamelid?"DB":wPalette[si%wPalette.length];
+      let st=0;sec.cords.forEach(c=>st+=c.value);
+      if(addSubtotals&&sumConv==="first")addC(st,useCamelid?"DB":"W","subtotal");
+      sec.cords.forEach(c=>addC(c.value,secCol,"data"));
+      if(addSubtotals&&sumConv==="last")addC(st,useCamelid?"DB":"W","subtotal");
+      if(si<docSections.length-1)addC(0,useCamelid?"DB":"HB","divider");
+    });
+    if(addGrandTotal)addC(gtAll,"SR","grand");
+  }
+  buildKhipu3D({cords:docCords,canuto:addCanuto});
+
+  const r=$("receipt");r.innerHTML="";let n=0;
+  const line=(html,style="")=>{const d=document.createElement("div");d.className="rl";d.style.cssText=`animation-delay:${n++*35}ms;${style}`;d.innerHTML=html;r.append(d)};
+
+  line("═══ INCA ACCOUNTING BUREAU ═══","text-align:center;font-weight:bold;letter-spacing:.15em");
+  line("DOCUMENT COMPOSITION DESK","text-align:center;font-size:11px");
+  line(`CATEGORY: ${cat.toUpperCase()} · ${f.fiber==="CL"?"CAMELID":"COTTON"} · ${f.system==="B"?"SYSTEM B":"SYSTEM A"}`,"font-size:11px;font-weight:bold");
+  line(`MEDIUM: ${useCamelid?"MONOCHROME CAMELID (twist punctuation)":"POLYCHROME COTTON (colour punctuation)"}`,"font-size:11px");
+  if(addCanuto)line("AUTHENTICATION: canuto seal present","font-size:11px;color:#2f5d3a");
+  line("─".repeat(38));
+
+  // Header cord (A3)
+  let grandTotal=0;
+  if(addHeader){
+    let gt=0;docSections.forEach(s=>s.cords.forEach(c=>gt+=c.value));
+    const hKnots=encodeValue(gt);const hDec=decodeCord(hKnots);
+    line(`HEADER: ${gt} (filing label — grand total in distinct colour)`,"font-weight:bold;font-size:11px");
+    grandTotal=gt; // for later check
+  }
+
+  let allOk=true;let docTotal=0;
+  docSections.forEach((sec,si)=>{
+    line(`── SECTION: ${sec.name.toUpperCase()||"UNNAMED"} ──`,"font-weight:bold;color:#5a4a3a");
+
+    let secTotal=0;
+    const cordLines=[];
+    sec.cords.forEach((c,ci)=>{
+      const v=c.value;secTotal+=v;docTotal+=v;
+      const knots=encodeValue(v);const decoded=decodeCord(knots);
+      if(decoded!==v)allOk=false;
+      const bands={3:0,2:0,1:0};let unitDesc="empty";
+      knots.forEach(k=>{if(k.type==="S")bands[k.band]=(bands[k.band]||0)+1;else if(k.type==="L")unitDesc=k.turns+"T long";else if(k.type==="E")unitDesc="fig-8"});
+      const parts=[];if(bands[3])parts.push(bands[3]+"×1k");if(bands[2])parts.push(bands[2]+"×100");if(bands[1])parts.push(bands[1]+"×10");parts.push(unitDesc);
+      const lbl=c.colourLabel?` <span style="color:#8a7060">(${c.colourLabel})</span>`:"";
+      cordLines.push({v,parts,ok:decoded===v,lbl});
+    });
+
+    if(addSubtotals&&sumConv==="first"){
+      const sk=encodeValue(secTotal);const sd=decodeCord(sk);if(sd!==secTotal)allOk=false;
+      line(`  Σ = ${String(secTotal).padStart(5," ")}  (subtotal cord)  ${sd===secTotal?"✓":"⚠"}`,"font-weight:bold;font-size:11px;color:#2f5d3a");
+    }
+
+    cordLines.forEach((cl,ci)=>{
+      line(`  CORD ${ci+1} = ${String(cl.v).padStart(5," ")}  [${cl.parts.join("+")}]  ${cl.ok?"✓":"⚠"}${cl.lbl}`);
+    });
+
+    if(addSubtotals&&sumConv==="last"){
+      const sk=encodeValue(secTotal);const sd=decodeCord(sk);if(sd!==secTotal)allOk=false;
+      line(`  Σ = ${String(secTotal).padStart(5," ")}  (subtotal cord)  ${sd===secTotal?"✓":"⚠"}`,"font-weight:bold;font-size:11px;color:#2f5d3a");
+    }
+
+    // Punctuation between sections (A1)
+    if(si<docSections.length-1){
+      if(useCamelid){
+        line("  ┊ S-twist divider cord (twist-channel punctuation)","font-size:10px;color:#6a5f52");
+      }else{
+        line("  ■ HB divider cord, value 0 (colour-channel punctuation)","font-size:10px;color:#c49a5c");
+      }
+    }
+  });
+
+  line("─".repeat(38));
+  line(`DOCUMENT TOTAL: ${docTotal.toLocaleString()}`,"font-weight:bold");
+
+  if(addGrandTotal){
+    const gtk=encodeValue(docTotal);const gtd=decodeCord(gtk);if(gtd!==docTotal)allOk=false;
+    line(`GRAND TOTAL CORD: ${docTotal}  ${gtd===docTotal?"✓":"⚠"}`,"font-weight:bold;color:#2f5d3a");
+  }
+
+  // Summation audit
+  if(addSubtotals){
+    line("─".repeat(38));line("SUMMATION AUDIT","font-weight:bold;font-size:11px");
+    docSections.forEach((sec,si)=>{
+      let st=0;sec.cords.forEach(c=>st+=c.value);
+      const vals=sec.cords.map(c=>c.value);
+      if(sumConv==="last"){
+        line(`  ${sec.name}: ${vals.join(" + ")} = ${st} ≈ Σ${st} ✓`,"font-size:11px;color:#2f5d3a");
+      }else{
+        line(`  ${sec.name}: Σ${st} ≈ ${vals.join(" + ")} = ${st} ✓`,"font-size:11px;color:#2f5d3a");
+      }
+    });
+  }
+
+  // Colour key (A5)
+  const usedLabels=[];
+  docSections.forEach(s=>s.cords.forEach(c=>{if(c.colourLabel)usedLabels.push(c.colourLabel)}));
+  if(usedLabels.length){
+    line("─".repeat(38));
+    line("YOUR KEY (yours alone):","font-weight:bold;font-size:11px");
+    usedLabels.forEach(l=>line(`  ${l}`,"font-size:11px;color:#8a7060"));
+    line("Labels are YOUR key — the khipu encodes the structure; the words were always in the keeper's head.","font-size:10px;color:#6a5f52;font-style:italic");
+  }
+
+  // Tying pattern (Act 3)
+  line("─".repeat(38));line("TYING PATTERN","font-weight:bold;font-size:11px");
+  const totalCords=docSections.reduce((a,s)=>a+s.cords.length,0);
+  const dividers=docSections.length-1;
+  const extras=(addSubtotals?docSections.length:0)+(addGrandTotal?1:0)+(addHeader?1:0);
+  line(`Materials: ${totalCords+dividers+extras} cords (${f.fiber==="CL"?"camelid wool":"cotton string"}), 1 primary cord${addCanuto?", canuto thread":""}`,"font-size:11px");
+
+  if(addHeader)line(`  HEADER CORD (value ${docTotal}): tie as grand total in distinct colour`,"font-size:11px;font-weight:bold");
+
+  docSections.forEach((sec,si)=>{
+    line(`  ── ${sec.name.toUpperCase()} ──`,"font-size:11px;font-weight:bold");
+    if(addSubtotals&&sumConv==="first"){
+      let st=0;sec.cords.forEach(c=>st+=c.value);
+      line(`    SUBTOTAL CORD (${st}): ${tieInstructions(st)} (this cord is your checksum — a reader can audit you)`,"font-size:10px");
+    }
+    sec.cords.forEach((c,ci)=>{
+      line(`    cord ${ci+1} (value ${c.value}): ${tieInstructions(c.value)}`,"font-size:10px");
+    });
+    if(addSubtotals&&sumConv==="last"){
+      let st=0;sec.cords.forEach(c=>st+=c.value);
+      line(`    SUBTOTAL CORD (${st}): ${tieInstructions(st)} (this cord is your checksum — a reader can audit you)`,"font-size:10px");
+    }
+    if(si<docSections.length-1){
+      if(useCamelid)line("    DIVIDER: attach one S-twist cord, no knots","font-size:10px;color:#6a5f52");
+      else line("    DIVIDER: attach one HB-colour cord, no knots","font-size:10px;color:#c49a5c");
+    }
+  });
+  if(addGrandTotal)line(`  GRAND TOTAL CORD (${docTotal}): ${tieInstructions(docTotal)}`,"font-size:10px;font-weight:bold");
+  if(addCanuto)line("  CANUTO SEAL: wrap 8–12 turns of contrasting camelid thread around the doubled cord bundle adjacent to the primary cord","font-size:10px;font-weight:bold");
+
+  const st2=document.createElement("div");st2.className="stamp"+(allOk?"":" bad");
+  st2.style.animationDelay=`${n*35+180}ms`;st2.textContent=allOk?"VERIFIED — ROUND-TRIP INTACT":"DECODE MISMATCH";r.append(st2);
+  $("printBtn").style.display="block";
+}
+
+function tieInstructions(v){
+  if(v<=0)return"no knots — attach plain";
+  const knots=encodeValue(v);const byBand={3:[],2:[],1:[],0:[]};
+  knots.forEach(k=>{byBand[k.band].push(k)});
+  const bn={3:"thousands",2:"hundreds",1:"tens",0:"units"};const parts=[];
+  for(const b of[3,2,1,0]){
+    if(!byBand[b].length)continue;const kn=byBand[b];
+    if(b===0){const k0=kn[0];if(k0.type==="E")parts.push("1 figure-eight (∞)");else if(k0.type==="L")parts.push(`1 long knot, ${k0.turns} turns`)}
+    else parts.push(`${kn.length} single knot${kn.length>1?"s":""} (${bn[b]})`);
+  }
+  return parts.join(", ");
+}
+
+// ═══════════════════════════════════════════════════
+// MEDIA SWITCH (A1)
+// ═══════════════════════════════════════════════════
+$("mediaSwitch").onclick=()=>{
+  isCamelid=!isCamelid;
+  $("mediaLabel").textContent=isCamelid?"MONOCHROME CAMELID":"POLYCHROME COTTON";
+  $("mediaDot").style.transform=isCamelid?"translateX(14px)":"";
+  // kg_mr2r2qad_2912bb59: Redundant Channel Principle
+  $("mediaExplainer").style.display="block";
+  $("mediaExplainer").textContent="Same document, different medium — the formatting moved channels. The Inca built fault-tolerant encoding 500 years before Shannon.";
+  setTimeout(()=>{$("mediaExplainer").style.display="none"},8000);
+};
+
+// ═══════════════════════════════════════════════════
+// READING DRILL (B6)
+// ═══════════════════════════════════════════════════
+let drillActive=false,drillCords=[],drillIdx=0,drillScore=0;
+$("btnDrill").onclick=()=>{
+  const dp=$("drillPanel");
+  if(drillActive){dp.classList.remove("open");drillActive=false;return}
+  if(!current)return;
+  drillActive=true;drillIdx=0;drillScore=0;
+  drillCords=current.cords.filter(c=>c.value>0).sort(()=>Math.random()-.5).slice(0,3);
+  if(drillCords.length<1){dp.innerHTML="<p>Not enough valued cords to test.</p>";dp.classList.add("open");return}
+  dp.classList.add("open");showDrillQuestion();
+};
+
+function showDrillQuestion(){
+  if(drillIdx>=drillCords.length){
+    $("drillContent").innerHTML=`<p style="color:var(--paper);font:13px monospace">Score: ${drillScore}/${drillCords.length}${drillScore===drillCords.length?" — you are now literate in the only script on Earth read by touch.":""}</p><button class="btn-sm" id="drillClose">CLOSE</button>`;
+    $("drillClose").onclick=()=>{$("drillPanel").classList.remove("open");drillActive=false};
+    return;
+  }
+  const c=drillCords[drillIdx];
+  const bands={3:0,2:0,1:0};let unitDesc="no knot";
+  (c.knots||[]).forEach(k=>{if(k.type==="S")bands[k.band]++;else if(k.type==="L")unitDesc=`long knot (${k.turns} turns)`;else if(k.type==="E")unitDesc="figure-eight"});
+  let hint="";
+  if(bands[3])hint+=`Thousands: ${bands[3]} single knot${bands[3]>1?"s":""}. `;
+  if(bands[2])hint+=`Hundreds: ${bands[2]} single knot${bands[2]>1?"s":""}. `;
+  if(bands[1])hint+=`Tens: ${bands[1]} single knot${bands[1]>1?"s":""}. `;
+  hint+=`Units: ${unitDesc}.`;
+
+  $("drillContent").innerHTML=`<p style="font:11px monospace;color:var(--dim)">Cord ${drillIdx+1} of ${drillCords.length} · #${c.pos} (${c.colour||"?"})</p>
+    <p style="font:12px monospace;color:var(--paper);margin:8px 0">${hint}</p>
+    <p style="font:10px monospace;color:var(--dim)">What value does this cord encode?</p>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+      <input type="number" id="drillInput" min="0" max="9999" style="font:14px monospace;background:#171310;color:var(--paper);border:1px solid var(--line);padding:8px;width:100px">
+      <button class="btn" id="drillSubmit">CHECK</button>
+    </div>
+    <div id="drillResult"></div>`;
+  $("drillInput").focus();
+  $("drillSubmit").onclick=()=>{
+    const guess=parseInt($("drillInput").value)||0;
+    const correct=c.value;
+    if(guess===correct){drillScore++;$("drillResult").innerHTML=`<p style="color:var(--pass);font:12px monospace;margin-top:8px">✓ Correct! ${correct}</p>`}
+    else{$("drillResult").innerHTML=`<p style="color:var(--fail);font:12px monospace;margin-top:8px">✗ The value is ${correct}, not ${guess}</p>`}
+    drillIdx++;
+    setTimeout(showDrillQuestion,1500);
+  };
+  $("drillInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("drillSubmit").click()});
+}
+
+// ═══════════════════════════════════════════════════
+// TOUR (B1)
+// ═══════════════════════════════════════════════════
+const TOUR_STEPS=[
+  {label:"STEP 1 OF 5",text:"These cards are real archaeological objects from the Open Khipu Repository. Each one was recorded from a khipu found at a site in Peru. Click any card to load it."},
+  {label:"STEP 2 OF 5",text:"Hover over the 3D cords to see each one's value. Click a cord to highlight it on the receipt. Drag to orbit, scroll to zoom."},
+  {label:"STEP 3 OF 5",text:"The receipt decodes every cord: knot type, band position, and value. Summation-verified khipu show their internal arithmetic audit."},
+  {label:"STEP 4 OF 5",text:"Hit HOW TO READ for a quick legend — single knots count tens/hundreds/thousands, long knots encode units 2–9, figure-eights mean one."},
+  {label:"STEP 5 OF 5",text:"Switch to WEAVE YOUR OWN to compose a full document with sections, punctuation, subtotals, a header cord, and a canuto seal — then print the tying pattern."},
+];
+let tourIdx=0;
+
+function showTour(){
+  tourIdx=0;$("tourOverlay").classList.add("open");renderTourStep();
+}
+function renderTourStep(){
+  if(tourIdx>=TOUR_STEPS.length){closeTour();return}
+  const s=TOUR_STEPS[tourIdx];
+  $("tourStep").textContent=s.label;$("tourText").textContent=s.text;
+  $("tourNext").textContent=tourIdx===TOUR_STEPS.length-1?"DONE":"NEXT";
+}
+function closeTour(){
+  $("tourOverlay").classList.remove("open");
+  try{localStorage.setItem("loom_tour_done","1")}catch(e){}
+}
+$("tourNext").onclick=()=>{tourIdx++;renderTourStep()};
+$("tourSkip").onclick=closeTour;
+$("tourReplay").onclick=showTour;
+
+// Check if first visit
+try{if(!localStorage.getItem("loom_tour_done"))setTimeout(showTour,800)}catch(e){setTimeout(showTour,800)}
+
+// ═══════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════
+document.querySelectorAll(".tab[data-tab]").forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll(".tab[data-tab]").forEach(x=>x.classList.remove("on"));
+    t.classList.add("on");activeTab=t.dataset.tab;
+    $("holdPane").style.display=activeTab==="hold"?"":"none";
+    $("weavePane").style.display=activeTab==="weave"?"":"none";
+    updateDetails();
+    if(activeTab==="hold"&&current)printReceipt(current,null);
+    else if(activeTab==="hold")$("receipt").innerHTML='<div style="color:#8a7c62;text-align:center;padding-top:90px">— select a khipu from the gallery —</div>';
+  };
+});
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+$("metaLine").textContent=`${META.showcase_count} showcase khipu · generated ${META.generated.split("T")[0]} · db:${META.db_hash}`;
+$("catSelect").addEventListener("change",updateFiberNote);
+$("chkSubtotals").addEventListener("change",()=>{$("sumConventionRow").style.display=$("chkSubtotals").checked?"flex":"none"});
+$("addSection").onclick=()=>{if(docSections.length<5){docSections.push({name:`Section ${docSections.length+1}`,cords:[{value:0,colourLabel:""}]});renderSections()}};
+$("weaveBtn").onclick=weaveDocument;
+$("btnHowToRead").onclick=()=>{$("htrPanel").classList.toggle("open")};
+
+// Apply tooltips (B3)
+tip($("btnHowToRead"),"Three knot types, one decimal system — the legend explains all of it");
+tip($("btnDrill"),"Hide the values and test yourself — read the knots like a khipukamayuq");
+tip($("mediaSwitch"),"Click to switch cotton↔camelid and watch punctuation migrate channels");
+
+updateFiberNote();renderSections();renderGallery();initScene();updateDetails();
+
+// Deep link
+function findByHash(){
+  const h=decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
+  if(!h)return null;
+  return KHIPU.find(k=>k.museum_id.toLowerCase()===h)||KHIPU.find(k=>("kh"+k.id)===h);
+}
+window.addEventListener("hashchange",()=>{const k=findByHash();if(k){current=k;renderGallery();buildKhipu3D(k);printReceipt(k,null)}});
+const starter=findByHash()||KHIPU[0];
+if(starter){current=starter;renderGallery();buildKhipu3D(starter);printReceipt(starter,null)}
+</script>
+</body>
+</html>

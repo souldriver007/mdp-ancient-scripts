@@ -1,0 +1,8 @@
+# Repository-wide ignores
+
+# Local tooling indexes and caches — machine-specific, not release material
+.karp-inspector/
+
+# Python
+__pycache__/
+*.pyc

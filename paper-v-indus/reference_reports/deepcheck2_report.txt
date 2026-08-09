@@ -1,0 +1,71 @@
+######################################################################
+KARP MDP :: DEEP CHECK 2 :: END-state nulls, ablation, hazard, class-trigram
+######################################################################
+Grammar derivation imported verbatim from: indus_if162_null_battery.py
+Parameters inherited unchanged: 20 splits, seed 42, min length 3
+
+[filter] 2,074 inscriptions of length >= 3
+----------------------------------------------------------------------
+[1] END-AWARE MARKOV NULLS
+    D3  final-emission fallback to last-marginal: 10.37% of documents
+    D3r rejection-cap fallback to D3 generator:   0.07% of documents
+
+    CONDITION                                   PARSE   GAP vs A
+    ------------------------------------------------------------
+    A   real documents                          79.2%         --
+    D1  Markov-1, no END state (as reported)    68.9%      +10.3
+    D3  Markov-1, END-aware final emission      70.9%       +8.4
+    D3r Markov-1 + absorbing <END> chain        82.9%       -3.7
+
+    End-state artefact share of the D1 gap: +14.1 of +10.3 points (136%)
+    Honest beyond-first-order residual:     -3.7 points
+    VERDICT: the Markov gap was substantially end-state artefact.
+    The defensible claim is first-order structure plus terminal
+    anticipation -- real, but the paper must be reframed to it.
+
+----------------------------------------------------------------------
+[2] RULE ABLATION (parse rate %, mean over splits)
+
+    RULE SET            A       D1       D3      D3r     A-D1     A-D3
+    ------------------------------------------------------------------
+    FULL             79.2     68.9     70.9     82.9    +10.3     +8.4
+    R2 only          89.8     79.0     79.4     91.9    +10.8    +10.4
+    no R2            87.7     87.2     89.1     90.2     +0.5     -1.4
+    R1 only          88.6     88.3     90.1     90.7     +0.3     -1.5
+
+    R2 alone retains 104% of the full-rule A-D1 gap.
+    If 'R2 only' ~= 'FULL' and 'no R2' ~= 0, the one-load-bearing-rule
+    claim holds as parse-rate contribution, not just as failure counts.
+
+----------------------------------------------------------------------
+[3] CONSTANT-HAZARD FIT  --  P(parse | L) = (1 - p)^(L-1)
+
+    A    fitted per-position violation hazard p = 0.0586
+    D1   fitted per-position violation hazard p = 0.0948
+    D3   fitted per-position violation hazard p = 0.0877
+
+    band     n/spl   A obs   A fit  D1 obs  D1 fit  D3 obs  D3 fit
+    --------------------------------------------------------------
+    3-4        200    89.4    85.9    84.6    77.9    86.8    79.4
+    5-6        136    76.2    76.8    64.6    64.7    64.9    67.0
+    7-9         68    60.7    67.4    40.2    52.3    43.8    55.0
+    10+         12    47.9    54.5    17.8    36.9    25.8    39.9
+
+    If fitted tracks observed within a couple of points in every band,
+    the widening length-band gap is compounding of a constant per-sign
+    advantage. Headline the two hazards; the band table is then an
+    illustration of the fit, and the n~13 objection to the 10+ band
+    dissolves (no per-band claim is being made).
+
+----------------------------------------------------------------------
+[4] CLASS-LEVEL TRIGRAM TEST (H/M/T/<END>), whole corpus, 200 MC replicates
+
+    Observed G-squared (order-2 vs order-1 on class sequences): 710.8
+    Monte Carlo p-value vs LENGTH-MATCHED order-1 class chain:  0.0050
+    (rejection fallback rate in MC generation: 0.02%)
+
+    VERDICT: at matched lengths, class sequences carry genuine
+    order-2 dependence beyond an end-conditioned first-order chain.
+    This is the answerable version of the order-2 question; the
+    sign-level test (35% backoff) is not.
+######################################################################

@@ -1,0 +1,167 @@
+##############################################################################
+KARP MDP :: INDUS PHASE 6 :: Glass Box (IF64-IF65)
+##############################################################################
+[load] SQLite database opened read-only and copied to memory — 958,464 bytes
+[corpus] 2,543 objects, 2,543 inscribed, 11,280 tokens
+==============================================================================
+IF64 :: UNMASKING OTHR — PHYSICAL PROFILE OF THE 'OTHR' DEPARTMENT
+==============================================================================
+Question: What is the physical profile of the 56-object 'Othr' category?
+
+Total Othr objects: 56
+
+[OBJECT TYPE]
+     TAB:C:  49 (87.5%)
+    SEAL:S:   4 (7.1%)
+     TAB:B:   2 (3.6%)
+    SEAL:R:   1 (1.8%)
+
+[MATERIAL]
+          Copper:  45 (80.4%)
+   Other/Unknown:   4 (7.1%)
+        Steatite:   3 (5.4%)
+            Clay:   2 (3.6%)
+         Faience:   1 (1.8%)
+       Limestone:   1 (1.8%)
+
+[SITE]
+      Mohenjo-daro:  49 (87.5%)
+           Unknown:   4 (7.1%)
+           Harappa:   3 (5.4%)
+
+[OBJECT TYPE x MATERIAL]
+     TAB:C x Copper        : 45
+     TAB:C x Other/Unknown : 4
+    SEAL:S x Steatite      : 3
+    SEAL:S x Clay          : 1
+     TAB:B x Clay          : 1
+     TAB:B x Faience       : 1
+    SEAL:R x Limestone     : 1
+
+[RAW ANIMAL FIELD]
+  'Othr': 56
+
+[INSCRIPTION LENGTH]
+  Inscribed: 56/56
+  Mean: 4.39
+  Min: 2, Max: 12
+  Distribution: {4: 39, 5: 9, 2: 2, 3: 2, 6: 1, 7: 1, 10: 1, 12: 1}
+
+[STROKE USAGE]
+  Othr stroke rate: 1.6% (4/246)
+  Corpus stroke rate: 8.9%
+
+[TOP 15 SIGNS ON OTHR OBJECTS]
+  G740: 42
+  G752: 28
+  G615: 28
+  G503: 28
+  G32: 7
+  G617: 7
+  G142: 7
+  G233: 6
+  G597: 6
+  G905: 6
+  G806: 4
+  G407: 4
+  G585: 4
+  G17: 4
+  G222: 4
+
+[TOP FORMULAS (Othr duplicates)]
+  x28: G740->G752->G615->G503
+  x5: G617->G142->G597->G32->G905
+  x3: G740->G388->G585->G17
+  x2: G740->G222->G233->G235
+  x2: G407->G61->G845->G240->G798
+
+[COPPER TAB:C SUB-POPULATION]
+  Count: 45 (80.4% of all Othr)
+  Other copper objects (non-Othr): 99
+  Othr copper mean length: 4.56
+  Other copper mean length: 4.61
+
+VERDICT: 'Othr' is overwhelmingly TAB:C (49/56) on Copper (45/56) at Mohenjo-daro (49/56). The raw_animal field provides no additional detail. 'Othr' is the corpus bin for copper tablets with non-standard or damaged iconography at Mohenjo-daro. Stroke rate 1.6% vs corpus 8.9% — these are NOT commodity-quantity documents. One formula (G740->G752->G615->G503) accounts for 28/56 objects — the single most mass-produced formula in the copper tablet system.
+==============================================================================
+IF65 :: UNIVERSAL CONSTANT ENVIRONMENT — G741->G60->G920 CONTEXT
+==============================================================================
+Question: What precedes and follows G741->G60->G920?
+
+Inscriptions containing G741->G60->G920: 30
+
+[TERMINAL ANALYSIS]
+  Followed by (END): 30/30 (100.0%)
+  Followed by another sign: 0/30
+
+[PRECEDING SIGNS]
+          G3: 2 (6.7%)
+        G350: 2 (6.7%)
+        G240: 2 (6.7%)
+          G5: 2 (6.7%)
+          G2: 2 (6.7%)
+        G590: 2 (6.7%)
+        G592: 2 (6.7%)
+        G176: 1 (3.3%)
+        G440: 1 (3.3%)
+         G42: 1 (3.3%)
+        G840: 1 (3.3%)
+         G17: 1 (3.3%)
+        G235: 1 (3.3%)
+        G415: 1 (3.3%)
+        G233: 1 (3.3%)
+        G484: 1 (3.3%)
+        G460: 1 (3.3%)
+        G550: 1 (3.3%)
+        G416: 1 (3.3%)
+        G927: 1 (3.3%)
+         G31: 1 (3.3%)
+        G335: 1 (3.3%)
+        G142: 1 (3.3%)
+
+[FOLLOWING SIGNS]
+       (END): 30 (100.0%)
+
+[POSITIONAL ANALYSIS]
+  At END: 30
+  Mean relative position: 0.70
+
+[SITE] {'Mohenjo-daro': 19, 'Harappa': 4, 'Unknown': 4, 'Chanhujo-daro': 1, 'Kalibangan': 1, 'Lothal': 1}
+[MATERIAL] {'Steatite': 23, 'Other/Unknown': 4, 'Clay': 3}
+[ANIMAL] {'Unicorn': 22, 'NO_ICON': 3, 'Zebu': 2, 'Elephant': 1, 'Anthropomorphic': 1, 'Gaur': 1}
+
+[GLASS BOX] All 30 inscriptions:
+  seal   104 |  Chanhujo-daro |   Steatite |        Unicorn | G429->G3->G741->G60->G920
+  seal   257 |        Harappa |   Steatite |        NO_ICON | G156->G176->G741->G60->G920
+  seal   491 |        Harappa |   Steatite |        NO_ICON | G504->G350->G741->G60->G920
+  seal   589 |        Harappa |   Steatite |        NO_ICON | G504->G350->G741->G60->G920
+  seal  1145 |        Unknown | Other/Unknown |       Elephant | G232->G240->G741->G60->G920
+  seal  1209 |        Harappa |       Clay | Anthropomorphic | G167->G705->G368->G5->G741->G60->G920
+  seal  1879 |     Kalibangan |   Steatite |        Unicorn | G36->G269->G140->G2->G741->G60->G920
+  seal  2005 |         Lothal |   Steatite |        Unicorn | G740->G406->G590->G741->G60->G920
+  seal  2192 |   Mohenjo-daro |   Steatite |        Unicorn | G740->G440->G741->G60->G920
+  seal  2249 |   Mohenjo-daro |   Steatite |        Unicorn | G740->G42->G741->G60->G920
+  seal  2339 |   Mohenjo-daro |   Steatite |        Unicorn | G504->G350->G240->G741->G60->G920
+  seal  2343 |   Mohenjo-daro |   Steatite |        Unicorn | G592->G741->G60->G920
+  seal  2344 |   Mohenjo-daro |   Steatite |           Zebu | G151->G390->G590->G741->G60->G920
+  seal  2516 |   Mohenjo-daro |   Steatite |        Unicorn | G520->G220->G3->G741->G60->G920
+  seal  2640 |   Mohenjo-daro |   Steatite |        Unicorn | G740->G32->G840->G741->G60->G920
+  seal  2770 |   Mohenjo-daro |   Steatite |           Gaur | G390->G17->G741->G60->G920
+  seal  2844 |   Mohenjo-daro |   Steatite |        Unicorn | G740->G904->G235->G741->G60->G920
+  seal  2921 |   Mohenjo-daro |       Clay |        Unicorn | G740->G100->G415->G741->G60->G920
+  seal  3091 |   Mohenjo-daro |   Steatite |        Unicorn | G740->G100->G235->G233->G741->G60->G920
+  seal  3178 |   Mohenjo-daro |   Steatite |        Unicorn | G740->G337->G484->G741->G60->G920
+  seal  3266 |   Mohenjo-daro |   Steatite |        Unicorn | G592->G741->G60->G920
+  seal  3280 |   Mohenjo-daro |   Steatite |        Unicorn | G740->G460->G741->G60->G920
+  seal  3358 |   Mohenjo-daro |   Steatite |        Unicorn | G527->G550->G741->G60->G920
+  seal  3364 |   Mohenjo-daro |   Steatite |        Unicorn | G740->G416->G741->G60->G920
+  seal  3367 |   Mohenjo-daro |   Steatite |        Unicorn | G740->G927->G741->G60->G920
+  seal  3485 |   Mohenjo-daro |   Steatite |           Zebu | G740->G140->G2->G741->G60->G920
+  seal  3679 |   Mohenjo-daro |       Clay |        Unicorn | G740->G575->G17->G31->G741->G60->G920
+  seal  3869 |        Unknown | Other/Unknown |        Unicorn | G740->G760->G335->G741->G60->G920
+  seal  4159 |        Unknown | Other/Unknown |        Unicorn | G368->G5->G741->G60->G920
+  seal  4175 |        Unknown | Other/Unknown |        Unicorn | G156->G142->G741->G60->G920
+
+VERDICT: G741->G60->G920 is a UNIVERSAL TERMINAL CLOSER. ALWAYS final (30/30=100%). Preceded by 23 different signs — no dominant predecessor. It is the closing stamp of the imperial administrative form, accepting any content field before it.
+##############################################################################
+RUN COMPLETE — Phase 6 targets IF64-IF65.
+##############################################################################

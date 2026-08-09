@@ -1,0 +1,17 @@
+
+======================================================================
+A2 -- OUT-OF-CORPUS NULL LADDER (frozen grammar, STRICT n=959 holdout)
+======================================================================
+  condition                             parse   gap vs A
+  A   real lipi holdout documents       80.3%
+  B   order-shuffled                    35.3%      +45.0
+  P   positional-marginal               77.7%       +2.6
+  D1  Markov-1 (no END)                 76.2%       +4.1
+  D3r Markov-1 + absorbing END          88.0%       -7.7
+
+  Expected (Opus run, seed 42): A 80.3 / B 35.3 / P 77.7 / D1 76.2 / D3r 88.0
+  NOTE: IF161's published shuffled null is 38.2%, computed by bootstrapping
+  20 resamples of the fixed holdout; this script shuffles the whole holdout
+  20 times. Different procedure, not a data discrepancy -- state which the
+  paper uses.
+======================================================================

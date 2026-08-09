@@ -1,0 +1,63 @@
+##############################################################################
+KARP MDP :: SIZE-MATCHED ENTROPY AUDIT BATTERY :: Glass Box (EA1-EA6)
+Applies methodology node kg_mr5wodo5_564af7b8 retroactively to Paper V
+##############################################################################
+[load] SQLite database opened read-only and copied to memory -- 958,464 bytes
+[corpus] 2,543 inscribed objects, 11,280 tokens
+------------------------------------------------------------------------------
+[EA1 / IF60] Monsters (>10) vs Dockets (3-5)
+                 Dockets (3-5):  1428 insc /   4246 bigrams / raw H2 = 3.333
+                Monsters (>10):    35 insc /    380 bigrams / raw H2 = 1.338
+  Raw delta (Monsters (>10) - Dockets (3-5)): -1.995 bits  <-- INADMISSIBLE if bigram counts differ >2x
+  Dockets (3-5) size-matched to 380 bigrams (500 iters): H2 = 2.052 +/- 0.075
+  SIZE-MATCHED delta: -0.714 bits = -9.6 sigma, one-sided p = 0.000
+  VERDICT: SURVIVES size-matching (>=3 sigma).
+  Raw-delta inflation factor: 2.8x
+------------------------------------------------------------------------------
+[EA2 / IF55] Long (>=7) vs Dockets (3-5)
+                 Dockets (3-5):  1428 insc /   4246 bigrams / raw H2 = 3.333
+                    Long (>=7):   385 insc /   2736 bigrams / raw H2 = 2.993
+  Raw delta (Long (>=7) - Dockets (3-5)): -0.340 bits  <-- INADMISSIBLE if bigram counts differ >2x
+  Dockets (3-5) size-matched to 2736 bigrams (500 iters): H2 = 3.143 +/- 0.024
+  SIZE-MATCHED delta: -0.150 bits = -6.2 sigma, one-sided p = 0.000
+  VERDICT: SURVIVES size-matching (>=3 sigma).
+  Raw-delta inflation factor: 2.3x
+------------------------------------------------------------------------------
+[EA3 / IF66] Peripheral vs Hub (Mdaro+Harappa)
+           Hub (Mdaro+Harappa):  1828 insc /   6375 bigrams / raw H2 = 3.559
+                    Peripheral:   197 insc /    703 bigrams / raw H2 = 2.314
+  Raw delta (Peripheral - Hub (Mdaro+Harappa)): -1.244 bits  <-- INADMISSIBLE if bigram counts differ >2x
+  Hub (Mdaro+Harappa) size-matched to 703 bigrams (500 iters): H2 = 2.415 +/- 0.060
+  SIZE-MATCHED delta: -0.101 bits = -1.7 sigma, one-sided p = 0.048
+  VERDICT: DOES NOT SURVIVE -- raw delta was a sample-size artefact.
+  Raw-delta inflation factor: 12.4x
+------------------------------------------------------------------------------
+[EA4] IF66 leg 2 -- 4-gram fidelity vs Hub-Internal Subsample Null
+  Hub 4-grams: 2472 | Peripheral 4-grams: 286 | Shared: 26 -> peripheral overlap 9.1%
+  NULL: random hub subsample of 197 inscriptions vs rest-of-hub (300 iters): overlap 22.1% +/- 2.9%
+  Peripheral overlap sits 4.5 sigma BELOW the null.
+  VERDICT: TEMPLATE DIVERGENCE is real (>=3 sigma). Periphery runs a distinct template inventory.
+------------------------------------------------------------------------------
+[EA5 / WF5] Clay vs Steatite
+                      Steatite:  1412 insc /   5141 bigrams / raw H2 = 3.588
+                          Clay:   198 insc /    639 bigrams / raw H2 = 2.042
+  Raw delta (Clay - Steatite): -1.546 bits  <-- INADMISSIBLE if bigram counts differ >2x
+  Steatite size-matched to 639 bigrams (500 iters): H2 = 2.397 +/- 0.057
+  SIZE-MATCHED delta: -0.355 bits = -6.3 sigma, one-sided p = 0.000
+  VERDICT: SURVIVES size-matching (>=3 sigma).
+  Raw-delta inflation factor: 4.4x
+------------------------------------------------------------------------------
+[EA6] Individual peripheral sites vs size-matched Hub
+  (raw per-site H2 values from IF66/IF73 are uninterpretable without this correction)
+            Lothal: n= 72 insc /  271 bigrams | raw H2 1.467 vs matched-hub 1.787+/-0.087 | -3.7 sigma [SURVIVES]
+        Kalibangan: n= 48 insc /  164 bigrams | raw H2 1.100 vs matched-hub 1.452+/-0.104 | -3.4 sigma [SURVIVES]
+     Chanhujo-daro: n= 45 insc /  178 bigrams | raw H2 1.742 vs matched-hub 1.512+/-0.103 | +2.2 sigma [weak]
+          Nausharo: n= 17 insc /   57 bigrams | raw H2 0.876 vs matched-hub 0.873+/-0.152 | +0.0 sigma [artefact-range]
+          Banawali: n=6 -- below threshold, skipped
+         Allahdino: n=6 -- below threshold, skipped
+        Alamgirpur: n=3 -- below threshold, skipped
+##############################################################################
+RUN COMPLETE -- Size-Matched Entropy Audit EA1-EA6.
+RULE: only size-matched deltas from this report are admissible in
+Paper V. Raw H2 deltas between unequal groups must be replaced.
+##############################################################################

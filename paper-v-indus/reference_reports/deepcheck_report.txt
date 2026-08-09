@@ -1,0 +1,41 @@
+[filter] 2,074 inscriptions of length >= 3
+######################################################################
+KARP MDP :: DEEP CHECK :: null sparsity audit and structural breakdown
+######################################################################
+Parameters inherited from indus_if162_null_battery.py: 20 splits, seed 42, min length 3
+
+[1] IS THE ORDER-1 NULL A STRAW MAN?
+    order-1 fallback to unigram (unseen context): 1.46% of emissions
+    order-2 backoff to order-1 / unigram:         35.20% of emissions
+    A low order-1 fallback rate means the chain is well estimated and
+    the gap against it is not inflated by sparsity. A HIGH order-2
+    backoff rate means the trigram model is data-starved -- its
+    agreement with the bigram model says nothing about the script.
+----------------------------------------------------------------------
+[2] PARSE RATES
+    CONDITION                             PARSE   GAP vs A
+    A  real documents                     78.9%
+    D1 Markov order-1                     69.2%       +9.6
+    D2 Markov order-2 + backoff           69.0%       +9.9
+    P  positional-marginal (F/M/L only)    71.8%       +7.1
+----------------------------------------------------------------------
+[3] BY DOCUMENT LENGTH (parse rate %)
+    band      n/split        A       D1       D2     A-D1
+    3-4           199     89.6     85.0     84.6     +4.6
+    5-6           141     74.3     63.5     63.5    +10.8
+    7-9            62     61.0     41.4     41.6    +19.6
+    10+            13     49.2     22.8     19.3    +26.4
+    CAUTION: the 10+ band draws on ~59 corpus documents that recur in
+    every split; the across-split spread is NOT a standard error.
+    Document-level bootstrap CIs are computed in deepcheck2.py.
+----------------------------------------------------------------------
+[4] RULE-LEVEL FAILURES (count across all splits)
+    rule                                A       D1       D2
+    R1_header_after_content           966      944      975
+    R2_content_after_closer           866     1735     1722
+    R3_broken_compound                  6        9        9
+    R4_numeral_initial                110       99       81
+    A rule whose failure count is the SAME for real and generated
+    documents carries no discriminative content against that null,
+    even though it remains a true regularity of the corpus.
+######################################################################

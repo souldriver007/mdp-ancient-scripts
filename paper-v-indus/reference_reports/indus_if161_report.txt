@@ -1,0 +1,47 @@
+##############################################################################
+KARP MDP :: IF161 -- FROZEN-GRAMMAR OUT-OF-CORPUS VALIDATION
+(grammar unchanged from IF151 / indus_holdout_parse.py v3)
+##############################################################################
+[load] indus.db opened read-only and copied to memory -- 958,464 bytes
+[corpus] TRAIN (indus.db, full): 2,543 inscribed objects, 11,280 tokens, 2,029 distinct CISI codes
+[filter] TRAIN: 2,074 indus.db inscriptions of length >= 3
+------------------------------------------------------------------------------
+[GRAMMAR] derived once from the FULL indus.db (frozen thereafter):
+  HEADER-class signs:   27
+  TERMINAL-class signs: 44
+  Deterministic compounds (P=1.0, n>=10): 2
+------------------------------------------------------------------------------
+[corpus] lipi CSV total rows: 5,680
+[corpus] rows with CISI absent from indus.db: 3,164
+[corpus] HOLDOUT (new, len>=3 after cleaning): 1,181 inscriptions, 5,066 tokens
+------------------------------------------------------------------------------
+[RESULT] point estimate, full frozen holdout (n=1,181):
+  REAL out-of-corpus parse rate:  78.7%
+  SHUFFLED-null parse rate:       35.7%
+  GAP (point):                    +43.0 points
+------------------------------------------------------------------------------
+[RESULT] bootstrap (20 resamples of the frozen holdout):
+  REAL:     79.1% +/- 1.4%
+  SHUFFLED: 34.5% +/- 0.9%
+  LOCK METRIC (gap):  +44.6 points = 27.3 sigma
+------------------------------------------------------------------------------
+[RULE-LEVEL FAILURES] (point-estimate holdout parse)
+     R2_content_after_closer:   125 inscriptions (10.6%)
+     R1_header_after_content:   108 inscriptions (9.1%)
+          R4_numeral_initial:    38 inscriptions (3.2%)
+          R3_broken_compound:     1 inscriptions (0.1%)
+------------------------------------------------------------------------------
+[COMPARISON TO IF151 in-corpus result]
+  IF151 (within indus.db, 20 splits): 78.8% +/- 1.9% real vs 27.1% +/- 2.2% shuffled, gap +51.6 = 17.8 sigma
+  IF161 (out-of-corpus, lipi holdout): 79.1% +/- 1.4% real vs 34.5% +/- 0.9% shuffled, gap +44.6 = 27.3 sigma
+------------------------------------------------------------------------------
+VERDICT: OVERFITTING OBJECTION DEAD. A grammar derived entirely
+from indus.db parses genuinely unseen, independently-compiled
+(lipi/yajnadevam) inscriptions at a rate consistent with IF151's
+in-corpus figure, far beyond the shuffled-order null.
+
+HONESTY NOTE: lipi is yajnadevam's independent editorial product --
+same ICIT/Wells lineage as indus.db but a different compiler's hand.
+Treat this as semi-independent replication, not a wholly unrelated
+corpus.
+##############################################################################

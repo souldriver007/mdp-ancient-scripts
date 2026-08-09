@@ -1,0 +1,37 @@
+##############################################################################
+KARP MDP :: IF156b -- ROOM OF REQUIREMENTS, REAL EXCAVATION AREAS
+(ancient-vs-curatorial decision test for IF156)
+##############################################################################
+[load] indus.db opened read-only -- 958,464 bytes
+[lipi] distinct CISI codes with a real area-section: 3,087
+------------------------------------------------------------------------------
+[Mohenjo-daro] 832 icon-bearing seals with a real area | 24 distinct areas | 11 qualifying departments (n>=8, excl. Unicorn)
+  Mean max-area concentration: 41.3% | permutation p = 0.1745
+  -> not significant at 0.05 on real areas
+  Top department-area concentrations:
+                Hare:  70% of its  10 seals in 'DK-'
+                Othr:  61% of its  38 seals in 'DK-'
+               Tiger:  57% of its  14 seals in 'DKG. (S)'
+                Zebu:  50% of its  32 seals in 'DKG. (S)'
+                Gaur:  42% of its  52 seals in 'DKG. (S)'
+       Water buffalo:  38% of its   8 seals in 'DKG. (S)'
+------------------------------------------------------------------------------
+[Harappa] 303 icon-bearing seals with a real area | 34 distinct areas | 5 qualifying departments (n>=8, excl. Unicorn)
+  Mean max-area concentration: 31.1% | permutation p = 0.0000
+  -> DEPARTMENTS OCCUPY REAL EXCAVATION ZONES (p<0.05)
+  Top department-area concentrations:
+                Mult:  37% of its  19 seals in 'ETrench 11'
+          Rhinoceros:  37% of its  30 seals in 'FGranery'
+         Humped bull:  37% of its  30 seals in 'FTrench I'
+                Fish:  29% of its  17 seals in 'F-'
+                Phyt:  16% of its  19 seals in 'FGranery'
+------------------------------------------------------------------------------
+INTERPRETATION FRAME (from the banked node kg_mr5z438r_c65e2f59):
+Harappa significant on real areas -> curatorial artefact RULED OUT
+at that hub; ancient physical geography confirmed. Mohenjo-daro's
+magnitude replicates (~41% vs IF156's 40.2%) but this real-area
+binning loses significance -- most plausibly a power/binning issue
+(broad 'DK-' codes beside many granular sub-codes), not evidence
+the accession-block effect was curatorial. Paper V: report both
+hubs explicitly; claim curatorial ruled out at Harappa only.
+##############################################################################

@@ -1,0 +1,90 @@
+##############################################################################
+KARP MDP :: THE G2 VARIANCE TEST :: Glass Box (IF153)
+Kill Test 2: is G2 a quantity (covariant) or a grammatical default (flat)?
+##############################################################################
+[load] SQLite database opened read-only and copied to memory -- 958,464 bytes
+[corpus] 2,543 inscribed objects
+------------------------------------------------------------------------------
+[(a) BY DEPARTMENT] copper excluded
+             Unicorn: G2  67.4% of  524 numeral tokens
+             NO_ICON: G2  43.3% of  270 numeral tokens
+                Gaur: G2  54.3% of   46 numeral tokens
+          Rhinoceros: n=15 tokens -- below threshold, skipped
+         Humped bull: n=3 tokens -- below threshold, skipped
+                Zebu: G2  66.7% of   21 numeral tokens
+            Elephant: G2  92.0% of   25 numeral tokens
+                Mult: n=10 tokens -- below threshold, skipped
+                Phyt: n=6 tokens -- below threshold, skipped
+                Fish: n=2 tokens -- below threshold, skipped
+               Tiger: n=11 tokens -- below threshold, skipped
+               Scene: n=6 tokens -- below threshold, skipped
+                Goat: n=6 tokens -- below threshold, skipped
+       Water buffalo: n=10 tokens -- below threshold, skipped
+                Bull: n=3 tokens -- below threshold, skipped
+      Composite bull: n=3 tokens -- below threshold, skipped
+    Composite animal: n=5 tokens -- below threshold, skipped
+     Two-horned bull: n=3 tokens -- below threshold, skipped
+   Three-horned bull: n=1 tokens -- below threshold, skipped
+          Pipal tree: n=3 tokens -- below threshold, skipped
+     Anthropomorphic: n=1 tokens -- below threshold, skipped
+               T-M-T: n=1 tokens -- below threshold, skipped
+                Tri4: n=1 tokens -- below threshold, skipped
+              Turtle: n=1 tokens -- below threshold, skipped
+  Permutation test (2000 iters): p = 0.0010 -> HETEROGENEOUS (p < 0.05) -- G2 covaries on this axis
+------------------------------------------------------------------------------
+[(b) BY MATERIAL] all materials incl. copper
+            Steatite: G2  60.0% of  625 numeral tokens
+       Other/Unknown: G2  58.7% of  218 numeral tokens
+             Faience: G2  62.2% of   45 numeral tokens
+                Clay: G2  50.0% of   72 numeral tokens
+              Copper: G2   7.1% of   28 numeral tokens
+          Terracotta: n=11 tokens -- below threshold, skipped
+               Ivory: n=3 tokens -- below threshold, skipped
+               Agate: n=1 tokens -- below threshold, skipped
+                Bone: n=1 tokens -- below threshold, skipped
+                Gold: n=1 tokens -- below threshold, skipped
+  Permutation test (2000 iters): p = 0.0000 -> HETEROGENEOUS (p < 0.05) -- G2 covaries on this axis
+------------------------------------------------------------------------------
+[(c) BY SITE] copper excluded
+        Mohenjo-daro: G2  64.0% of  456 numeral tokens
+             Harappa: G2  45.7% of  199 numeral tokens
+             Unknown: G2  58.7% of  218 numeral tokens
+              Lothal: G2  63.6% of   44 numeral tokens
+          Kalibangan: G2  69.2% of   26 numeral tokens
+       Chanhujo-daro: G2  75.0% of   20 numeral tokens
+            Nausharo: n=9 tokens -- below threshold, skipped
+            Banawali: n=5 tokens -- below threshold, skipped
+  Permutation test (2000 iters): p = 0.1050 -> FLAT -- no significant covariance on this axis
+------------------------------------------------------------------------------
+[(d) BY DOCUMENT CLASS (closer)] copper excluded
+                G817: G2  85.2% of  135 numeral tokens
+                G820: G2  73.3% of  105 numeral tokens
+                G861: G2  86.7% of  120 numeral tokens
+  Permutation test (2000 iters): p = 0.0190 -> HETEROGENEOUS (p < 0.05) -- G2 covaries on this axis
+------------------------------------------------------------------------------
+[(e) COPPER REFERENCE] the known WF8 register flip, quantified:
+  Copper:     G2   7.1% of 28 | full profile {1: 10, 2: 2, 3: 12, 4: 1, 5: 3}
+  Non-copper: G2  59.5% of 977
+------------------------------------------------------------------------------
+[(f) HEADER DECOMPOSITION] numeral profile by header system (copper excluded):
+------------------------------------------------------------------------------
+[(f) BY HEADER SYSTEM] G700 audit vs G740 commerce
+         G740-headed: G2  68.0% of  431 numeral tokens
+         G700-headed: G2  27.3% of   11 numeral tokens
+  Permutation test (2000 iters): p = 0.0065 -> HETEROGENEOUS (p < 0.05) -- G2 covaries on this axis
+##############################################################################
+AXES WITH SIGNIFICANT G2 COVARIANCE (p<0.05): 4 -> ['dept', 'mat', 'closer', 'header']
+
+VERDICT: GRAMMATICAL-DEFAULT HYPOTHESIS REJECTED.
+G2's share covaries with economic context on multiple
+independent axes. The HOW-MUCH channel is real; the LEDGER
+reading of the protocol survives its most dangerous internal
+test. Refinement: G2's skewed dominance + covariance reads as
+'the standard consignment unit' -- most transactions are one
+standard lot; departments/materials/document classes deviate
+from that default in measurable, economically coherent ways.
+
+NOTE: IF68's ritual-vs-trade flatness (66.7% vs 67.0%) is
+consistent with this verdict: sacred/trade is an axis that does
+NOT modulate quantity, while commodity/material/document class do.
+##############################################################################

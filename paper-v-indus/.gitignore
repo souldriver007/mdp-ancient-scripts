@@ -7,6 +7,19 @@ lipi_xlits.csv
 # Fresh script outputs (the committed truth lives in reference_reports/)
 *_report.txt
 
+# ...but the committed truth must actually be committed. The pattern above is
+# deliberately broad so that a reproduction run in the release root leaves no
+# stray artefacts; these negations exempt the reference set itself, without
+# which `python run_all.py` reports "NO REFERENCE" for every script on a fresh
+# clone and the Glass Box reproduction claim is unverifiable by anyone but the
+# author. (Fixed at v2.0, 9 August 2026 — the reference reports had been
+# excluded since the repository was created.)
+!reference_reports/*_report.txt
+!reference_reports/*.stdout.txt
+
 # Python
 __pycache__/
 *.pyc
+
+# Local tooling indexes — machine-specific, not release material
+.karp-inspector/

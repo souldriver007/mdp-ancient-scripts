@@ -1,0 +1,57 @@
+##############################################################################
+KARP MDP :: NULL MODEL BATTERY :: Glass Box (IF162 candidate)
+##############################################################################
+Adversarial validation of the IF151 record grammar. Same derivation,
+same parameters, six conditions. The headline defence is A - D.
+
+Pre-registered parameters: 20 splits, 80/20 train/test, min length 3, class threshold 0.5, det bigram n>=10, absorption 0.7/0.6 x2, seed 42
+[load] SQLite database opened read-only and copied to memory -- 958,464 bytes
+[corpus] 2,543 inscribed objects, 11,280 tokens
+[filter] 2,074 inscriptions of length >= 3 enter the test
+------------------------------------------------------------------------------
+[RESULT] across 20 independent train/test splits (mean holdout 415 inscriptions)
+
+  CONDITION                       PARSE RATE    GAP vs A    SIGMA
+  ---------------------------------------------------------------
+  A REAL / REAL                79.1% +/- 1.7%          --       --
+  B SHUFFLE / REAL             27.3% +/- 2.2%      +51.8     18.7
+  C UNIGRAM / REAL             33.1% +/- 2.2%      +46.0     16.8
+  D MARKOV1 / REAL             68.7% +/- 2.5%      +10.4      3.5
+  E REAL / SCRAMBLED-TRAIN     96.1% +/- 1.2%      -16.9     -8.3
+  F REAL / CLASS-PERMUTED      65.2% +/-13.9%      +14.0      1.0
+
+    A = held-out documents, grammar from real training
+    B = held-out documents, sign order destroyed
+    C = synthetic, iid draws from train unigram freqs
+    D = synthetic, train first-position + bigram chain
+    E = grammar derived from order-destroyed train
+    F = H/M/T labels reassigned, sizes preserved
+------------------------------------------------------------------------------
+[INTERPRETATION]
+  Order-shuffle gap (A - B):            +51.8 points
+  First-order Markov gap (A - D):       +10.4 points  <-- headline
+
+  VERDICT: real but modest higher-order signal. Report BOTH gaps
+  and state the measured margin over the Markov null explicitly.
+  Soften any claim that the grammar captures what a statistical
+  model cannot -- it captures somewhat more, by this margin.
+
+[CONTROLS -- scored on GAP, not raw parse rate]
+  A degenerate grammar (few or no H/T signs) cannot fire R1/R2 and so
+  accepts nearly everything. Its raw parse rate is therefore HIGH and
+  meaningless. The discriminating quantity is real-minus-shuffled.
+
+  Classified H+T signs, real training:      59.1
+  Classified H+T signs, scrambled training: 9.9
+  Discriminative gap, real grammar (A - B):        +51.8
+  Discriminative gap, scrambled-train grammar (E): +7.1
+  Discriminative gap, class-permuted grammar (F):  +5.4
+
+  E: PASS -- order-destroyed training does not yield a grammar. The
+  derivation collapses to a near-empty ruleset that accepts almost
+  anything, and its discriminative gap falls accordingly. Real sign
+  order is required to recover classes at all.
+  F: PASS -- a size-matched random partition of the sign inventory
+  retains only 10% of the real assignment's discriminative gap.
+  The specific H/M/T assignment does the work.
+##############################################################################

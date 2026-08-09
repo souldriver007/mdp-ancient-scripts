@@ -1,0 +1,250 @@
+##############################################################################
+KARP MDP :: INDUS PHASE 4 :: Glass Box run (IF46-IF50)
+##############################################################################
+[load] data\indus.db read-only -> memory (958,464 bytes)
+[corpus] 2,543 objects, 2,543 inscribed, 11,280 tokens
+==============================================================================
+IF46 :: CO-SIGNATURES ON CLAY — MULTI-ICON IMPRESSED OBJECTS
+==============================================================================
+Impressed media = Clay / Terracotta / Paste. Multi-icon markers:
+explicit '+'-joined raw_animal, or ICIT codes Mult/Comp/CompBull/
+Scene/T-A-T on those media.
+
+Clay-media multi-icon objects: 34
+
+[GLASS BOX] seal_id | raw code | site | material | type | inscription:
+    401 | Mult       | Harappa        | Clay       | TAB:B    | G390->G4->G2->G817
+    417 | Mult       | Harappa        | Clay       | TAB:B    | G400->G90
+    448 | Mult       | Harappa        | Clay       | TAB:B    | G382->G760->G382->G2->G820
+    535 | Mult       | Harappa        | Clay       | TAB:B    | G740->G32->G840
+    592 | Mult       | Harappa        | Clay       | TAB:B    | G400->G154->G806->G467
+    662 | Mult       | Harappa        | Clay       | TAB:B    | G617->G550->G3->G790
+    664 | Scene      | Harappa        | Clay       | TAB:B    | G740->G760->G61->G60->G692
+    677 | Mult       | Harappa        | Clay       | TAB:B    | G90->G740->G176->G741->G347
+    842 | Mult       | Harappa        | Clay       | TAB:B    | G90->G740->G176->G741->G347
+    880 | Mult       | Harappa        | Clay       | TAB:B    | G90->G740->G176->G741->G347
+    882 | Mult       | Harappa        | Clay       | TAB:B    | G90->G740->G176->G741->G347
+    884 | Mult       | Harappa        | Clay       | TAB:B    | G90->G740->G176->G741->G347
+    886 | Mult       | Harappa        | Clay       | TAB:B    | G90->G740->G176->G741->G347
+   1210 | Scene      | Harappa        | Clay       | TAB:B    | G740->G821
+   1213 | Scene      | Harappa        | Clay       | TAB:B    | G740->G100->G176
+   1214 | Scene      | Harappa        | Clay       | TAB:B    | G151->G390->G590->G741->G330->G368
+   1253 | Mult       | Harappa        | Clay       | TAB:B    | G400->G158->G904->G736
+   1255 | Mult       | Harappa        | Clay       | TAB:B    | G400->G158->G904->G736
+   1699 | Mult       | Harappa        | Clay       | TAB:B    | G400->G158->G904->G736
+   2136 | CompBull   | Lothal         | Clay       | TAG:P    | G100->G31->G2->G861
+   2235 | Mult       | Mohenjo-daro   | Paste      | TAG:C    | G35->G171
+   2432 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G527->G550->G798->G220
+   2934 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G167->G706
+   2962 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G400->G97->G700->G4
+   2963 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G400->G97->G700->G4
+   2964 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G400->G97->G700->G4
+   2966 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G400->G740->G803
+   2971 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G617->G55->G435->G255->G400->G136->G140
+   2972 | Scene      | Mohenjo-daro   | Clay       | TAB:B    | G850->G140->G803->G2->G840->G16
+   2973 | Scene      | Mohenjo-daro   | Clay       | TAB:B    | G850->G140->G803->G2->G840->G16
+   3684 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G400->G525->G550
+   3690 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G167->G704
+   3710 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G400->G97->G700->G4
+   3714 | Mult       | Mohenjo-daro   | Clay       | TAB:B    | G740->G384
+
+Site distribution: Harappa=19, Mohenjo-daro=14, Lothal=1
+Repeated formulas on multi-icon clay (the partnership dockets):
+  x6: G90->G740->G176->G741->G347
+  x4: G400->G97->G700->G4
+  x3: G400->G158->G904->G736
+  x2: G850->G140->G803->G2->G840->G16
+==============================================================================
+IF47 :: DUPLICATES — IDENTICAL SEQUENCE + IDENTICAL ANIMAL (CLERK COUNT)
+==============================================================================
+Duplicate master-groups (>=2 objects, same sequence + same animal): 95
+Objects involved: 356  |  CLERK COUNT (distinct sequence+animal masters in duplicate use): 95
+
+[GLASS BOX] All duplicate groups (n | animal | sequence | sites | materials | seal_ids):
+  x29 | Unicorn      | G520->G240->G2->G405->G501               | Unknownx28,Harappax1 | Other/Unknownx28,Clayx1 | 1277,1278,1279,1280,1281,1282,1283,1284,1285,1286,1287,1288,1289,1290,1298,1299,1742,1743,1744,1745,1746,1747,1748,1749,1750,1751,1752,1753,4580
+  x28 | Othr         | G740->G752->G615->G503                   | Mohenjo-darox24,Unknownx4 | Copperx24,Other/Unknownx4 | 2275,2308,2458,2520,3023,3024,3025,3026,3027,3028,3029,3030,3031,3032,3033,3034,3035,3036,3037,3760,3761,3762,3763,3764,3765,3766,3767,3768
+  x12 | Hare         | G407->G321->G407->G845->G33->G705->G235  | Mohenjo-darox12 | Copperx12 | 3006,3007,3008,3009,3010,3011,3013,3014,3753,3754,3755,3756
+  x11 | Rhinoceros   | G740->G407->G590->G690->G436->G255->G920->G318->G220->G415->G803 | Harappax8,Unknownx3 | Clayx7,Other/Unknownx3,Steatitex1 | 291,1300,1301,1302,1303,1304,1305,1306,1754,1755,1756
+  x10 | Elephant     | G740->G48->G2->G817                      | Lothalx9,Unknownx1 | Clayx9,Other/Unknownx1 | 2093,2094,2095,2096,2097,2098,2099,2100,2101,2102
+  x10 | Anthropomorphic | G740->G900->G850->G407->G61->G845->G806  | Mohenjo-darox10 | Copperx10 | 3052,3053,3054,3055,3056,3057,3784,3785,3786,4029
+  x8  | Mult         | G90->G740->G176->G741->G347              | Harappax8 | Clayx6,Faiencex2 | 677,800,807,842,880,882,884,886
+  x8  | Humped bull  | G400->G740->G176                         | Harappax6,Unknownx2 | Steatitex6,Other/Unknownx2 | 1371,1372,1373,1375,1376,1855,1856,4086
+  x7  | Unicorn      | G156->G3                                 | Mohenjo-darox5,Unknownx2 | Steatitex3,Other/Unknownx2,Clayx2 | 1478,2014,2307,2923,3250,3316,3683
+  x7  | Unicorn      | G892->G890->G417->G2->G56->G91           | Kalibanganx7 | Terracottax7 | 1927,1928,1930,1931,1932,1933,5281
+  x7  | Cros         | G90->G740->G240->G235->G590->G645->G104  | Unknownx5,Mohenjo-darox2 | Other/Unknownx5,Faiencex2 | 2380,2949,2950,2951,2952,3703,3704
+  x7  | Elephant     | G740->G923->G33->G706                    | Mohenjo-darox7 | Copperx7 | 3747,3748,3749,3750,3751,3752,4023
+  x6  | Rhinoceros   | G400->G740->G760->G605                   | Harappax5,Unknownx1 | Steatitex5,Other/Unknownx1 | 266,1309,1762,1763,1764,1765
+  x5  | Unicorn      | G390->G16                                | Mohenjo-darox4,Harappax1 | Steatitex5 | 1130,2353,2704,3235,3380 <== CROSS-SITE
+  x5  | Phyt         | G158->G806->G465                         | Harappax4,Unknownx1 | Clayx2,Steatitex2,Other/Unknownx1 | 1223,1626,1628,3965,3966
+  x5  | Unicorn      | G156->G31                                | Mohenjo-darox3,Harappax1,Unknownx1 | Steatitex4,Other/Unknownx1 | 1493,2325,2713,2753,3387 <== CROSS-SITE
+  x5  | Crs          | G740->G630                               | Unknownx4,Mohenjo-darox1 | Other/Unknownx4,Faiencex1 | 2246,2944,2945,3698,3701
+  x5  | Othr         | G617->G142->G597->G32->G905              | Mohenjo-darox5 | Copperx5 | 3045,3046,3780,3781,3782
+  x4  | Unicorn      | G390->G3->G2->G820                       | Harappax1,Mohenjo-darox1,Nausharox1,Unknownx1 | Steatitex2,Faiencex1,Other/Unknownx1 | 634,2386,3855,3990 <== CROSS-SITE
+  x4  | Unicorn      | G740->G61                                | Harappax2,Unknownx2 | Steatitex2,Other/Unknownx2 | 1128,1497,3997,5234
+  x4  | Mult         | G400->G97->G700->G4                      | Mohenjo-darox4 | Clayx4 | 2962,2963,2964,3710
+  x4  | Elephant     | G1->G740->G923->G33->G706                | Mohenjo-darox4 | Copperx4 | 3001,3002,3003,3004
+  x3  | Unicorn      | G390->G3->G2->G817                       | Chanhujo-darox1,Harappax1,Mohenjo-darox1 | Steatitex3 | 61,1412,2560 <== CROSS-SITE
+  x3  | Unicorn      | G740->G482->G235                         | Chanhujo-darox1,Lothalx1,Mohenjo-darox1 | Steatitex3 | 65,2001,3393 <== CROSS-SITE
+  x3  | Goat         | G740->G31->G1->G140                      | Harappax3 | Faiencex3 | 371,383,400
+  x3  | Fish         | G400->G740->G32->G27                     | Harappax3 | Steatitex3 | 549,630,659
+  x3  | Rhinoceros   | G400->G740->G16->G503                    | Harappax3 | Clayx3 | 737,1614,1615
+  x3  | Rhinoceros   | G712->G840->G400->G740->G440             | Harappax3 | Clayx2,Steatitex1 | 776,1207,1610
+  x3  | Unicorn      | G740->G400->G142->G61                    | Harappax2,Mohenjo-darox1 | Steatitex3 | 929,1441,3287 <== CROSS-SITE
+  x3  | Unicorn      | G390->G4->G2->G817                       | Mohenjo-darox2,Unknownx1 | Steatitex2,Other/Unknownx1 | 951,2418,2453
+  x3  | Mult         | G400->G158->G904->G736                   | Harappax3 | Clayx3 | 1253,1255,1699
+  x3  | Unicorn      | G740->G416                               | Mohenjo-darox2,Harappax1 | Steatitex3 | 1462,3333,3845 <== CROSS-SITE
+  x3  | Unicorn      | G740->G900->G5                           | Harappax1,Mohenjo-darox1,Unknownx1 | Steatitex2,Other/Unknownx1 | 1489,2665,3996 <== CROSS-SITE
+  x3  | Unicorn      | G390->G3->G2->G861                       | Mohenjo-darox2,Unknownx1 | Steatitex2,Other/Unknownx1 | 1938,2228,3137
+  x3  | Unicorn      | G90->G740->G220->G55->G1->G741->G500->G705 | Lothalx3 | Clayx3 | 2069,2070,5388
+  x3  | Unicorn      | G390->G3                                 | Mohenjo-darox3 | Steatitex2,Clayx1 | 2191,2408,2705
+  x3  | Unicorn      | G520->G240                               | Mohenjo-darox3 | Steatitex3 | 2711,2732,3098
+  x3  | Loop         | G407->G845->G220->G415                   | Mohenjo-darox3 | Copperx3 | 2983,2984,3733
+  x3  | Goat         | G790->G740->G100->G176->G421->G3         | Mohenjo-darox3 | Copperx3 | 3015,3016,3017
+  x3  | Othr         | G740->G388->G585->G17                    | Mohenjo-darox3 | Copperx3 | 3050,3051,3783
+  x3  | Humped bull  | G700->G33                                | Harappax2,Unknownx1 | Steatitex2,Other/Unknownx1 | 4085,4087,4088
+  x2  | Unicorn      | G740->G390->G590                         | Allahdinox1,Chanhujo-darox1 | Steatitex2 | 6,90 <== CROSS-SITE
+  x2  | Unicorn      | G32->G31->G0->G740->G222->G235->G2->G861 | Chanhujo-darox2 | Steatitex2 | 71,74
+  x2  | Unicorn      | G520->G233->G803->G2->G817               | Chanhujo-darox1,Harappax1 | Steatitex2 | 87,1479 <== CROSS-SITE
+  x2  | Unicorn      | G156->G19                                | Unknownx2 | Other/Unknownx2 | 128,4225
+  x2  | Unicorn      | G740->G100->G140->G3                     | Harappax2 | Steatitex2 | 292,1121
+  x2  | Mult         | G400->G90                                | Harappax1,Unknownx1 | Clayx1,Other/Unknownx1 | 417,4597
+  x2  | Humped bull  | G740->G690->G435->G255                   | Unknownx1,Harappax1 | Other/Unknownx1,Faiencex1 | 516,938
+  x2  | Goat         | G400->G98                                | Harappax2 | Steatitex2 | 520,797
+  x2  | Gaur         | G400->G520->G233                         | Harappax2 | Faiencex2 | 526,1603
+  x2  | S590         | G90->G740->G240->G235                    | Harappax2 | Steatitex2 | 574,666
+  x2  | Mult         | G400->G137                               | Harappax1,Unknownx1 | Faiencex1,Other/Unknownx1 | 644,5396
+  x2  | Unicorn      | G740->G482->G240->G2->G861               | Harappax2 | Faiencex1,Clayx1 | 729,937
+  x2  | Rhinoceros   | G400->G740->G17->G503                    | Unknownx1,Harappax1 | Other/Unknownx1,Clayx1 | 730,1208
+  x2  | Fish         | G400->G740->G176->G240                   | Harappax2 | Steatitex2 | 746,753
+  x2  | Phyt         | G400->G90->G740->G100->G415              | Harappax2 | Clayx2 | 811,1221
+  x2  | Rhinoceros   | G690->G590->G32->G220                    | Harappax2 | Clayx2 | 902,904
+  x2  | Unicorn      | G520->G220->G415                         | Harappax1,Mohenjo-darox1 | Faiencex1,Steatitex1 | 913,2565 <== CROSS-SITE
+  x2  | Unicorn      | G740->G923                               | Harappax1,Mohenjo-darox1 | Steatitex2 | 1092,3258 <== CROSS-SITE
+  x2  | Unicorn      | G740->G531                               | Harappax1,Kalibanganx1 | Steatitex2 | 1096,1892 <== CROSS-SITE
+  x2  | Unicorn      | G740->G910                               | Unknownx1,Mohenjo-darox1 | Other/Unknownx1,Steatitex1 | 1118,3341
+  x2  | Scene        | G740->G32->G840                          | Harappax1,Unknownx1 | Faiencex1,Other/Unknownx1 | 1215,2511
+  x2  | Phyt         | G400->G202->G892->G220->G920             | Unknownx1,Harappax1 | Other/Unknownx1,Steatitex1 | 1216,1217
+  x2  | Phyt         | G740->G798->G460->G354                   | Harappax2 | Faiencex2 | 1224,1631
+  x2  | Pipal tree   | G740->G783->G4                           | Unknownx1,Harappax1 | Other/Unknownx1,Steatitex1 | 1311,1312
+  x2  | Unicorn      | G520->G175                               | Harappax1,Mohenjo-darox1 | Steatitex2 | 1481,2319 <== CROSS-SITE
+  x2  | Unicorn      | G740->G390->G590->G235->G368->G806       | Unknownx2 | Other/Unknownx2 | 1599,1600
+  x2  | Unicorn      | G740->G176                               | Harappax1,Mohenjo-darox1 | Faiencex1,Steatitex1 | 1601,2259 <== CROSS-SITE
+  x2  | Zebu         | G740->G176->G798->G231                   | Unknownx2 | Other/Unknownx2 | 1604,1605
+  x2  | Fish         | G400->G740->G892->G617                   | Harappax2 | Faiencex2 | 1735,1736
+  x2  | Unicorn      | G405->G5                                 | Kalibanganx1,Mohenjo-darox1 | Steatitex2 | 1894,2748 <== CROSS-SITE
+  x2  | Unicorn      | G740->G840->G13                          | Lothalx1,Mohenjo-darox1 | Steatitex2 | 2000,2479 <== CROSS-SITE
+  x2  | Unicorn      | G520->G33->G705                          | Lothalx1,Mohenjo-darox1 | Clayx1,Steatitex1 | 2088,2649 <== CROSS-SITE
+  x2  | Unicorn      | G740->G798->G235                         | Mohenjo-darox2 | Steatitex2 | 2194,2266
+  x2  | Unicorn      | G527->G550                               | Mohenjo-darox2 | Steatitex2 | 2253,3334
+  x2  | Unicorn      | G520->G233                               | Mohenjo-darox2 | Steatitex2 | 2262,2426
+  x2  | Unicorn      | G151->G97                                | Mohenjo-darox2 | Steatitex2 | 2273,2328
+  x2  | Unicorn      | G592->G741->G60->G920                    | Mohenjo-darox2 | Steatitex2 | 2343,3266
+  x2  | Unicorn      | G151->G61                                | Mohenjo-darox2 | Steatitex2 | 2372,2726
+  x2  | Unicorn      | G740->G803                               | Mohenjo-darox2 | Steatitex2 | 2514,3370
+  x2  | Composite animal | G407->G585->G33->G705->G233->G235->G806  | Unknownx1,Mohenjo-darox1 | Other/Unknownx1,Copperx1 | 2523,3776
+  x2  | Unicorn      | G520->G220                               | Mohenjo-darox1,Unknownx1 | Steatitex1,Other/Unknownx1 | 2710,3371
+  x2  | Unicorn      | G156->G5                                 | Mohenjo-darox2 | Steatitex2 | 2712,2718
+  x2  | Unicorn      | G740->G61->G2->G817                      | Mohenjo-darox2 | Steatitex2 | 2729,3236
+  x2  | Scene        | G850->G140->G803->G2->G840->G16          | Mohenjo-darox2 | Clayx2 | 2972,2973
+  x2  | Unicorn      | G617->G142->G1->G595->G95->G760->G744    | Mohenjo-darox2 | Copperx2 | 2994,2995
+  x2  | Gaur         | G407->G71->G32                           | Mohenjo-darox2 | Copperx2 | 2998,2999
+  x2  | Tiger        | G407->G61->G845->G240->G798              | Mohenjo-darox2 | Copperx2 | 3039,3772
+  x2  | Othr         | G740->G222->G233->G235                   | Mohenjo-darox2 | Copperx2 | 3042,3044
+  x2  | Unicorn      | G151->G416                               | Mohenjo-darox2 | Steatitex2 | 3165,3558
+  x2  | Unicorn      | G740->G100->G415->G2->G861               | Mohenjo-darox1,Unknownx1 | Steatitex1,Other/Unknownx1 | 3262,3279
+  x2  | Unicorn      | G740->G690->G435->G255                   | Mohenjo-darox2 | Steatitex2 | 3269,3345
+  x2  | Othr         | G407->G61->G845->G240->G798              | Mohenjo-darox2 | Copperx2 | 3770,3771
+  x2  | Rhinoceros   | G740->G222->G233->G235                   | Mohenjo-darox2 | Copperx2 | 3774,3775
+  x2  | Unicorn      | G740->G706                               | Unknownx2 | Other/Unknownx2 | 5244,5245
+==============================================================================
+IF48 :: MATERIAL-STROKE SHIFT — SAME COMMODITY, DIFFERENT NUMERALS?
+==============================================================================
+Method: collect (commodity, stroke) ADJACENT pairs (stroke G1-G10
+immediately before or after a non-stroke sign). Compare stroke
+distribution per commodity on Steatite vs Faience (min 3 pairings each).
+
+Commodity signs with >= 3 stroke pairings on BOTH materials: 8
+
+[GLASS BOX] commodity | Steatite strokes | Faience strokes | modal shift?
+  G31     | G2x14,G1x5                   | G1x3,G2x2                | SHIFT G2->G1
+  G140    | G3x6,G2x6,G5x1               | G1x3                     | SHIFT G3->G1
+  G220    | G2x14,G3x10,G1x4,G4x2,G6x1   | G2x3                     | same (G2)
+  G390    | G3x17,G4x13,G2x9,G5x5        | G3x2,G2x1                | same (G3)
+  G817    | G2x86                        | G2x3                     | same (G2)
+  G820    | G2x54,G1x14                  | G2x6                     | same (G2)
+  G861    | G2x86,G3x2                   | G2x10,G3x1               | same (G2)
+  G900    | G3x10,G5x8,G2x3,G4x2,G1x1    | G2x2,G3x1                | SHIFT G3->G2
+
+SUMMARY: 3/8 shared commodities change their modal numeral between Steatite and Faience.
+==============================================================================
+IF49 :: DIRECTION CHECK — IS G400 SEQUENCE-INITIAL IN BOTH R/L AND L/R TEXTS?
+==============================================================================
+inscription.direction values across inscribed corpus: R/L=2440, L/R=103
+
+G400 position by direction field:
+DIRECTION       N   FIRST  MIDDLE   LAST  FIRST %
+R/L           302     274      27      1    90.7%
+L/R            21      19       2      0    90.5%
+
+[GLASS BOX] Examples per (direction, position):
+  dir=L/R    FIRST   seal 220: G400->G154->G440->G220
+  dir=L/R    FIRST   seal 234: G400->G156->G435->G255
+  dir=L/R    FIRST   seal 266: G400->G740->G760->G605
+  dir=L/R    MIDDLE  seal 499: G700->G33->G400->G740->G388
+  dir=L/R    MIDDLE  seal 5364: G795->G400->G740
+  dir=R/L    FIRST   seal 237: G400->G90->G740->G220->G3
+  dir=R/L    FIRST   seal 249: G400->G892->G831
+  dir=R/L    FIRST   seal 255: G400->G678
+  dir=R/L    LAST    seal 244: G156->G384->G31->G400
+  dir=R/L    MIDDLE  seal 103: G740->G400->G920->G31
+  dir=R/L    MIDDLE  seal 114: G375->G400->G390->G632
+  dir=R/L    MIDDLE  seal 532: G700->G34->G400->G525->G550
+
+Note: OKR stores glyph_sequence in normalised logical order; if
+G400 is overwhelmingly FIRST in both R/L and L/R texts, the header
+role is script-logical, not an artefact of writing direction.
+==============================================================================
+IF50 :: HIGH-ENTROPY CLUSTERS — DO THE 10 LONGEST INSCRIPTIONS CARRY MULTI-ANIMAL IDENTIFIERS?
+==============================================================================
+Identifier inventory: 15 signs (empirical locks >= 3.0x with count >= 5, plus specified G321, G850, G923).
+  G321: primary animal Hare (192.9x, n=12)
+  G850: primary animal Anthropomorphic (61.8x, n=10)
+  G923: primary animal Unicorn (1.0x, n=15)
+
+[GLASS BOX] The 10 longest inscriptions:
+
+  seal 2832 | len=19 | Mohenjo-daro | Steatite | icon=None | dir=R/L  ==> single/none (0)
+    G953->G817->G390->G125->G308->G809->G33->G0->G740->G760->G706->G466->G0->G520->G231->G240->G235->G2->G820
+
+  seal 2551 | len=14 | Mohenjo-daro | Steatite | icon=Unicorn | dir=R/L  ==> single/none (0)
+    G842->G871->G192->G368->G0->G740->G482->G60->G692->G520->G220->G235->G1->G920
+
+  seal 2757 | len=14 | Mohenjo-daro | Steatite | icon=Gaur | dir=R/L  ==> single/none (0)
+    G842->G535->G99->G4->G0->G740->G483->G60->G692->G520->G220->G235->G1->G920
+
+  seal 3077 | len=14 | Mohenjo-daro | Steatite | icon=Unicorn | dir=R/L  ==> single/none (0)
+    G842->G374->G125->G0->G740->G803->G60->G692->G740->G690->G435->G255->G60->G692
+
+  seal 1020 | len=13 | Harappa | Steatite | icon=Unicorn | dir=R/L  ==> single/none (0)
+    G740->G405->G590->G32->G900->G3->G806->G235->G220->G32->G2->G690->G921
+
+  seal 2566 | len=13 | Mohenjo-daro | Steatite | icon=Unicorn | dir=R/L  ==> single/none (0)
+    G740->G690->G435->G255->G220->G32->G240->G235->G2->G390->G125->G632->G32
+
+  seal 2851 | len=13 | Mohenjo-daro | Steatite | icon=None | dir=R/L  ==> single/none (0)
+    G740->G877->G32->G33->G705->G231->G235->G2->G861->G360->G520->G919->G140
+
+  seal 1169 | len=12 | Harappa | Steatite | icon=None | dir=R/L  ==> single/none (0)
+    G159->G97->G0->G520->G33->G705->G0->G740->G717->G220->G415->G806
+
+  seal 1171 | len=12 | Unknown | Other/Unknown | icon=None | dir=R/L  ==> single/none (1)
+    G409->G32->G845->G33->G705->G231->G806->G2->G595->G812->G125->G717
+    identifiers of Hare        : G845@2
+
+  seal 2231 | len=12 | Mohenjo-daro | Steatite | icon=Unicorn | dir=R/L  ==> single/none (0)
+    G125->G435->G255->G2->G286->G220->G31->G12->G31->G455->G33->G590
+
+SUMMARY: 0/10 of the longest inscriptions carry identifier signs of 2+ different animals.
+##############################################################################
+RUN COMPLETE — Phase 4 targets IF46-IF50.
+##############################################################################

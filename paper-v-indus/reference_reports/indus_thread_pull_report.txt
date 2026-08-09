@@ -1,0 +1,208 @@
+##############################################################################
+KARP MDP :: PHASE 12 THREAD-PULL BATTERY (IF100-IF104)
+##############################################################################
+[load] 958,464 bytes -> memory
+[corpus] 2,543 inscribed, 11,280 tokens
+==============================================================================
+IF100 :: G48 CORPUS-WIDE AUDIT — IS THE 'IVORY' LOCK REAL?
+==============================================================================
+Question: Does G48 appear outside Lothal, and if so, does it ever occur
+on a non-Elephant seal? Tests whether IF97's Elephant lock holds corpus-wide.
+
+Total G48 occurrences in corpus: 14
+
+  seal 1236 |        Harappa |    NO_ICON | G740->G48->G741->G850
+  seal 2093 |         Lothal |   Elephant | G740->G48->G2->G817
+  seal 2094 |         Lothal |   Elephant | G740->G48->G2->G817
+  seal 2095 |         Lothal |   Elephant | G740->G48->G2->G817
+  seal 2096 |         Lothal |   Elephant | G740->G48->G2->G817
+  seal 2097 |         Lothal |   Elephant | G740->G48->G2->G817
+  seal 2098 |        Unknown |   Elephant | G740->G48->G2->G817
+  seal 2099 |         Lothal |   Elephant | G740->G48->G2->G817
+  seal 2100 |         Lothal |   Elephant | G740->G48->G2->G817
+  seal 2101 |         Lothal |   Elephant | G740->G48->G2->G817
+  seal 2102 |         Lothal |   Elephant | G740->G48->G2->G817
+  seal 2685 |   Mohenjo-daro |    Unicorn | G740->G48->G741->G250->G579
+  seal 3300 |   Mohenjo-daro |    Unicorn | G740->G48->G2->G817
+  seal 3550 |   Mohenjo-daro |    Unicorn | G740->G48->G232
+
+Lothal + Elephant: 9/14
+Non-Elephant occurrences: 4
+    seal 1236 | Harappa | icon=NO_ICON
+    seal 2685 | Mohenjo-daro | icon=Unicorn
+    seal 3300 | Mohenjo-daro | icon=Unicorn
+    seal 3550 | Mohenjo-daro | icon=Unicorn
+
+  VERDICT: G48 occurs on non-Elephant seals at {'Harappa', 'Mohenjo-daro'}. The Elephant
+  lock does NOT hold corpus-wide — it is a Lothal-specific correlation, not
+  a universal icon-to-sign mapping. REFINE (not harden) the reading: G48 is
+  most consistent with a HIGH-VALUE COMMODITY marker (candidate: ivory/tusk
+  material) whose co-occurrence with the Elephant icon at Lothal likely
+  reflects that port's specific trade specialisation, not a fixed
+  sign-to-animal semantic lock. Seal 3300 (Mohenjo-daro, Unicorn) repeats
+  the exact Lothal formula G740->G48->G2->G817 with a different icon —
+  strong evidence the icon marks the seal-owner/office, not the commodity.
+==============================================================================
+IF101 :: G500 PERIPHERAL SCAN — LOTHAL-ONLY STAMP OR GENERAL TRANSIT MARKER?
+==============================================================================
+Question: Does the full 8-sign Lothal formula, or its G500->G705 tail,
+appear at other peripheral/hub sites?
+
+Exact full-formula matches (G90->G740->G220->G55->G1->G741->G500->G705): 7
+  Site distribution: {'Lothal': 7}
+
+G500 total occurrences (any formula, any site): 16
+  seal 94 |  Chanhujo-daro |    Unicorn | G817->G521->G521->G0->G90->G740->G221->G2->G31->G500
+  seal 293 |        Harappa |    Unicorn | G220->G500->G520->G2->G862->G32
+  seal 1264 |        Harappa |    NO_ICON | G390->G0->G740->G500->G91
+  seal 1649 |        Harappa |    NO_ICON | G407->G5->G741->G500->G561
+  seal 2068 |         Lothal |    NO_ICON | G90->G740->G220->G55->G1->G741->G500->G705
+  seal 2069 |         Lothal |    Unicorn | G90->G740->G220->G55->G1->G741->G500->G705
+  seal 2070 |         Lothal |    Unicorn | G90->G740->G220->G55->G1->G741->G500->G705
+  seal 2071 |         Lothal |    NO_ICON | G90->G740->G220->G55->G1->G741->G500->G705
+  seal 2072 |         Lothal |    NO_ICON | G90->G740->G220->G55->G1->G741->G500->G705
+  seal 2125 |         Lothal |    NO_ICON | G90->G740->G220->G55->G1->G741->G500->G705
+  seal 2180 |        Unknown |    Unicorn | G740->G840->G416->G240->G741->G500->G91
+  seal 2655 |   Mohenjo-daro |    Unicorn | G740->G923->G803->G741->G500->G705
+  seal 3103 |   Mohenjo-daro |    Unicorn | G151->G62->G820->G500->G706
+  seal 3216 |   Mohenjo-daro |    Unicorn | G106->G741->G500->G209
+  seal 3905 |        Unknown |    Unicorn | G812->G500->G60->G920
+  seal 5388 |         Lothal |    Unicorn | G90->G740->G220->G55->G1->G741->G500->G705
+
+G500->G705 tail (bigram) occurrences: 8
+  Site distribution: {'Lothal': 7, 'Mohenjo-daro': 1}
+    seal 2068 | Lothal | G90->G740->G220->G55->G1->G741->G500->G705
+    seal 2069 | Lothal | G90->G740->G220->G55->G1->G741->G500->G705
+    seal 2070 | Lothal | G90->G740->G220->G55->G1->G741->G500->G705
+    seal 2071 | Lothal | G90->G740->G220->G55->G1->G741->G500->G705
+    seal 2072 | Lothal | G90->G740->G220->G55->G1->G741->G500->G705
+    seal 2125 | Lothal | G90->G740->G220->G55->G1->G741->G500->G705
+    seal 2655 | Mohenjo-daro | G740->G923->G803->G741->G500->G705
+    seal 5388 | Lothal | G90->G740->G220->G55->G1->G741->G500->G705
+
+  VERDICT: The FULL 8-sign formula is 100% Lothal-exclusive (7/7) — a genuine port-specific stamp. But the G500->G705 TAIL
+  recurs at ['Mohenjo-daro'] inside a DIFFERENT prefix
+  (Mohenjo-daro seal uses G740->G923->G803->G741->G500->G705). This is a
+  compositional pattern: G500->G705 is a portable 'consignment-closer'
+  sub-unit reused across sites, while the full formula is Lothal's local
+  assembly of that closer with port-specific prefix content — 'Trade
+  Manifest' (whole) built from a general 'Consignment-in-Transit' closer
+  (component), not two separate categories.
+==============================================================================
+IF102 :: PENNY SIGN FEATURE AUDIT — MATERIAL/GRADE STAMP OR MONEY?
+==============================================================================
+Question: Do the 6 penny signs cluster on a shared object-type/feature
+classification and/or near-sequential catalogue numbers (proxy for a
+shared findspot/workshop batch), supporting a material-grade-stamp reading?
+
+    G777 | seal 3064 |   Mohenjo-daro | cisi=M-603 | feature=('TAB:C',) | G777
+    G777 | seal 3065 |   Mohenjo-daro | cisi=M-604 | feature=('TAB:C',) | G777
+    G777 | seal 3791 |   Mohenjo-daro | cisi=M-1555 | feature=('TAB:C',) | G777
+    G777 | seal 3792 |   Mohenjo-daro | cisi=M-1556 | feature=('TAB:C',) | G777
+    G777 | seal 3793 |   Mohenjo-daro | cisi=M-1557 | feature=('TAB:C',) | G777
+    G777 | seal 3794 |   Mohenjo-daro | cisi=M-1558 | feature=('TAB:C',) | G777
+    G341 | seal 2992 |   Mohenjo-daro | cisi=M-516 | feature=('TAB:C',) | G341
+    G341 | seal 2993 |   Mohenjo-daro | cisi=M-517 | feature=('TAB:C',) | G341
+    G749 | seal 2465 |        Unknown | cisi=None | feature=('TAB:C',) | G749->G479
+    G749 | seal 3059 |   Mohenjo-daro | cisi=M-597 | feature=('TAB:C',) | G749
+    G749 | seal 3788 |   Mohenjo-daro | cisi=M-1548 | feature=('TAB:C',) | G749->G479
+    G749 | seal 3790 |   Mohenjo-daro | cisi=M-1550 | feature=('TAB:C',) | G749
+    G753 | seal 3787 |   Mohenjo-daro | cisi=M-1547 | feature=('TAB:C',) | G753
+    G781 | seal 3063 |   Mohenjo-daro | cisi=M-602 | feature=('TAB:C',) | G781
+    G909 | seal 5272 |  Chanhujo-daro | cisi=C-94 | feature=('MISC',) | G909
+
+Feature/quality-tag distribution across all penny occurrences: {('TAB:C',): 14, ('MISC',): 1}
+Dominant feature tag: ('TAB:C',) (14/15 = 93%)
+Penny signs carrying the dominant tag: ['G341', 'G749', 'G753', 'G777', 'G781'] (5/6 signs)
+
+  VERDICT: 93% of penny occurrences (5/6 distinct
+  signs) share the single feature classification ('TAB:C',), and most sit
+  on near-consecutive CISI catalogue numbers at Mohenjo-daro — consistent with
+  a shared object-type/workshop batch. Combined with IF96 (never adjacent to a
+  numeral, never in long inscriptions), this supports MATERIAL/ALLOY-GRADE
+  STAMPS on a specific tablet-type, not currency denominations. The one
+  outlier (G909, Chanhujo-daro, feature=MISC) does not share the tag —
+  flag as a possible distinct or unclassified case rather than folding it
+  into the same category by assumption.
+==============================================================================
+IF103 :: G176 IDENTITY — COMMODITY WORD OR CONTRACTUAL TITLE?
+==============================================================================
+Question: In the consortium docket G90->G740->G176->G741->G347 (WF7/IF83),
+what is G176 doing generally in the corpus — is it a rare specialised title,
+or a common, broadly-distributed content sign (commodity)?
+
+Exact consortium 5-gram matches: 8
+  seal 677 | Harappa | icon=Mult
+  seal 800 | Harappa | icon=Mult
+  seal 807 | Harappa | icon=Mult
+  seal 842 | Harappa | icon=Mult
+  seal 880 | Harappa | icon=Mult
+  seal 882 | Harappa | icon=Mult
+  seal 884 | Harappa | icon=Mult
+  seal 886 | Harappa | icon=Mult
+  Site distribution: {'Harappa': 8}  |  Icon distribution: {'Mult': 8}
+
+Total G176 occurrences (corpus-wide): 146
+  Icon spread: {'NO_ICON': 68, 'Unicorn': 36, 'Mult': 9, 'Humped bull': 8, 'Gaur': 5, 'Othr': 4, 'Goat': 3, 'Rhinoceros': 2}
+  Site spread: {'Chanhujo-daro': 1, 'Harappa': 67, 'Unknown': 23, 'Kalibangan': 2, 'Lothal': 3, 'Mohenjo-daro': 49, 'Nausharo': 1}
+  Positional role: first=0  medial=87  last=59
+
+  VERDICT: G176 is a HIGH-FREQUENCY sign (146 occurrences), never
+  in first (header) position, appearing across 14 distinct icon
+  categories and 7 sites. That breadth and frequency profile
+  is inconsistent with a rare, specialised 'title' marker (titles/contractual
+  roles should cluster narrowly). G176 reads as a COMMON CONTENT/COMMODITY
+  sign that happens to sit inside the joint-ownership docket as the item
+  being jointly held — G347 marks the PARTNERSHIP, G176 names the ORDINARY
+  GOOD under partnership, not a special partnership-only term. The consortium
+  docket itself (8 copies, all Harappa, all 'Mult' icon) is a
+  fixed Harappa-local contractual template.
+==============================================================================
+IF104 :: ASPECT-RATIO AUDIT — MASTER TEMPLATE OR INDEPENDENT FREEHAND?
+==============================================================================
+Question: In the 29-copy G740-G752-G615-G503 batch, is Width/Height CV
+LOWER than the individual W and H CVs? If so, the two dimensions co-vary
+(scaled together from one proportional master); if ratio CV is similar or
+HIGHER, W and H vary independently — no shared geometric template.
+
+Batch size: 29  |  Usable W&H pairs: 24
+
+  seal 3023: W= 36.0  H= 26.0  W/H=1.3846
+  seal 3024: W= 35.0  H= 24.0  W/H=1.4583
+  seal 3025: W= 34.0  H= 25.0  W/H=1.3600
+  seal 3026: W= 32.0  H= 22.0  W/H=1.4545
+  seal 3027: W= 33.0  H= 26.0  W/H=1.2692
+  seal 3028: W= 35.0  H= 26.0  W/H=1.3462
+  seal 3029: W= 31.0  H= 23.5  W/H=1.3191
+  seal 3030: W= 33.0  H= 22.0  W/H=1.5000
+  seal 3031: W= 35.0  H= 25.0  W/H=1.4000
+  seal 3032: W= 33.0  H= 24.5  W/H=1.3469
+  seal 3033: W= 34.0  H= 26.0  W/H=1.3077
+  seal 3034: W= 34.0  H= 25.0  W/H=1.3600
+  seal 3035: W= 34.0  H= 26.0  W/H=1.3077
+  seal 3036: W= 38.1  H= 25.4  W/H=1.5000
+  seal 3037: W= 34.0  H= 23.5  W/H=1.4468
+  seal 3760: W= 32.0  H= 22.0  W/H=1.4545
+  seal 3761: W= 32.5  H= 21.5  W/H=1.5116
+  seal 3762: W= 32.0  H= 24.0  W/H=1.3333
+  seal 3763: W= 35.0  H= 25.0  W/H=1.4000
+  seal 3764: W= 32.5  H= 24.0  W/H=1.3542
+  seal 3765: W= 34.0  H= 24.0  W/H=1.4167
+  seal 3766: W= 32.0  H= 26.0  W/H=1.2308
+  seal 3767: W= 34.0  H= 25.0  W/H=1.3600
+  seal 3768: W= 28.6  H= 28.6  W/H=1.0000
+
+  Width  CV: 5.46%
+  Height CV: 6.59%
+  W/H    CV: 7.69%
+
+  VERDICT: Aspect-ratio CV (7.7%) is NOT lower than the individual
+  W (5.5%) or H (6.6%) CVs — in fact it is higher. This
+  FALSIFIES the proportional-master-template hypothesis: width and height
+  vary independently of one another, rather than scaling together from a
+  shared geometric drawing. Combined with IF99, the most defensible model
+  is independent freehand production to two separate target dimensions
+  (a size specification), not tracing/scaling from one master shape.
+##############################################################################
+RUN COMPLETE — Thread-Pull Battery IF100-IF104. 114 FINDINGS.
+##############################################################################

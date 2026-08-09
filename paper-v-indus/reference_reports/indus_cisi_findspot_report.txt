@@ -1,0 +1,87 @@
+##############################################################################
+KARP MDP :: FULL CISI FINDSPOT CLUSTERING :: Glass Box (IF154)
+Extends IF109 with the IF147 homogeneity filter and a per-site random-draw null
+##############################################################################
+[load] SQLite database opened read-only and copied to memory -- 958,464 bytes
+[corpus] 2,543 inscribed, 2,029 CISI-coded, 12 site prefixes
+[stage 1] duplicate formula groups (len>=3, n>=2): 153
+[stage 2 / IF147 filter] single-site+single-material batch candidates: 81
+           distributed formulas (multi-site/material, NOT batches): 38
+           groups with <2 CISI-coded members (untestable): 34
+------------------------------------------------------------------------------
+[stage 3] per-candidate adjacency vs per-site random-draw null
+Formula                                 k site  obs gap       null gap       p  verdict
+G740-G752-G615-G503                    25    M     62.3    81.4±4.5     0.000  BATCH (p<0.05)
+G407-G321-G407-G845-G33-G705-G235      12    M     87.3   163.9±16.4    0.002  BATCH (p<0.05)
+G740-G900-G850-G407-G61-G845-G806      10    M    163.1   195.7±22.9    0.087  suggestive
+G892-G890-G417-G2-G56-G91               8    K     12.4    35.3±22.9    0.188  not tighter than chance
+G90-G740-G220-G55-G1-G741-G500-G705     7    L     13.7    26.6±5.7     0.010  BATCH (p<0.05)
+G740-G923-G33-G706                      7    M     93.3   272.3±49.4    0.004  BATCH (p<0.05)
+G407-G61-G845-G240-G798                 6    M    190.0   317.6±63.7    0.050  suggestive
+G617-G142-G597-G32-G905                 6    M    191.4   313.3±66.6    0.075  suggestive
+G400-G740-G760-G605                     5    H    217.8   422.5±104.6   0.065  suggestive
+G400-G740-G32-G27                       5    H    476.2   429.2±104.1   0.624  not tighter than chance
+G400-G158-G904-G736                     4    H    194.7   511.6±165.8   0.053  suggestive
+G740-G690-G60-G550                      4    M    513.3   439.0±145.6   0.615  not tighter than chance
+G400-G97-G700-G4                        4    M    315.7   439.9±146.1   0.224  not tighter than chance
+G1-G740-G923-G33-G706                   4    M      1.0   444.9±146.1   0.000  BATCH (p<0.05)
+G740-G222-G233-G235                     4    M    316.7   447.8±144.7   0.195  not tighter than chance
+G740-G388-G585-G17                      4    M    318.7   447.5±143.9   0.206  not tighter than chance
+G740-G31-G1-G140                        3    H      1.0   654.4±289.2   0.000  BATCH (p<0.05)
+G740-G760-G240                          3    H    587.0   652.6±290.3   0.381  not tighter than chance
+G2-G861-G416                            3    H    593.5   649.0±295.0   0.397  not tighter than chance
+G400-G520-G233                          3    H    763.5   645.4±291.6   0.588  not tighter than chance
+G520-G33-G33                            3    H     10.0   656.2±283.4   0.000  BATCH (p<0.05)
+G400-G740-G16-G503                      3    H    627.5   652.5±297.8   0.436  not tighter than chance
+G400-G740-G892-G617                     3    H    310.5   665.5±284.9   0.143  suggestive
+G400-G740-G636-G240-G31-G32-G171        3    H    343.5   657.8±289.3   0.189  not tighter than chance
+G407-G845-G220-G415                     3    M    474.5   562.3±245.0   0.373  not tighter than chance
+G165-G900-G790                          3    M    474.5   546.3±244.1   0.395  not tighter than chance
+G790-G740-G100-G176-G421-G3             3    M      1.0   565.8±252.4   0.000  BATCH (p<0.05)
+G407-G32-G520-G95-G585-G17-G231         3    M      1.0   553.4±246.7   0.000  BATCH (p<0.05)
+G422-G3-G900-G740-G690-G435-G255        3    M      2.0   549.6±244.8   0.000  BATCH (p<0.05)
+G32-G31-G0-G740-G222-G235-G2-G861       2    C      5.0    33.2±24.4    0.142  suggestive
+G740-G603-G240-G60-G692                 2    H    708.0   881.4±629.3   0.449  not tighter than chance
+G400-G156-G435-G255                     2    H      3.0   862.9±626.6   0.002  BATCH (p<0.05)
+G400-G892-G831                          2    H    763.0   888.6±643.8   0.485  not tighter than chance
+G416-G590-G33                           2    H   1188.0   890.9±638.1   0.661  not tighter than chance
+G400-G740-G61-G140                      2    H     35.0   875.9±650.3   0.045  BATCH (p<0.05)
+G400-G775-G516                          2    H      1.0   841.9±627.2   0.002  BATCH (p<0.05)
+G565-G740-G176-G231                     2    H      1.0   863.7±632.2   0.002  BATCH (p<0.05)
+G400-G740-G100-G240                     2    H   1644.0   833.2±632.1   0.850  not tighter than chance
+G740-G760-G840-G799                     2    H     33.0   866.3±650.1   0.039  BATCH (p<0.05)
+G740-G817-G491                          2    H    131.0   866.4±647.2   0.139  suggestive
+G504-G350-G741-G60-G920                 2    H      1.0   885.2±654.6   0.001  BATCH (p<0.05)
+G151-G740-G222                          2    H      1.0   907.9±646.4   0.002  BATCH (p<0.05)
+G400-G740-G32-G28                       2    H   1148.0   931.8±664.3   0.606  not tighter than chance
+G90-G740-G240-G235                      2    H      1.0   870.3±635.7   0.001  BATCH (p<0.05)
+G868-G705-G590                          2    H   1166.0   887.2±652.5   0.644  not tighter than chance
+G400-G740-G176-G240                     2    H      1.0   885.1±638.4   0.001  BATCH (p<0.05)
+G400-G236-G220                          2    H     69.0   871.9±622.3   0.065  suggestive
+G400-G740-G817-G491                     2    H   1273.0   863.3±637.9   0.698  not tighter than chance
+G400-G90-G740-G100-G415                 2    H   1790.0   832.4±635.4   0.904  not tighter than chance
+G690-G590-G32-G220                      2    H      1.0   866.8±644.7   0.004  BATCH (p<0.05)
+G740-G390-G590-G240                     2    H    539.0   893.2±646.3   0.380  not tighter than chance
+G740-G690-G636-G240                     2    H    343.0   881.2±649.7   0.285  not tighter than chance
+G740-G798-G460-G354                     2    H    538.0   877.7±630.8   0.386  not tighter than chance
+G740-G337-G484                          2    H    224.0   866.5±636.2   0.210  not tighter than chance
+G520-G72-G219                           2    H    585.0   861.1±644.1   0.420  not tighter than chance
+G400-G740-G178                          2    H    648.0   885.2±639.2   0.423  not tighter than chance
+G400-G156-G384-G31                      2    H     44.0   896.1±647.3   0.055  suggestive
+G400-G892-G829                          2    H      3.0   849.0±632.9   0.004  BATCH (p<0.05)
+G400-G740-G336-G176                     2    H    551.0   846.3±645.5   0.415  not tighter than chance
+G526-G550-G220                          2    H     15.0   845.7±637.3   0.021  BATCH (p<0.05)
+------------------------------------------------------------------------------
+[SUMMARY]
+  Batch candidates tested: 81
+  Significantly tighter than site null (p<0.05): 34 (42%)
+  Suggestive (0.05<=p<0.15): 11
+  Mean tight sub-clusters per candidate (gap<=10): 1.8 (IF109 reported ~2.4 without the homogeneity filter)
+  Distributed formulas excluded by IF147 filter: 38 -- these are shared protocol vocabulary, not workshop batches.
+------------------------------------------------------------------------------
+VERDICT: PHYSICAL BATCH PRODUCTION CONFIRMED at the corpus
+level. A substantial fraction of homogeneous duplicate groups
+cluster in CISI accession space far beyond same-site chance --
+archaeological (non-statistical) support for batch issuance of
+identical documents.
+##############################################################################

@@ -1,0 +1,19 @@
+# Line-ending policy for the Paper V Glass Box release.
+#
+# run_all.py verifies each script's output against the committed reference in
+# reference_reports/ and normalises line endings before comparing, so the
+# runner itself is unaffected by platform differences. These rules exist for
+# everyone else: without them, git checks the references out as CRLF on
+# Windows and LF elsewhere, so anyone diffing a fresh run against the
+# committed reference by hand sees every line as changed. Pinning the
+# reference set to LF makes the artefacts byte-identical on every platform,
+# which is the point of committing them at all.
+
+reference_reports/* text eol=lf
+
+# Analysis scripts are compared by output, not by file, but pinning them too
+# keeps checksums stable across clones.
+*.py text eol=lf
+
+# The corpus is binary — never let git rewrite it.
+*.db binary

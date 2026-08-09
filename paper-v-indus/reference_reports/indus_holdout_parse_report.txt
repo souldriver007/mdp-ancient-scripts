@@ -1,0 +1,32 @@
+##############################################################################
+KARP MDP :: HOLDOUT GRAMMAR PARSE TEST :: Glass Box (IF151 candidate)
+##############################################################################
+Pre-registered parameters: 20 splits, 80/20 train/test, min length 3, class threshold 0.5, det bigram n>=10, absorption 0.7/0.6 x2, seed 42
+[load] SQLite database opened read-only and copied to memory -- 958,464 bytes
+[corpus] 2,543 inscribed objects, 11,280 tokens
+[filter] 2,074 inscriptions of length >= 3 enter the test
+------------------------------------------------------------------------------
+[GRAMMAR] mean derived per split:
+  HEADER-class signs:   25.6
+  TERMINAL-class signs: 33.5
+  Deterministic compounds (P=1.0, n>=10): 1.9
+  Mean holdout size: 415 inscriptions
+------------------------------------------------------------------------------
+[RESULT] across 20 independent train/test splits:
+  REAL holdout parse rate:     78.8% +/- 1.9%
+  SHUFFLED-null parse rate:    27.1% +/- 2.2%
+  LOCK METRIC (gap):           +51.6 points = 17.8 sigma
+------------------------------------------------------------------------------
+[RULE-LEVEL FAILURES] (aggregate across splits, real test sets)
+     R1_header_after_content:  1006 inscriptions (12.1%)
+     R2_content_after_closer:   842 inscriptions (10.1%)
+          R4_numeral_initial:   101 inscriptions (1.2%)
+          R3_broken_compound:    10 inscriptions (0.1%)
+------------------------------------------------------------------------------
+VERDICT: LOCK ACHIEVED -- unseen inscriptions conform to the
+derived grammar far beyond order-destroyed chance. The corpus is
+machine-parseable under a rule set it never trained on.
+
+NOTE: the shuffled null preserves each inscription's sign inventory,
+so the gap isolates ORDER information -- exactly what a grammar is.
+##############################################################################

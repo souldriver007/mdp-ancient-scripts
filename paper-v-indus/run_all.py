@@ -47,6 +47,11 @@ MANIFEST = [
     ("scripts/indus_final_integrity.py",        "indus_final_integrity_report.txt"),
     ("scripts/indus_if156b_real_room.py",       "indus_if156b_report.txt"),
     ("scripts/indus_if144b_xlits_allograph.py", "indus_if144b_report.txt"),
+    # §5.1a-b Null ladder and structural characterisation (v2.0)
+    ("scripts/indus_if162_null_battery.py",     "indus_if162_null_battery_report.txt"),
+    ("scripts/deepcheck.py",                    "deepcheck_report.txt"),
+    ("scripts/deepcheck2.py",                   "deepcheck2_report.txt"),
+    ("scripts/deepcheck3.py",                   "deepcheck3_report.txt"),
 ]
 
 REF_DIR = "reference_reports"
@@ -85,7 +90,9 @@ def main():
             continue
         if not os.path.exists(script):
             results.append((name, "MISSING SCRIPT")); continue
-        if "lipi" in name.replace("_", "") or "if156b" in name or "if144b" in name or "if161" in name:
+        # deepcheck3 reads the lipi CSV directly, so it shares the lipi gate
+        if ("lipi" in name.replace("_", "") or "if156b" in name
+                or "if144b" in name or "if161" in name or "deepcheck3" in name):
             if not have_lipi:
                 results.append((name, "SKIPPED (lipi corpus unavailable)")); continue
         print(f"\n=== running {name} ===")

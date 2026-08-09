@@ -1,0 +1,24 @@
+##############################################################################
+KARP MDP :: IF161 LEAKAGE AUDIT :: Glass Box
+##############################################################################
+[train] 2,074 inscriptions | indus.db objects without a CISI code: 514 (the leakage vector)
+[grammar] frozen: H=27, T=44, det=2
+------------------------------------------------------------------------------
+[exact-sequence overlap with training corpus]
+      UNLINKED (cisi=='-'): 118/222 (53%)
+    STRICT (new CISI only): 342/959 (36%)
+  (formula repetition is normal per IF154; the unlinked elevation
+   over the new-CISI baseline marks the plausible object overlap)
+------------------------------------------------------------------------------
+[frozen-grammar parse rates by subset]
+       ALL (IF161 holdout): n=1181 | REAL  78.7% | SHUFFLED  35.7% | gap +43.0
+    STRICT (new CISI only): n= 959 | REAL  80.3% | SHUFFLED  38.2% | gap +42.1
+      UNLINKED (cisi=='-'): n= 222 | REAL  72.1% | SHUFFLED  35.1% | gap +36.9
+------------------------------------------------------------------------------
+VERDICT: IF161 SURVIVES ITS OWN AUDIT. The leakage-proof STRICT
+subset (object overlap impossible) parses at 80.3% vs 38.2%
+shuffled -- slightly BETTER than the full holdout. The unlinked
+rows (damaged/poorly-provenanced material) were lowering the
+figure, not inflating it. Primary Paper V figure: strict subset,
+n=959, 80.3% / 38.2% / gap +42.1.
+##############################################################################

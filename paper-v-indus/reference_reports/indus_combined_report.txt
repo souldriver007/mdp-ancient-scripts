@@ -1,0 +1,168 @@
+##############################################################################
+KARP MDP :: INDUS COMBINED BATTERY :: Glass Box (IF70-IF74)
+##############################################################################
+[load] SQLite database opened read-only and copied to memory — 958,464 bytes
+[corpus] 2,543 objects, 2,543 inscribed, 11,280 tokens
+==============================================================================
+IF70 :: TOKEN SCRIPT EXCLUSIVITY — PRIVATE FINANCIAL VOCABULARY
+==============================================================================
+Question: Do G752, G615, G503 ever appear on steatite seals with animal icons?
+
+
+--- G752 ---
+  Total: 44  Copper(no icon): 1  Copper(icon): 25  Steatite(icon): 5  Steatite(no icon): 4  Other: 9
+  [BREACH] G752 on steatite+icon:
+    seal 1106 | Harappa | Unicorn | G740->G752->G482
+    seal 1117 | Harappa | Unicorn | G158->G806->G468->G740->G752->G231->G235
+    seal 1465 | Harappa | Unicorn | G138->G1->G595->G752->G455
+    seal 2558 | Mohenjo-daro | Unicorn | G740->G752->G17->G503->G240->G235->G806
+    seal 3116 | Mohenjo-daro | Unicorn | G740->G752->G6->G503->G236->G806->G2->G31->G502
+
+--- G615 ---
+  Total: 55  Copper(no icon): 0  Copper(icon): 26  Steatite(icon): 13  Steatite(no icon): 5  Other: 11
+  [BREACH] G615 on steatite+icon:
+    seal 99 | Chanhujo-daro | Unicorn | G590->G615->G140->G0->G232->G240->G1->G60->G920
+    seal 1064 | Harappa | Unicorn | G740->G585->G17->G2->G611->G615->G703
+    seal 1074 | Harappa | Unicorn | G740->G760->G615->G503->G2->G817
+    seal 1143 | Harappa | Water buffalo | G740->G615->G703
+    seal 1148 | Harappa | Elephant | G156->G176->G518->G220->G416->G2->G615
+
+--- G503 ---
+  Total: 66  Copper(no icon): 0  Copper(icon): 25  Steatite(icon): 20  Steatite(no icon): 9  Other: 12
+  [BREACH] G503 on steatite+icon:
+    seal 261 | Harappa | Unicorn | G503->G233->G240
+    seal 1074 | Harappa | Unicorn | G740->G760->G615->G503->G2->G817
+    seal 1413 | Harappa | Unicorn | G740->G176->G240->G2->G702->G503
+    seal 2272 | Mohenjo-daro | Unicorn | G740->G760->G17->G503->G368->G817
+    seal 2314 | Mohenjo-daro | Gaur | G400->G740->G17->G503->G240
+
+OVERALL VERDICT:
+  Vocabulary is SHARED, not restricted.
+==============================================================================
+IF71 :: MONSTER GLUE TEST — CONCATENATIVE LOGIC VS SYNTAX
+==============================================================================
+Question: Are monsters built from known docket n-grams?
+
+Docket corpus: 1428 inscriptions, 1819 3-grams, 1068 4-grams
+Monsters: 35
+
+  seal  2832 | len=19 |   Mohenjo-daro | 3g=3/17 (18%) | 4g=0/16 (0%) | head=N | tail=Y | closer=N
+  seal  2551 | len=14 |   Mohenjo-daro | 3g=0/12 (0%) | 4g=0/11 (0%) | head=N | tail=N | closer=N
+  seal  2757 | len=14 |   Mohenjo-daro | 3g=0/12 (0%) | 4g=0/11 (0%) | head=N | tail=N | closer=N
+  seal  3077 | len=14 |   Mohenjo-daro | 3g=4/12 (33%) | 4g=1/11 (9%) | head=N | tail=Y | closer=N
+  seal  1020 | len=13 |        Harappa | 3g=3/11 (27%) | 4g=0/10 (0%) | head=Y | tail=N | closer=N
+  seal  2566 | len=13 |   Mohenjo-daro | 3g=2/11 (18%) | 4g=1/10 (10%) | head=Y | tail=N | closer=N
+  seal  2851 | len=13 |   Mohenjo-daro | 3g=3/11 (27%) | 4g=0/10 (0%) | head=Y | tail=N | closer=N
+  seal  1169 | len=12 |        Harappa | 3g=4/10 (40%) | 4g=1/9 (11%) | head=N | tail=N | closer=N
+  seal  1171 | len=12 |        Unknown | 3g=0/10 (0%) | 4g=0/9 (0%) | head=N | tail=N | closer=N
+  seal  2231 | len=12 |   Mohenjo-daro | 3g=0/10 (0%) | 4g=0/9 (0%) | head=N | tail=N | closer=N
+  seal  2422 | len=12 |   Mohenjo-daro | 3g=2/10 (20%) | 4g=0/9 (0%) | head=Y | tail=N | closer=N
+  seal  2887 | len=12 |        Unknown | 3g=0/10 (0%) | 4g=0/9 (0%) | head=N | tail=N | closer=N
+  seal  3047 | len=12 |   Mohenjo-daro | 3g=4/10 (40%) | 4g=2/9 (22%) | head=Y | tail=N | closer=N
+  seal  3529 | len=12 |   Mohenjo-daro | 3g=1/10 (10%) | 4g=0/9 (0%) | head=Y | tail=N | closer=N
+  seal   111 | len=11 |  Chanhujo-daro | 3g=2/9 (22%) | 4g=0/8 (0%) | head=N | tail=N | closer=N
+  seal   291 | len=11 |        Unknown | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1300 | len=11 |        Harappa | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1301 | len=11 |        Harappa | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1302 | len=11 |        Harappa | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1303 | len=11 |        Harappa | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1304 | len=11 |        Unknown | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1305 | len=11 |        Unknown | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1306 | len=11 |        Harappa | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1754 | len=11 |        Harappa | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1755 | len=11 |        Harappa | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1756 | len=11 |        Harappa | 3g=2/9 (22%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  1890 | len=11 |     Kalibangan | 3g=0/9 (0%) | 4g=0/8 (0%) | head=N | tail=N | closer=N
+  seal  2539 | len=11 |   Mohenjo-daro | 3g=1/9 (11%) | 4g=0/8 (0%) | head=N | tail=N | closer=N
+  seal  2855 | len=11 |   Mohenjo-daro | 3g=3/9 (33%) | 4g=0/8 (0%) | head=Y | tail=N | closer=N
+  seal  2865 | len=11 |   Mohenjo-daro | 3g=3/9 (33%) | 4g=1/8 (12%) | head=Y | tail=Y | closer=N
+  seal  3074 | len=11 |        Unknown | 3g=3/9 (33%) | 4g=1/8 (12%) | head=Y | tail=N | closer=N
+  seal  3104 | len=11 |   Mohenjo-daro | 3g=1/9 (11%) | 4g=0/8 (0%) | head=N | tail=N | closer=N
+  seal  3115 | len=11 |        Unknown | 3g=0/9 (0%) | 4g=0/8 (0%) | head=N | tail=N | closer=N
+  seal  3139 | len=11 |   Mohenjo-daro | 3g=4/9 (44%) | 4g=0/8 (0%) | head=Y | tail=Y | closer=N
+  seal  5361 | len=11 |       Nausharo | 3g=0/9 (0%) | 4g=0/8 (0%) | head=N | tail=N | closer=N
+
+[AGGREGATE]
+  3-gram: 65/345 (18.8%)
+  4-gram: 7/310 (2.3%)
+  Head: 21/35 (60.0%)
+  Tail: 4/35 (11.4%)
+
+  VERDICT: NOT modular — different vocabulary.
+==============================================================================
+IF72 :: FULL-STOP GEOGRAPHY — G741->G60->G920 BY SITE
+==============================================================================
+Question: Which site uses the imperial closer most?
+
+Corpus rate: 30/2543 (1.18%)
+
+            Site   Total   Closer    Rate%   Enrichment
+    Mohenjo-daro    1076       19     1.77        1.50x
+         Harappa     752        4     0.53        0.45x
+         Unknown     514        4     0.78        0.66x
+          Lothal      72        1     1.39        1.18x
+      Kalibangan      48        1     2.08        1.77x
+   Chanhujo-daro      45        1     2.22        1.88x
+        Nausharo      17        0     0.00        0.00x
+       Allahdino       6        0     0.00        0.00x
+        Banawali       6        0     0.00        0.00x
+      Alamgirpur       3        0     0.00        0.00x
+      Miri Qalat       2        0     0.00        0.00x
+            Amri       1        0     0.00        0.00x
+      Chandigarh       1        0     0.00        0.00x
+==============================================================================
+IF73 :: NAUSHARO LIMITED MENU — MOST RIGID COLONY
+==============================================================================
+Question: What was Nausharo authorised to process?
+
+Inscriptions: 17
+Unique formulas: 17
+
+  x1 | len=6 |     Steatite |        Unicorn | G90->G740->G220->G16->G2->G820
+  x1 | len=4 |     Steatite |        Unicorn | G520->G240->G60->G922
+  x1 | len=4 |     Steatite |        Unicorn | G390->G3->G2->G820
+  x1 | len=3 |     Steatite |        Unicorn | G740->G33->G495
+  x1 | len=3 |     Steatite |        Unicorn | G111->G3->G250
+  x1 | len=2 |   Terracotta |        Unicorn | G390->G790
+  x1 | len=5 |     Steatite |        Unicorn | G861->G111->G391->G60->G692
+  x1 | len=4 |     Steatite |        Unicorn | G740->G222->G2->G817
+  x1 | len=4 |     Steatite |        Unicorn | G526->G554->G2->G880
+  x1 | len=5 |     Steatite |        Unicorn | G861->G111->G606->G2->G820
+  x1 | len=3 |     Steatite |           Gaur | G740->G760->G32
+  x1 | len=5 |     Steatite |           Zebu | G520->G220->G742->G60->G920
+  x1 | len=11 |     Steatite |        NO_ICON | G407->G63->G740->G176->G236->G798->G2->G297->G350->G125->G413
+  x1 | len=3 |         Clay |        NO_ICON | G795->G400->G740
+  x1 | len=2 |         Clay |        NO_ICON | G740->G861
+  x1 | len=2 |         Clay |        NO_ICON | G741->G794
+  x1 | len=8 |     Steatite |        Unicorn | G740->G384->G31->G950->G1->G741->G257->G840
+
+Vocab: 49 signs, 74 tokens
+Top: [('G740', 8), ('G2', 6), ('G820', 3), ('G60', 3), ('G111', 3), ('G861', 3), ('G220', 2), ('G520', 2), ('G390', 2), ('G3', 2)]
+Strokes: {'G2': 6, 'G3': 2, 'G1': 1}
+Materials: {'Steatite': 13, 'Clay': 3, 'Terracotta': 1}
+Animals: {'Unicorn': 11, 'NO_ICON': 4, 'Gaur': 1, 'Zebu': 1}
+
+VERDICT: 17 formulas across 17 inscriptions — all unique, restricted sign set.
+==============================================================================
+IF74 :: G2 SETTLEMENT BASE — POSITION VS G817
+==============================================================================
+Question: Does G2 cluster before G817 as a settlement unit?
+
+Both G2+G817: 122
+G2 only: 458
+G817 only: 23
+
+  G2 BEFORE G817: 118 (96.7%)
+  G2 AFTER G817: 4 (3.3%)
+  Adjacent (gap=1): 118 (96.7%)
+
+  Mean gap: 1.00
+  Gap dist: {1: 118}
+
+  G2->G817: 118  G2->G820: 77  G2->G861: 131
+  G2->ANY closer: 326/583 (55.9%)
+
+  VERDICT: G2 is a SETTLEMENT UNIT — 56% precede closers.
+##############################################################################
+RUN COMPLETE — Combined Battery targets IF70-IF74.
+##############################################################################

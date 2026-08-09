@@ -246,7 +246,7 @@ To Farmer, Sproat and Witzel: we believe this paper is the constructive completi
 
 For a century the Indus script has been framed as a locked door: a language with no bilingual, a literature with no long texts, a voice we cannot hear. The reframing offered here is that the door was never a door. The corpus is the working paperwork of a continental trade network — headers, quantities, closers, offices, audits, batch-printed forms — governed by rules simple enough to fit on one page and strong enough to parse four of five documents their deriver never saw. We cannot hear the Indus people speak, and this paper does not pretend to. But we can now read their system: who could issue a document, what a valid one looked like, how its quantities moved, where its offices sat, and how two great cities divided commerce from audit. In the sense that matters for history — the sense in which the Uruk tablets are read — the Indus script is no longer undeciphered.
 
-Everything required to check that sentence — the database, thirty-five scripts, the 161-finding ledger, and the 34-entry falsification registry — is released with this paper. The strongest claim we make is the one any reader can now test in an afternoon: run it.
+Everything required to check that sentence — the database, thirty-six scripts, the 161-finding ledger, and the 34-entry falsification registry — is released with this paper. The strongest claim we make is the one any reader can now test in an afternoon: run it.
 
 ---
 

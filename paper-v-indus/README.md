@@ -7,9 +7,21 @@
 
 ## What this is
 
-The complete Glass Box release for MDP Paper V: the paper, the database, all 32 analysis scripts, their expected outputs, and the full 161-finding ledger with its 33-entry falsification registry.
+The complete Glass Box release for MDP Paper V: the paper, the database, all 36 analysis scripts, their expected outputs, and the full 161-finding ledger with its 34-entry falsification registry.
 
-**Headline result:** a four-rule record grammar derived from the Indus corpus parses **78.8% ± 1.9%** of held-out inscriptions against a shuffled-order null of **27.1% ± 2.2%** (17.8σ) — and, frozen, parses **80.3% vs 38.2%** on 959 inscriptions from an independently compiled corpus it never saw. The Indus script is a two-channel administrative protocol: icon = WHO, signs = WHAT/HOW MUCH. Table 2 of the paper is a one-page specification from which a reader can compose a well-formed Indus document.
+**Headline result:** a four-rule record grammar derived from the Indus corpus parses **78.8% ± 1.9%** of held-out inscriptions against a shuffled-order null of **27.1% ± 2.2%** — and, frozen, parses **80.3% vs 38.2%** on 959 inscriptions from an independently compiled corpus it never saw. Measured against a graded ladder of null models (v2.0, §5.1a), those four rules prove to be a compact and legible specification of the protocol's **end-conditioned first-order structure** — a bigram chain that also knows how documents terminate reproduces the corpus's grammaticality in full. That is the expected profile of a rigid administrative form and not of prose, and it is evidence for the paper's thesis rather than against it. The Indus script is a two-channel administrative protocol: icon = WHO, signs = WHAT/HOW MUCH. Table 2 of the paper is a one-page specification from which a reader can compose a well-formed Indus document.
+
+## v2.0 — what changed and why
+
+Version 2.0 (9 August 2026) is a corrective revision, not a rewrite. Version 1.0 remains retrievable in the versioned deposit and is not silently superseded.
+
+**What changed.** v1.0 reported the record-grammar validation against a single null: a within-document order shuffle. That null cannot distinguish real grammatical structure from the corpus's own low-order statistics, because the sign classes are *defined* by positional marginals and shuffling destroys exactly those marginals. Re-measured against a ladder of progressively better-informed nulls, an end-conditioned first-order chain parses **82.9%** against the corpus's own 79.2% in-corpus, and **88.0%** against 80.3% out-of-corpus. The claim that R1–R4 encode structure beyond first-order transition statistics is therefore **killed**, and is entered in the falsification registry as entry 32. The +51.6 gap is demoted to the weakest rung of the ladder and the sigma framing is withdrawn.
+
+**What did not change.** The parse rates themselves, the out-of-corpus replication, the derivation controls, and the entire non-grammar half of the paper — entropy signatures, the G2 covariance result, batch production, the Harappa trench geography — are untouched.
+
+**What was added.** A new positive result: the class sequences carry demonstrable **second-order dependence** (G² = 710.8) that survives site stratification and that the four rules do not capture. Two new limitations are also stated: rule selection was not blind to the corpus (§6.3(v)), and a suggestive but unestablished long-document effect is registered rather than claimed (§6.3(vi)).
+
+We publish the counter-result because finding your own strongest objection before a reviewer does is what the Glass Box protocol is for. The same pattern occurred at v1.0 with the IF66 peripheral-entropy correction: one leg died, a different and more interesting effect survived on separate evidence.
 
 ## Reproduce everything (one command)
 
@@ -25,7 +37,7 @@ The out-of-corpus validation scripts fetch the *lipi* expansion corpus on first 
 
 | Path | What |
 |---|---|
-| `PAPER_V_Sharman_2026.md` | The paper (v1.0; PDF: `MDP_Paper_V_Sharman_2026.pdf`) |
+| `PAPER_V_Sharman_2026.md` | The paper (v2.0; PDF: `MDP_Paper_V_Sharman_2026.pdf`) |
 | `SUPPLEMENTARY_S1_Findings_Audit.md` | **The findings ledger**: all 161 findings, the corrections table, the falsification registry, graph node cross-references |
 | `run_all.py` | One-command reproduction + verification |
 | `decoder/` | **The Indus Decoder** — interactive web app: all 2,543 documents decoded live by the paper's grammar, plus a "write your own" mode. Live at https://souldriver007.github.io/mdp-ancient-scripts/paper-v-indus/decoder/ |
@@ -36,7 +48,7 @@ The out-of-corpus validation scripts fetch the *lipi* expansion corpus on first 
 
 ## Where the findings are
 
-Not here — in `SUPPLEMENTARY_S1_Findings_Audit.md`. The paper's Appendix A maps every claim in the text to its finding ID and script; S1 holds the full ledger. Appendix B of the paper summarises the falsification registry — the 33 hypotheses this project killed, including three of its own earlier headline figures, retained in full per the Glass Box commitment.
+Not here — in `SUPPLEMENTARY_S1_Findings_Audit.md`. The paper's Appendix A maps every claim in the text to its finding ID and script; S1 holds the full ledger. Appendix B of the paper summarises the falsification registry — the 34 hypotheses this project killed, including four of its own earlier headline figures, retained in full per the Glass Box commitment.
 
 ## Data provenance
 
@@ -50,7 +62,7 @@ Paper I (proto-cuneiform, Proto-Elamite, Indus first pass): DOI 10.17613/mmjdt-b
 
 Sharman, A. (2026). *The Indus Operating System: A Functional Decipherment of the Indus Valley Administrative Protocol.* MDP Paper V. SoulDriver Research. DOI: [10.17613/3ez9b-r6a76](https://doi.org/10.17613/3ez9b-r6a76).
 
-Plain-language companion: DOI [10.17613/72c1s-qjs80](https://doi.org/10.17613/72c1s-qjs80).
+Plain-language companion: DOI [10.17613/72c1s-qjs80](https://doi.org/10.17613/72c1s-qjs80). **Note:** the companion currently reflects Paper V v1.0 and still leads with the shuffle-null headline; it will be revised to match v2.0.
 
 ## Licence
 

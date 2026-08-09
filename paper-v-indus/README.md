@@ -60,7 +60,9 @@ Paper I (proto-cuneiform, Proto-Elamite, Indus first pass): DOI 10.17613/mmjdt-b
 
 ## Citation
 
-Sharman, A. (2026). *The Indus Operating System: A Functional Decipherment of the Indus Valley Administrative Protocol.* MDP Paper V. SoulDriver Research. DOI: [10.17613/3ez9b-r6a76](https://doi.org/10.17613/3ez9b-r6a76).
+Sharman, A. (2026). *The Indus Operating System: A Functional Decipherment of the Indus Valley Administrative Protocol.* MDP Paper V, version 2.0. SoulDriver Research. DOI: [10.17613/fjpny-00670](https://doi.org/10.17613/fjpny-00670).
+
+Version 1.0 (4 July 2026) is separately deposited and remains permanently retrievable at DOI [10.17613/3ez9b-r6a76](https://doi.org/10.17613/3ez9b-r6a76). Cite v2.0 unless you specifically mean the superseded validation framing; see "v2.0 — what changed and why" above.
 
 Plain-language companion: DOI [10.17613/72c1s-qjs80](https://doi.org/10.17613/72c1s-qjs80). **Note:** the companion currently reflects Paper V v1.0 and still leads with the shuffle-null headline; it will be revised to match v2.0.
 

@@ -4,8 +4,8 @@
 **Adrian Sharman**
 SoulDriver Research, Adelaide, Australia — souldriver.com.au
 *MDP Paper V — Metrological Domain Profiling series*
-*Version 2.0 — 9 August 2026 — DOI: 10.17613/3ez9b-r6a76*
-*Version 1.0 (4 July 2026) remains retrievable in the versioned deposit and is not silently superseded. v2.0 is a corrective revision: the record-grammar validation of §5.1 is re-measured against a graded ladder of null models, one v1.0 claim is killed and entered in the registry, the sigma framing is withdrawn, and a new positive result (order-2 class structure, §5.1b) is added. No finding outside §§5.1–5.2 is affected; §§3, 4, 5.3–5.5 stand unchanged. See §6.4 for the full changelog.*
+*Version 2.0 — 9 August 2026 — DOI: 10.17613/fjpny-00670*
+*Version 1.0 (4 July 2026, DOI: 10.17613/3ez9b-r6a76) remains separately and permanently retrievable and is not silently superseded. v2.0 is a corrective revision: the record-grammar validation of §5.1 is re-measured against a graded ladder of null models, one v1.0 claim is killed and entered in the registry, the sigma framing is withdrawn, and a new positive result (order-2 class structure, §5.1b) is added. No finding outside §§5.1–5.2 is affected; §§3, 4, 5.3–5.5 stand unchanged. See §6.4 for the full changelog.*
 
 ---
 

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="26.0" y="26.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Figure 1. The record grammar</text>
+<text x="26.0" y="42.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">A document is one or more records. Each record fills three slots in order. Four rules constrain the result.</text>
+<text x="26.0" y="74.0" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">DOCUMENT  =  RECORD⁺</text>
+<text x="26.0" y="90.0" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">RECORD    =  [HEADER-run] [CONTENT-run] [TERMINAL-run]</text>
+<text x="26.0" y="116.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.6" fill="#555555" text-anchor="start" font-weight="normal" font-style="italic">A compound document (two concatenated records)</text>
+<rect x="26.0" y="126.0" width="104.0" height="34.0" fill="#d6e4ef" stroke="#5b8bb0" stroke-width="1.0" rx="3"/>
+<text x="78.0" y="146.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#333333" text-anchor="middle" font-weight="bold" font-style="normal">HEADER</text>
+<rect x="136.0" y="126.0" width="104.0" height="34.0" fill="#f0f0ec" stroke="#aaaaaa" stroke-width="1.0" rx="3"/>
+<text x="188.0" y="146.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#333333" text-anchor="middle" font-weight="bold" font-style="normal">CONTENT</text>
+<rect x="246.0" y="126.0" width="104.0" height="34.0" fill="#e8ded2" stroke="#b08a5b" stroke-width="1.0" rx="3"/>
+<text x="298.0" y="146.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#333333" text-anchor="middle" font-weight="bold" font-style="normal">TERMINAL</text>
+<rect x="356.0" y="126.0" width="104.0" height="34.0" fill="#d6e4ef" stroke="#5b8bb0" stroke-width="1.0" rx="3"/>
+<text x="408.0" y="146.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#333333" text-anchor="middle" font-weight="bold" font-style="normal">HEADER</text>
+<rect x="466.0" y="126.0" width="104.0" height="34.0" fill="#f0f0ec" stroke="#aaaaaa" stroke-width="1.0" rx="3"/>
+<text x="518.0" y="146.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#333333" text-anchor="middle" font-weight="bold" font-style="normal">CONTENT</text>
+<rect x="576.0" y="126.0" width="104.0" height="34.0" fill="#e8ded2" stroke="#b08a5b" stroke-width="1.0" rx="3"/>
+<text x="628.0" y="146.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#333333" text-anchor="middle" font-weight="bold" font-style="normal">TERMINAL</text>
+<line x1="26.0" y1="169.0" x2="350.0" y2="169.0" stroke="#555555" stroke-width="1.0"/>
+<line x1="26.0" y1="169.0" x2="26.0" y2="165.0" stroke="#555555" stroke-width="1.0"/>
+<line x1="350.0" y1="169.0" x2="350.0" y2="165.0" stroke="#555555" stroke-width="1.0"/>
+<text x="188.0" y="181.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="middle" font-weight="normal" font-style="normal">RECORD 1</text>
+<line x1="356.0" y1="169.0" x2="680.0" y2="169.0" stroke="#555555" stroke-width="1.0"/>
+<line x1="356.0" y1="169.0" x2="356.0" y2="165.0" stroke="#555555" stroke-width="1.0"/>
+<line x1="680.0" y1="169.0" x2="680.0" y2="165.0" stroke="#555555" stroke-width="1.0"/>
+<text x="518.0" y="181.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="middle" font-weight="normal" font-style="normal">RECORD 2</text>
+<text x="26.0" y="214.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">The four rules</text>
+<rect x="26.0" y="224.0" width="22.0" height="14.0" fill="#f4f4f4" stroke="#cccccc" stroke-width="0.7" rx="2"/>
+<text x="37.0" y="234.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">R1</text>
+<text x="56.0" y="234.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">No HEADER after CONTENT within a record.</text>
+<text x="56.0" y="244.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="7.8" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">— a record does not restart mid-body</text>
+<rect x="26.0" y="249.0" width="22.0" height="14.0" fill="#f4f4f4" stroke="#cccccc" stroke-width="0.7" rx="2"/>
+<text x="37.0" y="259.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">R2</text>
+<text x="56.0" y="259.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">No CONTENT after a TERMINAL.</text>
+<text x="56.0" y="269.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="7.8" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">— once a record closes, it is closed  (the load-bearing rule, §5.1a)</text>
+<rect x="26.0" y="274.0" width="22.0" height="14.0" fill="#f4f4f4" stroke="#cccccc" stroke-width="0.7" rx="2"/>
+<text x="37.0" y="284.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">R3</text>
+<text x="56.0" y="284.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">Bound compounds are inviolable:  G636→G240,  G321→G407.</text>
+<text x="56.0" y="294.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="7.8" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">— P = 1.0 in training data</text>
+<rect x="26.0" y="299.0" width="22.0" height="14.0" fill="#f4f4f4" stroke="#cccccc" stroke-width="0.7" rx="2"/>
+<text x="37.0" y="309.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">R4</text>
+<text x="56.0" y="309.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">No document opens with a numeral (G1–G10).</text>
+<text x="56.0" y="319.5" font-family="Georgia, 'DejaVu Serif', serif" font-size="7.8" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">— observed 1.3%; shuffled expectation ≈ 25%</text>
+<rect x="498.0" y="200.0" width="196.0" height="108.0" fill="#fbfbfb" stroke="#cccccc" stroke-width="0.8" rx="3"/>
+<text x="508.0" y="217.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.6" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Forbidden class transitions</text>
+<text x="512.0" y="242.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="12" fill="#b03a2e" text-anchor="start" font-weight="bold" font-style="normal">✗</text>
+<rect x="524.0" y="227.0" width="48.0" height="18.0" fill="#f0f0ec" stroke="#aaaaaa" stroke-width="0.8" rx="2"/>
+<text x="548.0" y="240.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="7.0" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">CONTENT</text>
+<text x="580.0" y="241.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="13" fill="#b03a2e" text-anchor="middle" font-weight="normal" font-style="normal">→</text>
+<rect x="588.0" y="227.0" width="48.0" height="18.0" fill="#d6e4ef" stroke="#5b8bb0" stroke-width="0.8" rx="2"/>
+<text x="612.0" y="240.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="7.0" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">HEADER</text>
+<text x="650.0" y="240.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#b03a2e" text-anchor="start" font-weight="bold" font-style="normal">R1</text>
+<text x="512.0" y="276.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="12" fill="#b03a2e" text-anchor="start" font-weight="bold" font-style="normal">✗</text>
+<rect x="524.0" y="261.0" width="48.0" height="18.0" fill="#e8ded2" stroke="#b08a5b" stroke-width="0.8" rx="2"/>
+<text x="548.0" y="274.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="7.0" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">TERMINAL</text>
+<text x="580.0" y="275.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="13" fill="#b03a2e" text-anchor="middle" font-weight="normal" font-style="normal">→</text>
+<rect x="588.0" y="261.0" width="48.0" height="18.0" fill="#f0f0ec" stroke="#aaaaaa" stroke-width="0.8" rx="2"/>
+<text x="612.0" y="274.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="7.0" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">CONTENT</text>
+<text x="650.0" y="274.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#b03a2e" text-anchor="start" font-weight="bold" font-style="normal">R2</text>
+<line x1="26.0" y1="358.0" x2="694.0" y2="358.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="26.0" y="370.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">Slot membership is derived from positional statistics: a sign is HEADER if ≥ 50% of its occurrences are document-initial,</text>
+<text x="26.0" y="381.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">TERMINAL if ≥ 50% are document-final, CONTENT otherwise (n ≥ 5), with two absorption passes. See §4.2 and Table 2.</text>
+</svg>

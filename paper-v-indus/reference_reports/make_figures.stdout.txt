@@ -1,0 +1,5 @@
+  wrote figures/figure_1_record_grammar.svg
+  wrote figures/figure_2_null_ladder.svg
+  wrote figures/figure_3_g2_covariance.svg
+  wrote figures/figure_4_batch_accession.svg
+  wrote figures/figure_5_harappa_departments.svg

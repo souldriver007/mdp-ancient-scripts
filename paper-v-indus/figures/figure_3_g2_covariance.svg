@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="462" viewBox="0 0 720 462">
+<rect width="720" height="462" fill="#ffffff"/>
+<text x="26.0" y="26.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Figure 3. The standard unit is economically responsive</text>
+<text x="26.0" y="42.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">Share of numeral tokens carried by G2, the modal numeral, across four independent axes.</text>
+<text x="26.0" y="79.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">By department (icon)</text>
+<text x="680.0" y="79.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="end" font-weight="normal" font-style="italic">p = 0.001</text>
+<rect x="146.0" y="86.0" width="449.0" height="13.0" fill="#4a7ba7" rx="1"/>
+<text x="140.0" y="96.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">Elephant</text>
+<text x="600.0" y="96.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">92.0%</text>
+<rect x="146.0" y="106.0" width="209.8" height="13.0" fill="#8c8c8c" rx="1"/>
+<text x="140.0" y="116.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">no icon</text>
+<text x="360.8" y="116.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">43.0%</text>
+<line x1="26.0" y1="133.0" x2="694.0" y2="133.0" stroke="#eeeeee" stroke-width="0.8"/>
+<text x="26.0" y="151.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">By material</text>
+<text x="680.0" y="151.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="end" font-weight="normal" font-style="italic">p &lt; 0.0005</text>
+<rect x="146.0" y="158.0" width="302.6" height="13.0" fill="#4a7ba7" rx="1"/>
+<text x="140.0" y="168.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">faience</text>
+<text x="453.6" y="168.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">62.0%</text>
+<rect x="146.0" y="178.0" width="34.6" height="13.0" fill="#8c8c8c" rx="1"/>
+<text x="140.0" y="188.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">copper</text>
+<text x="185.6" y="188.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">7.1%</text>
+<line x1="26.0" y1="205.0" x2="694.0" y2="205.0" stroke="#eeeeee" stroke-width="0.8"/>
+<text x="26.0" y="223.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">By document class (closer)</text>
+<text x="680.0" y="223.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="end" font-weight="normal" font-style="italic">p = 0.019</text>
+<text x="146.0" y="240.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.4" fill="#555555" text-anchor="start" font-weight="normal" font-style="italic">three closers differ in numeral profile</text>
+<line x1="26.0" y1="258.0" x2="694.0" y2="258.0" stroke="#eeeeee" stroke-width="0.8"/>
+<text x="26.0" y="276.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">By header system</text>
+<text x="680.0" y="276.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="end" font-weight="normal" font-style="italic">p = 0.0065</text>
+<rect x="146.0" y="283.0" width="331.8" height="13.0" fill="#4a7ba7" rx="1"/>
+<text x="140.0" y="293.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">G740  commerce</text>
+<text x="482.8" y="293.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">68.0%</text>
+<rect x="146.0" y="303.0" width="133.2" height="13.0" fill="#8c8c8c" rx="1"/>
+<text x="140.0" y="313.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">G700  audit</text>
+<text x="284.2" y="313.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">27.3%</text>
+<line x1="26.0" y1="330.0" x2="694.0" y2="330.0" stroke="#eeeeee" stroke-width="0.8"/>
+<rect x="20.0" y="335.0" width="680.0" height="70.0" fill="#fafaf7" stroke="#cccccc" stroke-width="0.8" rx="3"/>
+<text x="26.0" y="350.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="9" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Ritual vs trade context</text>
+<text x="680.0" y="350.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#2e7d5b" text-anchor="end" font-weight="normal" font-style="italic">control — no effect</text>
+<rect x="146.0" y="357.0" width="325.5" height="13.0" fill="#4a7ba7" rx="1"/>
+<text x="140.0" y="367.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">ritual</text>
+<text x="476.5" y="367.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">66.7%</text>
+<rect x="146.0" y="377.0" width="327.0" height="13.0" fill="#4a7ba7" rx="1"/>
+<text x="140.0" y="387.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">trade</text>
+<text x="478.0" y="387.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8.2" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">67.0%</text>
+<line x1="26.0" y1="420.0" x2="694.0" y2="420.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="26.0" y="432.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">G2 was tested as a possible grammatical default rather than a quantity. It covaries with commodity, material and</text>
+<text x="26.0" y="443.0" font-family="Georgia, 'DejaVu Serif', serif" font-size="8" fill="#555555" text-anchor="start" font-weight="normal" font-style="normal">document type, but not with sacredness — sanctity does not change lot sizes; commodities do. See §4.3 and Table 1.</text>
+</svg>

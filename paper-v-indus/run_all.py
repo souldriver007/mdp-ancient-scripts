@@ -52,6 +52,8 @@ MANIFEST = [
     ("scripts/deepcheck.py",                    "deepcheck_report.txt"),
     ("scripts/deepcheck2.py",                   "deepcheck2_report.txt"),
     ("scripts/deepcheck3.py",                   "deepcheck3_report.txt"),
+    # Figures (v2.0) — writes figures/*.svg; no report to diff
+    ("scripts/make_figures.py",                 None),
 ]
 
 REF_DIR = "reference_reports"
@@ -90,9 +92,11 @@ def main():
             continue
         if not os.path.exists(script):
             results.append((name, "MISSING SCRIPT")); continue
-        # deepcheck3 reads the lipi CSV directly, so it shares the lipi gate
+        # deepcheck3 reads the lipi CSV directly, and make_figures needs it for
+        # figure 5 -- both share the lipi gate so stdout stays deterministic
         if ("lipi" in name.replace("_", "") or "if156b" in name
-                or "if144b" in name or "if161" in name or "deepcheck3" in name):
+                or "if144b" in name or "if161" in name or "deepcheck3" in name
+                or "make_figures" in name):
             if not have_lipi:
                 results.append((name, "SKIPPED (lipi corpus unavailable)")); continue
         print(f"\n=== running {name} ===")

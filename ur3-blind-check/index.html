@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style></head><body><title>Ur III Blind Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: one working column like a marking sheet; each tablet is a card with its text and three
+   rows of answer chips. Lapis marks the chosen answer; amber marks what is still unanswered. */
+:root {
+  --bg: #ECEEE9; --surface: #F8F9F5; --ink: #1C2321; --muted: #56615C; --rule: #CAD0C8;
+  --lapis: #2A4A8E; --lapis-soft: #DCE3F3; --amber: #85560A; --amber-soft: #F2E5CB; --good: #2B714F;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141816; --surface: #1C211F; --ink: #E4E9E5; --muted: #9AA59F; --rule: #313B36;
+    --lapis: #94AEF0; --lapis-soft: #22304F; --amber: #E2B35A; --amber-soft: #3A2E16; --good: #77C99E; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141816; --surface: #1C211F; --ink: #E4E9E5; --muted: #9AA59F; --rule: #313B36;
+  --lapis: #94AEF0; --lapis-soft: #22304F; --amber: #E2B35A; --amber-soft: #3A2E16; --good: #77C99E; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 1.02rem; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.page { max-width: 48rem; margin: 0 auto; padding-block: 2rem 7rem; display: flex; flex-direction: column; gap: 1.6rem; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 750; }
+h2 { font-size: 1.25rem; font-weight: 650; }
+p { margin: 0; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.intro { display: flex; flex-direction: column; gap: 0.8rem; }
+.how { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.how ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.question { font-weight: 600; }
+details { color: var(--muted); font-size: 0.95rem; }
+details summary { cursor: pointer; color: var(--ink); }
+details p { margin-top: 0.5rem; }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; scroll-margin-top: 4.5rem; }
+.card.done { border-color: color-mix(in srgb, var(--lapis) 45%, var(--rule)); }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.75rem 1.1rem; border-bottom: 1px solid var(--rule); }
+.card-head h3 { font-size: 1.1rem; }
+.card-head .meta { font-family: var(--f-mono); font-size: 0.78rem; color: var(--muted); }
+.status { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+.card.done .status { background: var(--lapis-soft); color: var(--lapis); }
+.text { font-family: var(--f-mono); font-size: 0.88rem; line-height: 1.5; padding: 0.8rem 1.1rem; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 26rem; overflow-y: auto; border-bottom: 1px dashed var(--rule); }
+.text .struct { color: var(--muted); }
+.answers { padding: 0.8rem 1.1rem 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.5rem; align-items: start; min-width: 0; }
+legend { float: left; width: 9.5rem; font-family: var(--f-display); font-weight: 600; font-size: 0.92rem; padding-top: 0.3rem; }
+legend span { display: block; font-family: var(--f-body); font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; grid-column: 2; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: inline-block; padding: 0.32rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.9rem; cursor: pointer; background: var(--bg); user-select: none; }
+.chip input:checked + span { background: var(--lapis); border-color: var(--lapis); color: var(--surface); }
+.chip input:focus-visible + span { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.note { grid-column: 1 / -1; }
+.note input { width: 100%; font: inherit; font-size: 0.92rem; padding: 0.45rem 0.6rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); }
+@media (max-width: 560px) {
+  fieldset { grid-template-columns: 1fr; }
+  legend { float: none; width: auto; padding-top: 0; }
+  .chips { grid-column: 1; }
+}
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--rule);
+  padding: 0.7rem max(16px, env(safe-area-inset-right, 0px)) calc(0.7rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 5; }
+.bar-inner { max-width: 48rem; margin: 0 auto; display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+.progress { flex: 1; min-width: 10rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.progress-label { font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); }
+.track { height: 0.45rem; background: color-mix(in srgb, var(--rule) 60%, transparent); border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; width: 0; background: var(--lapis); transition: width 0.2s; }
+button { font: inherit; font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid var(--lapis); cursor: pointer; }
+button.primary { background: var(--lapis); color: var(--surface); }
+button.ghost { background: transparent; color: var(--lapis); }
+button:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+
+.finish { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.finish label { font-family: var(--f-display); font-weight: 600; font-size: 0.92rem; }
+.finish input[type=text] { width: 100%; font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.finish textarea { width: 100%; min-height: 12rem; font-family: var(--f-mono); font-size: 0.8rem; padding: 0.6rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.msg { font-size: 0.92rem; color: var(--good); min-height: 1.3em; }
+.msg.warn { color: var(--amber); }
+.row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+</style>
+
+<div class="page">
+  <header class="intro">
+    <div class="eyebrow">Ur III administrative texts · blind check · about 20 minutes</div>
+    <h1>Which office wrote this tablet?</h1>
+    <p>Thank you for helping. Below are 30 short Ur III administrative texts from the CDLI catalogue, shown in full with their dates and seals. Catalogue and museum numbers have been removed.</p>
+    <div class="how">
+      <p class="question">For each text: which office's administrative practice does it reflect, regardless of where the tablet may have been found or filed?</p>
+      <ul>
+        <li>About half are ordinary control tablets, so most answers will be unremarkable.</li>
+        <li>Please judge from the text alone, without looking the tablets up.</li>
+        <li>"Other / unsure" is a perfectly good answer, and short or generic texts may deserve it.</li>
+        <li>Your answers are kept in this browser as you go, so you can stop and come back.</li>
+        <li>When you finish, press <strong>Copy my answers</strong> at the bottom and paste them into your reply email.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>Why this check?</summary>
+      <p>A computational study read the archive of 64,270 Ur III tablets from their words alone, with dates, seals, numbers and names removed. Some tablets read as the work of a different office from the one the catalogue gives. An expert's blind judgement is the only way to tell a real case, such as a document drafted in one office and filed in another, from a quirk of the model. Your answers will be compared with the model only after you send them.</p>
+    </details>
+  </header>
+
+  <main id="items" class="intro"></main>
+
+  <section class="finish" id="finish">
+    <h2>Finished?</h2>
+    <label for="rater">Your name (optional)</label>
+    <input type="text" id="rater" autocomplete="name">
+    <div class="row">
+      <button class="primary" id="copy" type="button">Copy my answers</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+    <label for="out">Your answers (also shown here, in case copying is blocked: select all and copy)</label>
+    <textarea id="out" readonly></textarea>
+    <p class="muted" style="color:var(--muted);font-size:0.92rem">Please paste them into a reply to the email this link came with. Thank you.</p>
+  </section>
+</div>
+
+<div class="bar" aria-label="Progress">
+  <div class="bar-inner">
+    <div class="progress">
+      <span class="progress-label" id="plabel">0 of 30 answered</span>
+      <div class="track"><div class="fill" id="pfill"></div></div>
+    </div>
+    <button class="ghost" id="next" type="button">Next unanswered</button>
+    <button class="primary" id="tofinish" type="button">Finish</button>
+  </div>
+</div>
+
+<script type="application/json" id="data">[{"id": "T01", "words": 22, "lines": ["@tablet", "@obverse", "1. 2(ban2) kasz du 2(ban2) [...]", "2. bur-ra ba-an-de2", "3. 2(ban2) kasz ge6 du", "4. bala-bala-e-de3", "5. siskur2 ge6-par4#?", "6. {d}nanna-ka", "@reverse", "1. a2 ge6-ba-a", "2. 1(ban2) zi3-gu 5(disz) sila3 esza", "3. e2-gi4-a", "4. a2 u4-te-na", "5. u4 1(u) 1(disz)-kam", "6. zi-ga siskur2 lugal", "7. iti ezem-mah", "8. mu bad3-gal ba-du3"]}, {"id": "T02", "words": 7, "lines": ["@tablet", "@obverse", "1. 1(disz) sila4", "2. ki ur-ku3-nun-na-ta", "3. ur-mes i3-dab5", "@reverse", "1. giri3 ur-{d}iszkur", "$ blank space", "2. iti ezem-mah", "3. mu {d}i-bi2-{d}suen lugal", "@seal 1", "1. ur-mes", "2. dumu la-na# kuruszda"]}, {"id": "T03", "words": 12, "lines": ["@tablet", "@obverse", "1. 5(disz) engar 2(barig)-ta", "2. ugula da-a-mu", "3. 5(disz) engar 2(barig)-ta", "4. 2(barig) gu3-de2-a-mu", "5. mu ur-{d}sag-ku5-sze3", "6. kiszib3 da-a-mu", "@reverse", "1. i3-dub# x-bu{ki}-ta", "2. szu [ba]-ti", "3. iti me-[ki]-gal2", "4. mu us2-sa bad3 ma-da ba-du3-a"]}, {"id": "T04", "words": 22, "lines": ["@tablet", "@obverse", "1. [...] sze gur", "2. wa-qar-tum e2-gi4-a ur-mes ensi2", "3. {d}i-bi2-{d}suen-dan-le-ga-du maszkim", "4. u4 2(u) 5(disz)-kam", "5. 1(asz) imgaga3 gur", "6. mu-kux(DU) ur-{d}szul-pa-e3 ku3-gal2", "7. geme2-{d}en-lil2-la2 nin", "8. hu-zu-uz-za-ra-ri-isz maszkim", "9. u4 2(u) 7(disz)-kam", "@reverse", "1. ki lu2-{d}nanna-ta", "2. ba-zi", "3. kiszib3 ur-nigar{gar}", "4. iti u5-bi2{muszen}-gu7", "5. mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 hu-uh2-nu-ri{ki} sag-kul ma-da an-sza-an{ki}-sze3 x dugud ba-szi-in-de6 [x]-x-gin7 a2 mah? [...] bi2-[...]", "@seal 1", "@column 1", "1. {d}i-bi2-{d}suen", "2. dingir kalam-ma-na", "3. lugal kal-ga", "4. lugal uri5{ki}-ma", "5. lugal an-ub-da limmu2-ba-ke4", "@column 2", "1. ur-nigar{gar}", "2. dub-sar", "3. dumu [...]", "4. ARAD2-da-ni-ir", "5. in-na-ba"]}, {"id": "T05", "words": 30, "lines": ["@tablet", "@obverse", "1. la2-ia3 1(disz) u2", "2. ib-ni-zu#", "3. 1(disz) tug2 guz-za 4(disz)-kam us2", "4. 5(disz) tug2 usz-bar ge6", "5. a-bi2-x", "6. 4(disz) tug2 bar-si babbar [x]", "7. ad-da#-kal-la", "8. 2(disz) tug2 guz-za 4(disz)-kam us2", "9. nu-hi-dingir", "@reverse", "1. 3(disz) tug2 usz-bar ge6", "2. da-a-da-num2", "3. 2(disz) tug2 u2", "4. ARAD2-{d}nanna", "5. la2-ia3-am3", "6. lu2 azlag2-e-ne#", "7. in-ne-gal2", "8. giri3 ur-{d}saman3", "9. iti ezem-{d}me!(SZESZ)-ki-gal2", "11. mu us2-sa puzur4-isz-{d}da-gan ba-du3 mu us2-sa-bi"]}, {"id": "T06", "words": 8, "lines": ["@tablet", "@obverse", "1. 3(ban2) 1(u) gin2 i3-szah2", "2. ki ur-{d}su4-an-na-ta", "3. lugal-ezem sukkal#? mar-sa", "4. szu ba-[ti]", "$ rest broken", "@reverse", "$ beginning broken", "$ blank space", "1'. iti sze-sag11-ku5", "2'. mu us2-sa en {d}nanna masz2-e i3-pa3"]}, {"id": "T07", "words": 34, "lines": ["@tablet", "@obverse", "$ ( broken)", "1'. 1(disz) {gesz}ban uruda gar-ra", "2'. 1(disz) alan na4 dingir-su2-lagab-me-tur#", "3'. 3(u) {kusz}suhub2 gu2 e2-ba-an", "4'. e2-gal-kam", "@reverse", "$ beginning broken", "1'. 1(disz) szu sza nig2 zabar", "2'. 1(disz) kun-gag zabar", "3'. ki e2-a-ma-lik-a-sze3", "4'. 4(disz) {gesz}dur2 zabar sumun", "5'. 1(disz) gir2-ur2-ra zabar sumun", "6'. ki giri3-ni-i3-sa6-ka-sze3", "7'. uri5{ki}-ta", "8'. ki a-a-mu-ta", "9'. e2-sag-da-na", "10'. nibru{ki}-sze3", "11'. ur-esz3?-lil2-la2 dub-sar-e", "12'. giri3-ni-i3-sa6-ra", "13'. in-na-an-de6", "14'. iti a2-ki-ti", "15'. mu a-ra2 2(disz)-kam-ma kar2#-ra-har{ki} ba-hul"]}, {"id": "T08", "words": 21, "lines": ["@tablet", "@obverse", "1. 3(asz) 4(barig) 5(disz) sila3 sze gur lugal", "2. sze lugal-im-ru-a", "3. 3(asz) 2(barig) 2(ban2) sze gur", "4. sze ur-{d}lamma", "5. sze egir du6-la", "@reverse", "1. lugal-im-ru-a", "2. u3 ur-{d}lamma", "3. sze-ba gab2-ra-ne-sze3", "4. a-tu unu3 szu ba-ti", "5. iti szu-esz-sza", "6. mu {d}nanna kar-zi-da e2-a ba-an-ku4?", "@left", "1. giri3 ur-{d}ba-ba6", "@envelope", "$ (to be done)", "@seal 1", "1. a-tu", "2. dumu nin-[...]"]}, {"id": "T09", "words": 21, "lines": ["@tablet", "@obverse", "1. 1(u) 6(disz) 1/3(disz) ma-na 2(disz) gin2 uruda", "2. szesz-kal-la", "3. 1(u) 6(disz) 1/3(disz) ma-na 2(disz) gin2 uruda", "4. ur-{d}da-mu", "5. 1(u) 6(disz) 1/3(disz) ma-na 2(disz) gin2 uruda", "6. ur-{d}nin-gubalag?", "7. 1(u) 6(disz) 1/3(disz) ma-na 2(disz) gin2 uruda", "8. da-a-a", "9. 1(u) 6(disz) 1/3(disz) ma-na 2(disz) gin2 uruda", "@reverse", "1. [x]-{d}nanna dumu he2-gal2", "2. szunigin 1(asz) gu2 2(u) 1(disz) 1/3(disz) gin2 uruda dub2-ba", "3. e2-kiszib3-ba ki-tusz e2 {gesz}gigir-ka-ta", "4. simug-ne", "5. szu ba-an-ti-esz2", "6. iti ezem-{d}szul-gi u4 1(u) 6(disz)-kam", "7. mu {d}szu-{d}suen lugal-[e] ma-da za-ab-sza-li[{ki} mu-hul]"]}, {"id": "T10", "words": 78, "lines": ["@tablet", "@obverse", "@column 1", "$ beginning broken", "1'. [...] x tu-sza-re engar", "2'. 1(esze3) GAN2 sze-bi 2(barig)", "3'. ARAD2-mu engar", "4'. a-sza3 mah", "5'. szunigin 2(bur3) 2(esze3) GAN2", "6'. szunigin sze-bi 3(asz) 1(barig) gur", "7'. ur5-sa6-sa6 mu6-sub3!(GU4)-ke4", "8'. nam-erim2-bi in-ku5", "9'. nu-banda3 la-la-a", "10'. 2(esze3) 3(iku) GAN2 sze-bi 1(asz) gur", "11'. a-mur-kal-la engar", "12'. a-sza3 nigin9 sukkal-mah", "13'. [...] GAN2 sze-bi 1(asz) 1(barig) gur", "14'. [...] 1/2(disz) ur-ig engar", "15'. [...] a2-bi2-li2", "16'. [...] sze-bi 4(barig)", "17'. [...]-ka engar", "18'. [...] mah", "$ rest broken", "@column 2", "$ beginning broken", "1'. nam-erim2-bi [in-ku5]", "2'. szunigin 4(u) [...]", "3'. szunigin sze-bi 4(asz) 4(barig) [...]", "4'. nu-banda3 ARAD2-na#-[...]", "5'. 2(bur3) 3(iku) GAN2 sze-bi 2(asz) [...]", "6'. lugal-szesz engar#", "7'. a-sza3 nigin9 amar-ra-AN-[...]", "8'. 1(bur3) 2(esze3) 3(iku) GAN2 sze-bi 2(asz) [...]", "9'. ur-{d}sza-u18-sza engar#", "10'. a-sza3 a2-bi2-li2", "11'. ur-{d}ba-ba6 mu6-sub3!(GU4)-ke4", "12'. nam-erim2-bi in-ku5", "13'. 1(esze3) 3(iku) GAN2 sze-bi 2(barig) [x]", "14'. lu2-gu3-de2-[a engar]", "15'. a-sza3 nigin9 dumu kun-a-[...]", "16'. 2(iku) GAN2 sze-bi 2(asz) [...]", "17'. du-du [engar]", "$ rest broken", "@reverse", "@column 1", "$ beginning broken", "1'. x [...]", "2'. x x x [...]", "3'. x x sze#-bi# [...]", "4'. 5(iku)#? GAN2#? x sze#-bi# [...]", "5'. ur#?-{d}dumu-[zi ...]", "$ rest broken", "@column 2", "$ beginning broken", "1'. [...] x [...]", "2'. x x x [...] x x [...]", "3'. szunigin# n GAN2 x", "4'. szunigin# n GAN2 x", "5'. x x x [...]", "$ blank space", "6'. nigin#?-ba 2(bur'u) 3(bur3) 2(esze3)# n GAN2# x", "7'. x sze#-bi 2(u) 8(asz) 3(barig) 4(ban2)#? x lugal x", "$ rest broken"]}, {"id": "T11", "words": 6, "lines": ["@tablet", "@obverse", "$ (listed in catalogue only)", "1.x. ku3-sig17", "2.x. tu-dur har-har-ra", "3.x. ki ARAD2-{d}nanna-ta", "4.x. a-hu-wa-qar"]}, {"id": "T12", "words": 6, "lines": ["@tablet", "@obverse", "1. 1(disz) udu u2", "2. mu-kux(DU)", "3. en-me-gi4", "4. {d}szu-{d}suen-ha-ma-ti i3-dab5", "@reverse", "1. iti ses-da-gu7", "2. mu [...]"]}, {"id": "T13", "words": 16, "lines": ["@tablet", "@obverse", "1. [x] udu 1(u) masz2", "2. e2-gissu du-x", "3. 1(disz) udu niga gu4-e-us2-sa", "4. balag 7(disz) {d}nin-[...]", "5. giri3 [x] ba [x]", "@reverse", "1. 1(disz) udu niga siskur x {d}suen [...]", "2. ki#? e2-gissu-ta?", "3. ba-zi", "4. [iti] gan-gan-e3 u4 1(u) 5(disz) ba-zal", "5. [mu {d}]szu-{d}suen lugal"]}, {"id": "T14", "words": 37, "lines": ["@tablet", "@obverse", "$ beginning broken", "1'. 2(disz) sila4 {d}[...] a-ra2 2(disz)-[kam]", "2'. lugal kux(KWU147)-ra#", "4'. 3(disz) sila4 {d}inanna", "5'. lugal-ni-mah sagi maszkim", "6'. sza3# unu#{ki#}-ga", "7'. 1(disz) sila4 {d}nanna", "8'. 1(disz) sila4 {d}[inanna?]", "@reverse", "1. geszbun2 e2 nir-i3-da-[gal2]", "2. a-tu sagi maszkim", "3. sza3 {gesz}kiri6-mah", "4. szunigin 2(disz) gu4 niga", "5. szunigin 1(u) udu niga", "6. szunigin 8(disz) udu u2", "7. szunigin 1(u) 2(disz) sila4", "8. [szunigin ...] 3(disz) masz2", "9. [...]-bi# u4 3(disz)-kam#?", "$ rest broken"]}, {"id": "T15", "words": 25, "lines": ["@tablet", "@obverse", "1. 1(disz) udu niga", "2. mu mar-tu lu2 zi2-bi-la-tum-sze3", "3. 1(disz) masz2-gal niga", "4. mu szagina geszbun2-a tusz-a-ne-sze3#", "5. 2(u) udu#", "6. 1(u) masz2", "@reverse", "1. szu-gid2#", "2. mu aga3-us2-[e-ne-sze3]", "3. e2-muhaldim-[sze3]", "4. ARAD2-mu [maszkim]", "5. iti u4 1(u) 1(disz) ba-[zal]", "$ 1 line blank", "6. ki na-lu5-ta#", "7. ba-zi#", "8. sza3 nibru{ki#}", "9. iti u5-bi2-gu7", "10. mu sza-asz-ru{ki} ba-hul", "@left", "1. 3(u) 2(disz)"]}, {"id": "T16", "words": 49, "lines": ["@tablet", "@obverse", "1. [n] 1(u)# 4(disz)# tug2 guz-[za] du", "2. ki#-la2-bi 1(asz) gu2 1(u) 3(disz) ma-na", "3. [n] 2(disz)#? tug2 sag usz-bar", "4. [n] 2(disz)? tug2 usz-bar", "5. [n] 1(disz)? tug2 usz-bar gu2-tar", "6. ki#-la2-bi 2(asz) gu2 5(u) 3(disz) ma-na", "7. [x] gada 3(disz)-kam us2 [x?]", "8. [ARAD2]-dam szu ba-an-ti#", "9. [ki] ur#-{d}nin-gesz-zi-da#-[ta]", "10. [n] n tug2 guz-za [x?]", "11. [ki]-la2-bi 1(asz) gu2 2(u) 7(disz)? [n? ma-na]", "12. [x] tug2 sag [usz-bar]", "13. [x] tug2 usz-[bar]", "14. [ki-la2-bi x] 4(u)! 4(disz)? [n ma-na]", "@reverse", "1. [ur]-{gesz}gigir szu ba-[an-ti]", "2. [ki] tu-ra-am-i3-[li2-ta]", "3. [tug2 ki]-la2 tag-[ga]", "4. mu#-[kux(DU)]", "5. [ugula] usz-bar-ra-ke4#-[ne]", "6. [lu2] azlag2-e-[ne]", "7. [szu] ba#-an-ti-[esz2]", "8. lugal#-a2-[zi-da dub-sar? i3-dab5]", "9. [sza3] ga#-esz5[{ki}]", "10. [iti] ezem#-{d}me-[ki-gal2]", "11. [mu] us2-sa {d}szu-{d}suen lugal# uri5{ki}-ma-ke4 bad3# mar-tu! mu-ri-iq-ti#-id-ni-im mu-du3"]}, {"id": "T17", "words": 6, "lines": ["@tablet", "@obverse", "1. 2(disz) {uruda}a2 alan nin", "2. ki-la2-bi 2(u) 8(disz) 1/2(disz) ma-na", "3. ab-ba", "4. i3-la2", "@reverse", "$ blank space", "1. iti munu4-gu7", "2. mu kara2-har{ki} ba-hul"]}, {"id": "T18", "words": 20, "lines": ["@tablet", "@obverse", "1. [...] ku3-sig17", "2. [...] husz-a", "3. [...] ku3-sig17 husz-a e2-ba-an", "4. 1(disz) {d}suen ku3-sig17 husz-a", "5. ki-la2-bi 1/2(disz) ma-na", "6. mu gada ku3-sig17 dingir", "@reverse", "1. a-ru-a-ta", "2. ki {d}nanna-[x] szabra-ta", "3. a-a-mu szabra", "4. szu ba-an-ti", "5. iti ezem-mah", "6. mu en-unu6-gal-[an-na {d}]inanna# ba-hun"]}, {"id": "T19", "words": 6, "lines": ["@tablet", "@obverse", "1. 8(disz) gin2 zabar", "2. ib2-tak4 ki ur-{d}a-ba-ba", "3. iti NE-NE-gar", "4. u4 2(u) 1(disz) ba-zal", "@reverse", "1. mu {d}i-bi2#-{d}suen lugal", "@seal 1", "1. ur-{d}a#-ba#-ba#", "2. dub-sar", "3. dumu lugal-engar-du10#", "4. ugula e2 {d}inanna-ka"]}, {"id": "T20", "words": 9, "lines": ["@tablet", "@obverse", "1. [...] x", "2. mu-kux(DU)", "3. ki sa6-ga dam-gar3-ta", "4. za-gaba {d}[nanna]", "5. u3 {d}nin#-[gal ...]", "$ rest broken", "@reverse", "$ beginning broken", "1'. x ezem", "2'. iti ki-siki-{d}nin-[a-zu]", "3'. mu us2-sa si-ma-num2{ki} ba-hul"]}, {"id": "T21", "words": 23, "lines": ["@tablet", "@obverse", "$ beginning broken", "1'. [x] gin2 ku3-sig17", "2'. na-bi2-hu-um [...]", "3'. 1/2(disz) ma-na 6(disz) gin2 ku3-[babbar]", "4'. har 1(u) gin2-ta 1(disz) [...]", "5'. u3 har 8(disz) gin2-ta 1(disz) [...]", "6'. 2(u) 6(disz) za-ah ku3-sig17 husz-a", "7'. ki-la2-bi 1(disz) gin2 la2 1(u) sze", "8'. ba-zi-ir", "@reverse", "1. 2(disz) gin2 2/3(|NINDA2x(SZE.2(ASZ))|)? ku3-sig17 husz-a", "2. tu-dur har-har-ra-sze3", "3. [x] gin2 1(u) 2(disz) sze ku3-sig17 si-sa2", "4. na-bi2-hu-um 1/2(disz) gin2-ta 8(disz)-sze3", "$ rest broken"]}, {"id": "T22", "words": 36, "lines": ["@tablet", "@obverse", "1. [1(disz)?] 1/3(disz) ma-na ku3-babbar", "2. a-at-ti-a dam-gar3", "3. szesz zu-al", "4. 1(disz) ma-na er3-re-bu-um", "5. dumu hu-un-na-ru-um", "6. 1(u) 8(disz) gin2 ku3-sig17", "7. a-li dam-gar3-ra", "8. dumu bi-ik-ki-nu-um", "9. 1(disz) ma-na ku3-babbar", "10. ur-{d}sud3-da dam-\u003cgar3>", "11. dumu# ur-zu", "@reverse", "1. [x] gin2 igi-4(disz)-gal2 ku3-babbar", "2. x mu-na-si", "3. 1(disz) gin2 ku3-babbar bu3-u2-nu-um", "4. ARAD2 ur-{d}sud3-da-me", "$ 1 line blank", "5. mu lu2-sza#-lim", "6. lu2 {gesz}tukul lugal-ke4 {gesz}tukul bi2-se3-ga-sze3", "7. en#-ur2-ku3-ge ra2-gaba en-na", "8. [szu]-du8#-a-ni in-gub", "9. [iti] u5#-bi2-gu7", "10. [mu] en# {d}nanna ba-[hun]"]}, {"id": "T23", "words": 8, "lines": ["@tablet", "@obverse", "$ beginning broken", "1'. ki# szabra [{d}]inanna-ta", "2'. lu2-{d}inanna-ke4", "3'. szu ba-ti", "@reverse", "1. iti sig4#-ga#", "2. u4 8(disz) ba#-zal", "$ blank space", "3. mu e2 {d#}[...]", "@seal 1", "@column 1", "1. da-da", "2. ensi2", "3. nibru{ki}", "@column 2", "1. lu2-{d}inanna", "2. dub-sar", "3. dumu lugal-KU?", "4. ARAD2-[zu]"]}, {"id": "T24", "words": 24, "lines": ["@tablet", "@obverse", "1. 1(disz) a-tu dumu szesz-kal-la", "2. 1(disz) ur-bad3-tibirx(KU)-ra", "3. 1(disz) ur-{d}nansze", "4. 1(disz) lugal-nam2-mah", "5. 1(disz) ur-{d}lamma dumu ur-{d}isztaran", "6. 1(disz) a-ba-ki-ni", "7. 1(disz) lugal-ma2-gur8-re", "8. 1(disz) ku3-{d}nanna 1(disz) hi-li-abzu", "9. dumu a-ba-dingir-mu-gin7 ba-usz2-me", "10. 1(disz) erin2 lu2-dingir-ra", "11. 1(disz) nam-tar-eb2-gu-ul", "12. 1(disz) ur-{d}suen", "13. dumu lu2-dingir-ra ba-usz2-me", "14. [x] szu-i3-li2", "15. [x] szu-{d}nin-[...]", "@reverse", "$ broken"]}, {"id": "T25", "words": 25, "lines": ["@tablet", "@obverse", "1. 2(disz) tug2 nig2-lam2 us2", "2. 5(disz) tug2 nig2-lam2 3(disz)-kam us2", "3. 1(disz) tug2 guz-za 3(disz)-kam us2", "4. 1(disz) tug2 guz-za 4(disz)-kam us2", "5. tug2 szabra mu-kux(DU)", "6. sa gi4-gi4-de3", "7. {d}nanna-hi-li lu2 azlag2", "8. szu ba-an-ti", "@reverse", "1. iti ezem-mah", "$ blank space", "2. mu {d}szu-{d}suen lugal-e e2 {d}szara2 umma{ki}-ka mu-du3", "3. tug2 mu ma2-gur8-mah ba-dim2", "@seal 1", "1. {d}nanna-hi-li", "2. ARAD2 {d}nanna"]}, {"id": "T26", "words": 29, "lines": ["@tablet", "@obverse", "1. 5(disz) sar al ak", "2. a2-bi2-li2-a", "3. 5(disz) szi-ha-lum", "4. 5(disz) ma-al-lum", "5. 5(disz) lu2-{d}suen", "6. 5(disz) ARAD2-dam", "7. 5(disz) i3-[li2?]-ki-ib-ri", "8. za-din!", "9. szunigin 6(disz) gurusz 5(disz)# sar-ta", "10. 2(disz) er3-re-szum", "11. 2(disz) a-ha-am-ar-szi", "12. puzur4-we-er", "@reverse", "$ blank space", "1. szunigin 3(disz) gurusz 2(disz) sar-ta", "2. i-ri-ib ugula", "$ blank space", "3. szunigin 3(u) la2 1(disz) sar al ak", "4. a2 u4 2(u) la2 1(disz)-kam", "5. a-sza3 sza-at!-ha-zi", "6. a-da-lal3 engar", "7. iti ezem-{d}nin-a-zu", "8. mu hu-hu-nu-ri{ki} ba-hul"]}, {"id": "T27", "words": 38, "lines": ["@tablet", "@obverse", "1. 1(szar2) 3(gesz'u) 1(gesz2) 4(u) 8(disz) tug2 usz-bar", "2. sila-a gal2-[la]", "3. mu en-mah-gal-an-na  {d}nanna ba-hun", "4. 2(asz) gu2 2(u) 4(disz) ma-na siki-gi", "5. tug2 usz-bar 4(disz) 1/2(disz) ma-na-ta", "6. e2 x-x-ta", "7. szunigin 1(szar2) 3(gesz'u) 1(gesz2) 4(u) 8(disz) tug2 usz-bar", "8. sag-nig2-gur11-ra-kam", "9. sza3-bi-ta", "10. 3(gesz'u) 7(gesz2) 4(u) 7(disz) tug2 usz-bar", "11. 1(u) 2(disz) tug2 usz-bar ge6", "12. mu-kux(DU)", "13. szu ti-a lu2 azlag2-e-ne", "@reverse", "1. [...] ba-a-gar", "2. szunigin 3(gesz'u) 8(gesz2) la2 1(disz) tug2 usz-bar hi-a", "3. mu-kux(DU)", "4. la2-ia3 1(szar2) 2(gesz'u) 5(u) la2 1(disz) tug2 usz-bar", "5. nig2-ka9-ak", "6. tug2 mu-tuku5", "7. szabra uri5{ki}-ma-ke4-ne", "8. iti 1(u) 2(disz)-kam", "9. mu en-unu6-gal an-na {d}inanna ba-hun"]}, {"id": "T28", "words": 13, "lines": ["@tablet", "@obverse", "1. 3(u) tug2 sag us2", "2. 1(disz) tug2 usz-bar ge6", "3. tug2 tuku5-a", "4. ur-{d}nun-gal", "5. sa gi4-gi4-de3", "@reverse", "1. e2-e-ki-ag2", "2. szu ba-ti", "3. iti u5-bi2{muszen}-gu7", "4. mu e2 puzur4-isz-{d}da-gan ba-du3-a"]}, {"id": "T29", "words": 37, "lines": ["@tablet", "@obverse", "$ beginning broken", "1'. [...]", "2'. 1(disz) {d}lamma-ra-[ni-sa6]", "3'. ku3-dim2-me-esz2", "4'. 1(disz) puzur4-{d}suen e2 lu2-za-su6-ma", "5'. la2-ia3 1(disz) {d}utu-ba-an-e3", "6'. 1(disz) lu2-{d}nin-gir2-su", "7'. zadim-me-esz2", "8'. 1(disz) szesz-kal-la", "9'. la2-ia3 1(disz) ur-{d}ba-ba6", "10'. nagar-[me]-esz2", "11'. 1(disz) lugal-ku3-zu# [simug]", "12'. la2-ia3 1(disz) szesz-du10-ga [an-dim2-dim2]", "13'. ($ blank space $) 7(disz) gub-[ba ...]", "@reverse", "1. [...]", "2. [x] i3-li2-an#-[dul3]", "3. [la2]-ia3 1(disz) ma-szum#", "4. ku3#-dim2-[me-esz2]", "5. ($ blank space $) lu2 hun-ga2", "6. la2-ia3 1(disz) szu-esz18-dar tug2-du8", "7. la2-ia3 1(disz) u3-na", "8. 1(disz) lu2-{d}asznan", "9. ad-kup4-me-esz2", "10. 1(disz) geme2-{d}nanna lu2 sa-hi-ra", "11. [...] 3(disz) gub-ba 3(disz) la2-ia3", "$ rest broken"]}, {"id": "T30", "words": 9, "lines": ["@tablet", "@obverse", "1. 2(disz) {uruda}ha-bu3-da", "2. ki-la2-bi 1(disz) ma-na 4(disz) gin2", "3. ki du10-i3-li2-ta", "4. ugu2 ba-an-sa6 ga2-ga2-dam", "@reverse", "1. kiszib3 ad-da", "2. iti ezem-{d}dumu-zi", "3. mu na-ru2-a-mah {d}en-lil2-la2 ba-du3"]}]</script>
+<script>
+(function () {
+  var ITEMS = JSON.parse(document.getElementById("data").textContent);
+  var OFFICES = ["Umma", "Girsu", "Puzriš-Dagan (Drehem)", "Ur", "Nippur", "Garšana", "Irisaĝrig", "Other / unsure"];
+  var CONF = ["High", "Medium", "Low"];
+  var CUES = ["Date / month", "People / seal", "Wording / formulae", "Goods / business", "Other"];
+  var KEY = "ur3-blind-check-v1";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  var root = document.getElementById("items");
+
+  function chipRow(item, field, label, hint, options) {
+    var fs = document.createElement("fieldset");
+    var lg = document.createElement("legend");
+    lg.textContent = label;
+    if (hint) { var s = document.createElement("span"); s.textContent = hint; lg.appendChild(s); }
+    fs.appendChild(lg);
+    var wrap = document.createElement("div");
+    wrap.className = "chips";
+    options.forEach(function (opt, k) {
+      var l = document.createElement("label");
+      l.className = "chip";
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = item.id + "-" + field;
+      inp.id = item.id + "-" + field + "-" + k;
+      inp.value = opt;
+      if (state[item.id] && state[item.id][field] === opt) inp.checked = true;
+      inp.addEventListener("change", function () {
+        state[item.id] = state[item.id] || {};
+        state[item.id][field] = opt;
+        save(); refresh();
+      });
+      var sp = document.createElement("span");
+      sp.textContent = opt;
+      l.appendChild(inp); l.appendChild(sp);
+      wrap.appendChild(l);
+    });
+    fs.appendChild(wrap);
+    return fs;
+  }
+
+  ITEMS.forEach(function (item) {
+    var card = document.createElement("article");
+    card.className = "card";
+    card.id = "card-" + item.id;
+    var head = document.createElement("div");
+    head.className = "card-head";
+    var h = document.createElement("h3");
+    h.textContent = "Text " + item.id;
+    var meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = item.words + " words";
+    var st = document.createElement("span");
+    st.className = "status";
+    st.id = "st-" + item.id;
+    var left = document.createElement("div");
+    left.style.display = "flex"; left.style.gap = "0.7rem"; left.style.alignItems = "baseline";
+    left.appendChild(h); left.appendChild(meta);
+    head.appendChild(left); head.appendChild(st);
+    card.appendChild(head);
+
+    var pre = document.createElement("pre");
+    pre.className = "text";
+    item.lines.forEach(function (ln, i) {
+      var span = document.createElement("span");
+      if (/^[@$]/.test(ln)) span.className = "struct";
+      span.textContent = ln + (i < item.lines.length - 1 ? "\n" : "");
+      pre.appendChild(span);
+    });
+    card.appendChild(pre);
+
+    var ans = document.createElement("div");
+    ans.className = "answers";
+    ans.appendChild(chipRow(item, "office", "Office", "whose practice?", OFFICES));
+    ans.appendChild(chipRow(item, "confidence", "Confidence", "", CONF));
+    ans.appendChild(chipRow(item, "cue", "Main clue", "optional", CUES));
+    var nl = document.createElement("label");
+    nl.className = "note";
+    var ni = document.createElement("input");
+    ni.type = "text";
+    ni.id = item.id + "-note";
+    ni.placeholder = "Note (optional)";
+    ni.setAttribute("aria-label", "Note for text " + item.id);
+    ni.value = (state[item.id] && state[item.id].note) || "";
+    ni.addEventListener("input", function () {
+      state[item.id] = state[item.id] || {};
+      state[item.id].note = ni.value;
+      save(); buildOutput();
+    });
+    nl.appendChild(ni);
+    ans.appendChild(nl);
+    card.appendChild(ans);
+    root.appendChild(card);
+  });
+
+  var rater = document.getElementById("rater");
+  try { rater.value = localStorage.getItem(KEY + "-rater") || ""; } catch (e) {}
+  rater.addEventListener("input", function () {
+    try { localStorage.setItem(KEY + "-rater", rater.value); } catch (e) {}
+    buildOutput();
+  });
+
+  function isDone(id) { return state[id] && state[id].office && state[id].confidence; }
+
+  function csvCell(v) {
+    v = (v || "").replace(/\r?\n/g, " ");
+    return /[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+
+  function buildOutput() {
+    var lines = ["Ur III blind check v1 - answers", "Rater: " + (rater.value || "(not given)"),
+                 "item,office,confidence,main_clue,note"];
+    ITEMS.forEach(function (it) {
+      var a = state[it.id] || {};
+      lines.push([it.id, a.office, a.confidence, a.cue, a.note].map(csvCell).join(","));
+    });
+    document.getElementById("out").value = lines.join("\n");
+  }
+
+  function refresh() {
+    var n = 0;
+    ITEMS.forEach(function (it) {
+      var done = isDone(it.id);
+      if (done) n++;
+      document.getElementById("card-" + it.id).classList.toggle("done", !!done);
+      document.getElementById("st-" + it.id).textContent = done ? "answered" : "to do";
+    });
+    document.getElementById("plabel").textContent = n + " of " + ITEMS.length + " answered";
+    document.getElementById("pfill").style.width = (100 * n / ITEMS.length) + "%";
+    buildOutput();
+  }
+
+  document.getElementById("next").addEventListener("click", function () {
+    for (var i = 0; i < ITEMS.length; i++) {
+      if (!isDone(ITEMS[i].id)) {
+        document.getElementById("card-" + ITEMS[i].id).scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
+    document.getElementById("finish").scrollIntoView({ behavior: "smooth" });
+  });
+  document.getElementById("tofinish").addEventListener("click", function () {
+    document.getElementById("finish").scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("copy").addEventListener("click", function () {
+    buildOutput();
+    var ta = document.getElementById("out");
+    var msg = document.getElementById("msg");
+    var missing = ITEMS.filter(function (it) { return !isDone(it.id); }).length;
+    var note = missing ? " (" + missing + " texts still have no office or confidence)" : "";
+    function fallback() {
+      ta.focus(); ta.select();
+      msg.className = "msg warn";
+      msg.textContent = "Copying was blocked here. The answers are selected below: press Ctrl+C (or Cmd+C)." + note;
+    }
+    try {
+      navigator.clipboard.writeText(ta.value).then(function () {
+        msg.className = missing ? "msg warn" : "msg";
+        msg.textContent = "Copied. Paste them into your reply email." + note;
+      }, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  refresh();
+})();
+</script>
+</body></html>
